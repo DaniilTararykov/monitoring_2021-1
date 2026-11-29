@@ -1,0 +1,273 @@
+{
+ "src_dir": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/r2/src",
+ "seg_model": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/models/selfie_multiclass.tflite",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "take": "IMG_4686",
+   "pass": 11.73,
+   "look": "A",
+   "soft": 0.0,
+   "chin": 0.59,
+   "head": 0.171
+  },
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "take": "IMG_4693",
+   "pass": 486.61,
+   "look": "B",
+   "s0": 486.71,
+   "shift": 0.0333,
+   "ease_to": 1.15,
+   "end_shift": 0.0667,
+   "ease_from": 2.3167,
+   "soft": 0.0,
+   "chin": 0.647,
+   "head": 0.166
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "take": "IMG_4688",
+   "pass": 65.64,
+   "look": "A",
+   "s0": 68.04,
+   "shift": 0.0,
+   "ease_to": 3.1167,
+   "end_shift": 0.0333,
+   "ease_from": 3.4833,
+   "soft": 0.0,
+   "chin": 0.673,
+   "head": 0.18
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "take": "IMG_4691",
+   "pass": 32.98,
+   "look": "B",
+   "s0": 36.28,
+   "shift": 0.0333,
+   "ease_to": 4.2833,
+   "end_shift": 0.0333,
+   "ease_from": 5.8167,
+   "soft": 0.0,
+   "chin": 0.634,
+   "head": 0.184
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "take": "IMG_4688",
+   "pass": 44.92,
+   "look": "A",
+   "s0": 50.62,
+   "shift": -0.0,
+   "ease_to": 6.6167,
+   "end_shift": 0.1333,
+   "ease_from": 6.75,
+   "soft": 0.0,
+   "chin": 0.694,
+   "head": 0.162
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.316666666666666,
+   "take": "IMG_4693",
+   "pass": 459.75,
+   "look": "B",
+   "s0": 466.22,
+   "shift": -0.03,
+   "ease_to": 7.55,
+   "end_shift": -0.0333,
+   "ease_from": 8.9167,
+   "soft": 0.033,
+   "chin": 0.672,
+   "head": 0.136
+  },
+  {
+   "t0": 9.316666666666666,
+   "t1": 14.716666666666667,
+   "take": "IMG_4685",
+   "pass": 22.96,
+   "look": "A",
+   "s0": 31.61,
+   "shift": 0.0167,
+   "ease_to": 9.7167,
+   "soft": 0.134,
+   "chin": 0.751,
+   "head": 0.134
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 17.53,
+   "take": "IMG_4693",
+   "pass": 376.87,
+   "look": "B",
+   "s0": 390.89,
+   "shift": -0.0133,
+   "ease_to": 15.1167,
+   "soft": 0.143,
+   "chin": 0.68,
+   "head": 0.151
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "take": "IMG_4693",
+   "pass": 90.73,
+   "look": "B",
+   "soft": 0.0,
+   "chin": 0.729,
+   "head": 0.162
+  },
+  {
+   "t0": 18.43,
+   "t1": 30.0,
+   "take": "IMG_4693",
+   "pass": 273.27,
+   "look": "B",
+   "soft": 0.147,
+   "chin": 0.649,
+   "head": 0.118
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.316666666666666,
+   "t1": 9.8,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.8,
+   "t1": 10.4,
+   "left": "do you",
+   "right": "love me?"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.97,
+   "left": "I tell her",
+   "right": "only partly"
+  },
+  {
+   "t0": 11.97,
+   "t1": 13.4,
+   "left": "I only love",
+   "right": "my bed"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.716666666666667,
+   "left": "and my mama",
+   "right": "I'm sorry"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "width": 0.627,
+   "yc": 0.657
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "width": 0.627,
+   "yc": 0.644
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.316666666666666,
+   "width": 0.627,
+   "yc": 0.682
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 16.3,
+   "width": 0.589,
+   "yc": 0.69
+  },
+  {
+   "t0": 16.3,
+   "t1": 17.53,
+   "width": 0.741,
+   "yc": 0.69
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "width": 0.836,
+   "yc": 0.739
+  },
+  {
+   "t0": 18.43,
+   "t1": 19.2,
+   "width": 0.893,
+   "yc": 0.659
+  },
+  {
+   "t0": 19.2,
+   "t1": 30.0,
+   "width": 0.95,
+   "yc": 0.659
+  }
+ ],
+ "style": {
+  "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/UnifrakturMaguntia-Book.ttf",
+  "title_text": "Love me",
+  "title_rgb": [
+   178,
+   14,
+   22
+  ],
+  "title_alpha": 0.96,
+  "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/CormorantGaramond-Italic.ttf",
+  "cap_axes": [
+   400
+  ],
+  "cap_size": 0.066,
+  "cap_rgb": [
+   248,
+   244,
+   240
+  ],
+  "cap_left": 0.2,
+  "cap_right": 0.8,
+  "cap_shadow": 0.35
+ },
+ "grade": {
+  "sat": 0.58,
+  "exp": 0.8,
+  "contrast": 1.2,
+  "tint": [
+   1.04,
+   0.95,
+   0.99
+  ],
+  "vignette": 0.45
+ },
+ "name": "gothic",
+ "title_pos": "center"
+}

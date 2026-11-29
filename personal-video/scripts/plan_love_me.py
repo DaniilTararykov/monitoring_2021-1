@@ -29,9 +29,10 @@ LOOKS = ["A", "B", "A", "B", "A", "B", "A", "B"]
 TARGET = [0.70, 3.00, 3.90, 6.30, 7.07, 9.25, 14.62]          # where he swipes between looks (song time)
 # where the cuts land: the song's eighth-note grid (157 bpm) on the words the looks change on:
 # "love" (to B) at 0.767, 3.900, 6.967, 14.733 and "she say" (to A) at 2.733, 6.233, 9.133
-ON_BEAT = [0.767, 2.733, 3.900, 6.233, 6.967, 9.133, 14.733]
+ON_BEAT = [[0.767], [2.733], [3.900], [6.233], [6.967, 7.167], [9.133, 9.333], [14.733]]   # allowed cut points
 import os
 BAN = set(x for x in os.environ.get("BAN", "").split(",") if x)     # "segment_index:take@pass"
+REUSE = float(os.environ.get("REUSE", "0.6"))
 ONLY = set(int(x) for x in os.environ.get("ONLY", "").split(",") if x)
 WIN = {"A": ["0.7", "3.0", "3.9", "6.25", "7.0", "9.2", "14.5"], "B": ["0.7", "3.0", "3.9", "6.25", "7.1", "9.2", "14.65"]}
 CHORUS_CUTS = [17.53, 18.43]                                     # hard cuts inside the last chorus, as the reference
@@ -58,7 +59,15 @@ def cut_score(e, l, i, elook):
     pe, pl = rough_peak(de, f"{e}@{we}", TARGET[i]), rough_peak(dl, f"{l}@{wl}", TARGET[i])
     if pe is None or pl is None:
         return -9
-    return min(pe[1], pl[1]) - 2.0 * abs(pl[0] - pe[0] - 1 / 30)
+    # the cut sits on the beat; his swipes may be pulled onto it only by speeding the take up (a slowed take shows)
+    best = -9
+    for beat in ON_BEAT[i]:
+        fast_e = pe[0] - (beat - 1 / 30)             # > 0: early take runs ahead into the cut (speed-up)
+        fast_l = beat - pl[0]                        # > 0: late take catches up after the cut (speed-up)
+        slow = max(0, -fast_e - 1 / 30) + max(0, -fast_l - 1 / 30)
+        fast = max(0, fast_e) + max(0, fast_l)
+        best = max(best, min(pe[1], pl[1]) - 0.8 * fast - 6.0 * slow - (2 if fast_e > 0.22 or fast_l > 0.22 else 0))
+    return best
 
 
 full = lambda n: [f"{n}@{st}" for st, dur, sc in P[n] if dur > 20]
@@ -68,11 +77,11 @@ BP = [p for n in map(str, range(90, 94)) for p in full(n)]
 
 def best_plan(used):
     cand = [AP if s == "A" else BP for s in LOOKS]
-    best = {p: (-0.6 * used.get(p, 0), [p]) for p in cand[0] if f"0:{p}" not in BAN}
+    best = {p: (-REUSE * used.get(p, 0), [p]) for p in cand[0] if f"0:{p}" not in BAN}
     for i in range(1, len(LOOKS)):
         nb = {}
         for l in cand[i]:
-            opts = [(sc + cut_score(e, l, i - 1, LOOKS[i - 1]) - 0.6 * used.get(l, 0), path + [l])
+            opts = [(sc + cut_score(e, l, i - 1, LOOKS[i - 1]) - REUSE * used.get(l, 0), path + [l])
                     for e, (sc, path) in best.items() if l not in path and f"{i}:{l}" not in BAN]
             if opts:
                 nb[l] = max(opts)
@@ -125,17 +134,27 @@ def build(path, extra_b):
         idx = lambda k: int(round((take_time(s, k / FPS) - s0e) * FPS))
         ks = [k for k in range(int(round((TARGET[i] - 0.3) * FPS)), int(round((TARGET[i] + 0.3) * FPS)))
               if 0 <= idx(k) < len(ce)]
-        ke = max(ks, key=lambda k: ce[idx(k)])
-        kc = int(round(ON_BEAT[i] * FPS))
+        ln, lst = path[i + 1].split("@")
+        s0l = float(lst) + TARGET[i] - 0.6
+        cl = coverage(frames(ln, s0l, 36))
+        options = []
+        for beat in ON_BEAT[i]:
+            kc = int(round(beat * FPS))
+            # only speed-ups (at most 1 frame of slow motion): his peak at or after the frame before the cut
+            ks2 = [k for k in range(kc - 2, kc + 6) if 0 <= idx(k) < len(ce)]
+            if not ks2:
+                continue
+            ke = max(ks2, key=lambda k: ce[idx(k)])
+            at_cut = float(lst) + kc / FPS - s0l      # late take's own time at the cut, in frames from s0l
+            ok = [j for j in range(len(cl)) if at_cut * FPS - 6 <= j <= at_cut * FPS + 1]
+            jl = max(ok, key=lambda j: cl[j])
+            options.append((min(ce[idx(ke)], cl[jl]), kc, ke, jl))
+        _, kc, ke, jl = max(options)
         tc = (kc - 0.5) / FPS
         s["t1"] = tc
         if ke != kc - 1:                    # move his swipe onto the beat: the take eases in over the last 0.4 s
             s["end_shift"] = round((ke - (kc - 1)) / FPS, 4)
             s["ease_from"] = round(tc - 0.4, 4)
-        ln, lst = path[i + 1].split("@")
-        s0l = float(lst) + TARGET[i] - 0.6
-        cl = coverage(frames(ln, s0l, 36))
-        jl = int(np.argmax(cl))
         sh = s0l + jl / FPS - float(lst) - kc / FPS
         print(f"  cut {i + 1} on the beat {kc / FPS:6.3f}s  {p} hand {ce[idx(ke)]:.2f} (moved {(kc - 1 - ke) * 1000 / FPS:+.0f} ms)"
               f" -> {path[i + 1]} hand {cl[jl]:.2f} (moved {sh * 1000:+.0f} ms)")
@@ -186,7 +205,8 @@ for v in range(NV):
     caps, tit = lyrics(segs)
     st = STY[v % len(STY)]
     edit = {"src_dir": SRC, "seg_model": SEGM, "segments": segs, "captions": caps, "titles": tit,
-            "style": st.get("style", {}), "grade": st.get("grade", {}), "name": st.get("name", "")}
+            "style": st.get("style", {}), "grade": st.get("grade", {}), "name": st.get("name", ""),
+            "title_pos": st.get("title_pos", "center")}
     if "title_scale" in st:
         for t in edit["titles"]:
             t["width"] = round(t["width"] * st["title_scale"], 3)

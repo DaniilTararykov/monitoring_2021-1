@@ -68,7 +68,12 @@ if WRITE:
     for ti in E.get("titles", []):
         segs = [s for s in E["segments"] if s["look"] == "B" and s["t0"] < ti["t1"] and min(s["t1"], END) > ti["t0"]
                 and s.get("chin")]
-        if segs:
+        if segs and E.get("title_pos") == "center":
+            # the reference look: the word behind him, its middle at his chin line, never above his mouth
+            for k in ("top", "bottom"):
+                ti.pop(k, None)
+            ti["yc"] = round(max(s["chin"] for s in segs) + 0.01, 3)
+        elif segs:
             ti.pop("top", None)
             # bottom of the letters a little below the top of his head (the highest it gets in the segment), so his
             # hair overlaps the masthead and his face never does
