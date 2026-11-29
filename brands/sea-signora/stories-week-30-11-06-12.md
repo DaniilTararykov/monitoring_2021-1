@@ -13,8 +13,8 @@
 | Вс 06.12 | W49-NM4p-served |
 
 **W49-M1v-full-house** (ролик 10 с, 3 кадра)
-- На экране: A FULL HOUSE IN BRERA / VIA FIORI CHIARI 32
-- Подпись: A full house in Brera, every evening of the season.
+- На экране: NOT A SEAT TO SPARE / BRERA, IN FULL SWING
+- Подпись: Not a seat to spare. Brera, in full swing.
 - #seasignora #brera #milano #dinnerinmilan #seafood
 
 **W49-EV1p-holidays** (картинка, полный зал)
@@ -23,13 +23,13 @@
 - #seasignora #holidayevents #corporatedinner #milanevents #brera
 
 **W49-M2v-long-tables** (ролик 10 с, 4 кадра)
-- На экране: LONG TABLES, LATE EVENINGS / DINNER UNTIL MIDNIGHT
-- Подпись: Long tables, late evenings. Dinner until midnight.
+- На экране: THE TABLE GROWS LONGER / A SECOND BOTTLE, A NEW FRIEND
+- Подпись: The table grows longer: a second bottle, a new friend.
 - #seasignora #brera #milano #dinner #friends
 
 **W49-M3v-after-dark** (ролик 10 с, 4 кадра)
-- На экране: SEA, SIGNORA AFTER DARK / UNDER THE LAMP, BY THE AQUARIUM
-- Подпись: Sea, Signora after dark: under the lamp, by the aquarium.
+- На экране: BLUE LIGHT, LOW VOICES / THE ROOM AFTER TEN
+- Подпись: Blue light, low voices, the room after ten.
 - #seasignora #milanonight #brera #aquarium #seafood
 
 **W49-EV2p-plan** (картинка, 🔗 plan your event)

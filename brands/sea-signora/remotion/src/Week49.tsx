@@ -14,11 +14,11 @@ const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSiz
 const K: React.CSSProperties = {...M, fontSize: 24, opacity: 0.85, letterSpacing: 4};
 
 type S = {photo?: string; video?: string; from?: number; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string; dark?: number; tiers?: [string, string][]};
-const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines = [], chip, pos, dark = 0.82, tiers = []}) => (
+const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines = [], chip, pos, dark = 0.9, tiers = []}) => (
   <AbsoluteFill style={{background: colors.night}}>
     {photo && <Img src={staticFile(`photos/w49/${photo}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos ?? 'center'}} />}
     {video && <OffthreadVideo src={staticFile(`videos/w49/${video}.mp4`)} startFrom={Math.round(from * 30)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos ?? 'center'}} />}
-    <div style={{position: 'absolute', left: 0, right: 0, height: 1000, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.6}) 50%, rgba(11,11,11,0))`}} />
+    <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.7}) 45%, rgba(11,11,11,0))`}} />
     <div style={{position: 'absolute', left: 80, right: 80, top, textAlign: 'center'}}>
       {kicker && <div style={{...K, marginBottom: 22}}>{kicker}</div>}
       <div style={H}>{h}</div>
@@ -46,9 +46,9 @@ const D0: (S & {id: string; sec?: number})[] = [
 ];
 type Mt = {id: string; shots: string[]; h: string; line: string};
 const MT: Mt[] = [
-  {id: 'W49-M1v-full-house', shots: ['4334-6.0', '4351-8.7', '4360-2.0'], h: 'A full house in Brera', line: 'via fiori chiari 32'},
-  {id: 'W49-M2v-long-tables', shots: ['4330-6.3', '4366-2.3', '4343-7.3', '4361-5.0'], h: 'Long tables, late evenings', line: 'dinner until midnight'},
-  {id: 'W49-M3v-after-dark', shots: ['4345-8.0', '4359-9.2', '4356-4.0', '4331-6.5'], h: 'Sea, Signora after dark', line: 'under the lamp, by the aquarium'},
+  {id: 'W49-M1v-full-house', shots: ['4334-6.0', '4351-8.7', '4360-2.0'], h: 'Not a seat to spare', line: 'brera, in full swing'},
+  {id: 'W49-M2v-long-tables', shots: ['4330-6.3', '4366-2.3', '4343-7.3', '4361-5.0'], h: 'The table grows longer', line: 'a second bottle, a new friend'},
+  {id: 'W49-M3v-after-dark', shots: ['4345-8.0', '4359-9.2', '4356-4.0', '4331-6.5'], h: 'Blue light, low voices', line: 'the room after ten'},
 ];
 const Montage: React.FC<Mt> = ({shots, h, line}) => {
   const each = Math.round(300 / shots.length);
@@ -59,7 +59,7 @@ const Montage: React.FC<Mt> = ({shots, h, line}) => {
           <OffthreadVideo src={staticFile(`videos/w49/${v}.mp4`)} startFrom={6} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </Sequence>
       ))}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 900, background: 'linear-gradient(to bottom, rgba(11,11,11,0.8), rgba(11,11,11,0.45) 50%, rgba(11,11,11,0))'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1150, background: 'linear-gradient(to bottom, rgba(11,11,11,0.92), rgba(11,11,11,0.6) 45%, rgba(11,11,11,0))'}} />
       <div style={{position: 'absolute', left: 80, right: 80, top: 280, textAlign: 'center'}}>
         <div style={H}>{h}</div>
         <div style={{...M, marginTop: 22}}>{line}</div>
