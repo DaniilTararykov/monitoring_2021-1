@@ -9,32 +9,32 @@
 | Ср 02.12 | LOY-02p-yellow · W49-M3v-after-dark |
 | Чт 03.12 | W49-NM1p-new-menu · W49-NM2p-first-taste |
 | Пт 04.12 | C3-04p-toast · C3-05p-closer · C3-07p-last (коктейли с крабом) |
-| Сб 05.12 | W49-NM3p-tomahawk · W49-EV2p-plan |
+| Сб 05.12 | W49-NM3p-tomahawk · W49-EV2v-plan |
 | Вс 06.12 | W49-NM4p-served |
 
 **W49-M1v-full-house** (ролик 10 с, 3 кадра)
-- На экране: NOT A SEAT TO SPARE / BRERA, IN FULL SWING
-- Подпись: Not a seat to spare. Brera, in full swing.
+- На экране: BRERA'S WORST-KEPT SECRET / NOW THE WHOLE CITY KNOWS
+- Подпись: Brera's worst-kept secret. Now the whole city knows.
 - #seasignora #brera #milano #dinnerinmilan #seafood
 
-**W49-EV1p-holidays** (картинка, полный зал)
-- На экране: HOLIDAY EVENTS / THE HOLIDAYS AT SEA, SIGNORA / TABLE CELEBRATION — UP TO 12 GUESTS · À LA CARTE MENU / GROUP EXPERIENCE — 13 TO 40 GUESTS · SET MENU, A CHOICE OF THREE / TAILOR-MADE — 41 TO 150 GUESTS · THE WHOLE RESTAURANT
-- Подпись: The holidays at Sea, Signora: a table for twelve, a dedicated area for forty, or the whole restaurant for up to 150 guests.
+**W49-EV1p-holidays** (картинка, фото фотографа)
+- На экране: HOLIDAY EVENTS / TWELVE GUESTS OR 150 / TABLE CELEBRATION — UP TO 12 GUESTS · À LA CARTE MENU / GROUP EXPERIENCE — 13 TO 40 GUESTS · SET MENU, A CHOICE OF THREE / TAILOR-MADE — 41 TO 150 GUESTS · THE WHOLE RESTAURANT
+- Подпись: Twelve guests or 150: the holidays at Sea, Signora, a table for twelve, a dedicated area for forty, or the whole restaurant for up to 150 guests.
 - #seasignora #holidayevents #corporatedinner #milanevents #brera
 
 **W49-M2v-long-tables** (ролик 10 с, 4 кадра)
-- На экране: THE TABLE GROWS LONGER / A SECOND BOTTLE, A NEW FRIEND
-- Подпись: The table grows longer: a second bottle, a new friend.
+- На экране: DINNER WAS AT EIGHT / NOBODY HAS LEFT YET
+- Подпись: Dinner was at eight. Nobody has left yet.
 - #seasignora #brera #milano #dinner #friends
 
 **W49-M3v-after-dark** (ролик 10 с, 4 кадра)
-- На экране: BLUE LIGHT, LOW VOICES / THE ROOM AFTER TEN
-- Подпись: Blue light, low voices, the room after ten.
+- На экране: THE FISH HAVE SEEN EVERYTHING / AND THEY NEVER TELL
+- Подпись: The fish in our aquarium have seen everything. And they never tell.
 - #seasignora #milanonight #brera #aquarium #seafood
 
-**W49-EV2p-plan** (картинка, 🔗 plan your event)
-- На экране: CORPORATE DINNERS & PRIVATE PARTIES / PLAN YOUR HOLIDAY EVENT / MARKETING@SEASIGNORAREST.COM / +39 373 874 7802
-- Подпись: Corporate dinners and private parties for the holidays. Write to marketing@seasignorarest.com or call +39 373 874 7802.
+**W49-EV2v-plan** (видео 9 с, 🔗 plan your event)
+- На экране: CORPORATE DINNERS & PRIVATE PARTIES / THE OFFICE PARTY, UPGRADED / MARKETING@SEASIGNORAREST.COM / +39 373 874 7802
+- Подпись: The office party, upgraded. Corporate dinners and private parties for the holidays. Write to marketing@seasignorarest.com or call +39 373 874 7802.
 - #seasignora #corporatedinner #holidayparty #milanevents #brera
 
 Шармы 4.12 (C3-04, C3-05, C3-07): тексты и подписи в stories-collab-sempre-si.md.
