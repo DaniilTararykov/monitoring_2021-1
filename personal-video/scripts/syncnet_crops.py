@@ -4,7 +4,9 @@ import cv2, numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
 src, model, out = sys.argv[1:4]
-W, H = 1080, 1920
+_wh = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                               "-of", "csv=p=0", src]).decode().split(",")
+W, H = (1080, 1920) if int(_wh[1]) > int(_wh[0]) else (1920, 1080)      # portrait or landscape, never squashed
 lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
     base_options=BaseOptions(model_asset_path=model), running_mode=vision.RunningMode.IMAGE))
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps=25,scale={W}:{H}", "-f", "rawvideo",

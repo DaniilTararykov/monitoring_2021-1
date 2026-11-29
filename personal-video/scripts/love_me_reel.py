@@ -243,6 +243,13 @@ def take_time(s, t):
     return s["pass"] + t + sh
 
 
+def frame_index(tt, s0):
+    """source frame shown for take time tt; the tiny bias keeps a constant offset that sits exactly on half a frame
+    from flipping between two frames from one output frame to the next (that showed as a repeated frame every
+    few frames)"""
+    return int(np.floor((tt - s0) * FPS + 0.5 + 1e-4))
+
+
 def seg_s0(s):
     """frames are indexed from s0 (half a second before the segment's first frame unless the planner set it): the
     planner analyses the very same decode, so a frame index means the same picture there and here"""
@@ -268,7 +275,7 @@ if __name__ == "__main__":
         if s is not cur:
             cur, s0 = s, seg_s0(s)
             gen, gi = reader(s["take"], s0), -1
-        want = int(round((take_time(s, t) - s0) * FPS))
+        want = frame_index(take_time(s, t), s0)
         while gi < want:
             last = next(gen)
             gi += 1
@@ -281,6 +288,9 @@ if __name__ == "__main__":
             prev_raw = last
         f = grade(raw.astype(np.float32), s.get("look", "A"))
         ti = at(E.get("titles", []), t)
+        if ti and "width_to" in ti:            # the title grows smoothly through the interval
+            u = float(np.clip((t - ti["t0"]) / (min(ti["t1"], N / FPS) - ti["t0"]), 0, 1))
+            ti = dict(ti, width=round(ti["width"] + (ti["width_to"] - ti["width"]) * u, 3))
         if ti and k not in BLEND:              # no title on the two dissolved hand frames of a cut
             a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a

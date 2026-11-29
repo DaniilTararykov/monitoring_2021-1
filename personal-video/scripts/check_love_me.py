@@ -40,7 +40,7 @@ END = 20.67
 for i, s in enumerate(E["segments"]):
     t1 = min(s["t1"], END)
     F = frames(s["take"], take_time(s, s["t0"]), t1 - s["t0"])
-    sharp, chins, brows = [], [], []
+    sharp, chins, brows, eyes = [], [], [], []
     for j, f in enumerate(F):
         r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=f.copy()))
         sm = f[::8, ::8].astype(np.int16)
@@ -55,6 +55,7 @@ for i, s in enumerate(E["segments"]):
         crop = cv2.resize(crop, (200, int(200 * crop.shape[0] / max(1, crop.shape[1]))))
         sharp.append(cv2.Laplacian(crop, cv2.CV_32F).var())
         chins.append(L[152].y)
+        eyes.append((L[159].y + L[386].y) / 2)
         brows.append(L[10].y - 0.35 * (L[152].y - L[10].y))      # roughly the top of his hair
     sharp = np.array(sharp)
     ref = np.nanpercentile(sharp, 85) if np.isfinite(sharp).any() else 1
@@ -62,6 +63,7 @@ for i, s in enumerate(E["segments"]):
     s["soft"] = round(len(soft) / max(1, np.isfinite(sharp).sum()), 3)
     s["chin"] = round(float(np.percentile(chins, 90)), 3) if chins else None
     s["head"] = round(float(np.percentile(brows, 10)), 3) if brows else None
+    s["eyes"] = round(float(np.median(eyes)), 3) if eyes else None
     print(f"{i}: {s['take']}@{s['pass']} {s['t0']:.2f}-{t1:.2f} look {s['look']}  soft {s['soft']:.0%}"
           f" {' '.join(f'{t:.2f}' for t in soft)}  chin(90%) {s['chin']}")
 if WRITE:
@@ -70,9 +72,10 @@ if WRITE:
                 and s.get("chin")]
         if segs and E.get("title_pos") == "center":
             # the reference look: the word behind him, its middle at his chin line, never above his mouth
-            for k in ("top", "bottom"):
+            # the word behind his head: its top at his eye line, so the letters frame his face and he covers the middle
+            for k in ("yc", "bottom"):
                 ti.pop(k, None)
-            ti["yc"] = round(max(s["chin"] for s in segs) + 0.01, 3)
+            ti["top"] = round(float(np.median([s["eyes"] for s in segs])), 3)
         elif segs:
             ti.pop("top", None)
             # bottom of the letters a little below the top of his head (the highest it gets in the segment), so his

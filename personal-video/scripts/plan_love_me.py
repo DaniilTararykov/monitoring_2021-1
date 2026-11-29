@@ -131,7 +131,7 @@ def build(path, extra_b):
         s0e = seg_s0(s)
         n_e = int((TARGET[i] + 0.4 - s["t0"] + 0.5) * FPS) + 2
         ce = coverage(frames(n, s0e, n_e))
-        idx = lambda k: int(round((take_time(s, k / FPS) - s0e) * FPS))
+        idx = lambda k: int(np.floor((take_time(s, k / FPS) - s0e) * FPS + 0.5 + 1e-4))
         ks = [k for k in range(int(round((TARGET[i] - 0.3) * FPS)), int(round((TARGET[i] + 0.3) * FPS)))
               if 0 <= idx(k) < len(ce)]
         ln, lst = path[i + 1].split("@")
