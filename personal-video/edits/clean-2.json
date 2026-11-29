@@ -1,0 +1,242 @@
+{
+ "src_dir": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/r2/src",
+ "seg_model": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/models/selfie_multiclass.tflite",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "take": "IMG_4686",
+   "pass": 53.17,
+   "look": "A",
+   "lip": -0.042,
+   "end_shift": 0.0667,
+   "ease_from": 0.35,
+   "soft": 0.0,
+   "chin": 0.642,
+   "head": 0.175,
+   "eyes": 0.378
+  },
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "take": "IMG_4693",
+   "pass": 90.73,
+   "look": "B",
+   "s0": 90.83,
+   "lip": -0.033,
+   "shift": 0.1333,
+   "ease_to": 1.95,
+   "end_shift": 0.2,
+   "ease_from": 2.3167,
+   "soft": 0.0,
+   "chin": 0.625,
+   "head": 0.173,
+   "eyes": 0.377
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "take": "IMG_4688",
+   "pass": 65.64,
+   "look": "A",
+   "s0": 68.04,
+   "lip": -0.035,
+   "shift": 0.1667,
+   "ease_to": 3.9167,
+   "end_shift": 0.0667,
+   "ease_from": 3.4833,
+   "soft": 0.0,
+   "chin": 0.672,
+   "head": 0.18,
+   "eyes": 0.395
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "take": "IMG_4693",
+   "pass": 28.57,
+   "look": "B",
+   "s0": 31.87,
+   "lip": -0.033,
+   "shift": 0.1667,
+   "ease_to": 5.0833,
+   "soft": 0.03,
+   "chin": 0.628,
+   "head": 0.148,
+   "eyes": 0.372
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "take": "IMG_4683",
+   "pass": 1.28,
+   "look": "A",
+   "s0": 6.98,
+   "lip": -0.045,
+   "end_shift": 0.0333,
+   "ease_from": 6.75,
+   "soft": 0.091,
+   "chin": 0.629,
+   "head": 0.157,
+   "eyes": 0.358
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.316666666666666,
+   "take": "IMG_4693",
+   "pass": 194.33,
+   "look": "B",
+   "s0": 200.8,
+   "lip": -0.033,
+   "end_shift": 0.0333,
+   "ease_from": 8.9167,
+   "soft": 0.0,
+   "chin": 0.63,
+   "head": 0.11,
+   "eyes": 0.348
+  },
+  {
+   "t0": 9.316666666666666,
+   "t1": 14.716666666666667,
+   "take": "IMG_4681",
+   "pass": 14.4,
+   "look": "A",
+   "s0": 23.05,
+   "lip": -0.039,
+   "shift": 0.1667,
+   "ease_to": 10.5167,
+   "end_shift": -0.0333,
+   "ease_from": 14.3167,
+   "soft": 0.065,
+   "chin": 0.573,
+   "head": 0.132,
+   "eyes": 0.327
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 30.0,
+   "take": "IMG_4693",
+   "pass": 459.75,
+   "look": "B",
+   "s0": 473.77,
+   "lip": -0.033,
+   "soft": 0.3,
+   "chin": 0.703,
+   "head": 0.137,
+   "eyes": 0.387
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.316666666666666,
+   "t1": 9.8,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.8,
+   "t1": 10.4,
+   "left": "do you",
+   "right": "love me?"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.97,
+   "left": "I tell her",
+   "right": "only partly"
+  },
+  {
+   "t0": 11.97,
+   "t1": 13.4,
+   "left": "I only love",
+   "right": "my bed"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.716666666666667,
+   "left": "and my mama",
+   "right": "I'm sorry"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "width": 0.66,
+   "top": 0.377
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "width": 0.66,
+   "top": 0.372
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.316666666666666,
+   "width": 0.66,
+   "top": 0.348
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 30.0,
+   "width": 0.6,
+   "width_to": 0.95,
+   "top": 0.387
+  }
+ ],
+ "style": {
+  "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Montserrat.ttf",
+  "title_axes": [
+   800
+  ],
+  "title_text": "LOVE ME",
+  "title_rgb": [
+   96,
+   0,
+   8
+  ],
+  "title_alpha": 0.93,
+  "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/InstrumentSerif-Regular.ttf",
+  "cap_size": 0.066,
+  "cap_rgb": [
+   246,
+   242,
+   236
+  ],
+  "cap_shadow": 0.35,
+  "cap_left": 0.24,
+  "cap_right": 0.76
+ },
+ "grade": {
+  "sat": 0.55,
+  "exp": 0.8,
+  "contrast": 1.12,
+  "tint": [
+   1.02,
+   0.98,
+   0.96
+  ],
+  "vignette": 0.35
+ },
+ "name": "noir-red",
+ "title_pos": "center"
+}

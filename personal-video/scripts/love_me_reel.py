@@ -129,11 +129,11 @@ def caption_layout(caps, frame):
     y0, y1 = int(STYLE["cap_y"] * H - 0.09 * H), int(STYLE["cap_y"] * H + 0.03 * H)
     band = cv2.dilate(neon.astype(np.uint8), np.ones((31, 31), np.uint8))[y0:y1].any(0)
     base = STYLE["cap_left"]
-    for e in [base] + [x for i in range(1, 10) for x in (base - 0.01 * i, base + 0.01 * i)]:
+    for e in [base] + [x for i in range(1, 26) for x in (base - 0.01 * i, base + 0.01 * i)]:   # out first, then in
         spans = [(e - wl, e), (1 - e, 1 - e + wr)]
         if e - wl < 0.025 or 1 - e + wr > 0.975:
             continue
-        if not any(band[max(0, int(x0 * W) - 16):int(x1 * W) + 16].any() for x0, x1 in spans):
+        if not any(band[max(0, int(x0 * W) - 40):int(x1 * W) + 40].any() for x0, x1 in spans):   # a clear gap
             return e, 1 - e
     return base, 1 - base
 
@@ -240,7 +240,7 @@ def take_time(s, t):
     if "end_shift" in s:                       # ease in before the cut so his hand peaks on the last frame
         last = s["t1"] - 0.5 / FPS
         sh += s["end_shift"] * float(np.clip((t - s["ease_from"]) / (last - s["ease_from"]), 0, 1))
-    return s["pass"] + t + sh
+    return s["pass"] + t + sh + s.get("lip", 0.0)      # lip: this take's own lips-vs-song offset (SyncNet)
 
 
 def frame_index(tt, s0):
@@ -263,7 +263,7 @@ if __name__ == "__main__":
                             "-map", "1:a", "-t", f"{(k_to - k_from) / FPS:.3f}", "-c:v", "libx264", "-preset", "slow",
                             "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
                             "+faststart", OUT], stdin=subprocess.PIPE)
-    cur, gen, s0, gi, last, prev_raw = None, None, 0.0, -1, None, None
+    cur, gen, s0, gi, last, prev_raw, prev_src = None, None, 0.0, -1, None, None, None
     cap_seg, cap_pos = None, None
     BLEND = {}
     for x in (E["segments"][1:] if E.get("dissolve") else []):     # off by default: plain cuts, as the reference
@@ -277,9 +277,22 @@ if __name__ == "__main__":
             gen, gi = reader(s["take"], s0), -1
         want = frame_index(take_time(s, t), s0)
         while gi < want:
-            last = next(gen)
+            prev_src, last = last, next(gen)
             gi += 1
         raw = last
+        # while a take is being eased (shift / end_shift) its frames fall between source frames: show the in-between
+        # as a mix of the two neighbours instead of repeating one (a repeated frame reads as a stutter)
+        if ("ease_to" in s and t < s["ease_to"]) or ("end_shift" in s and t >= s.get("ease_from", 99)):
+            exact = (take_time(s, t) - s0) * FPS
+            frac = exact - np.floor(exact + 1e-4)
+            nxt_needed = frac > 0.15 and frac < 0.85
+            if nxt_needed:
+                if gi == int(np.floor(exact + 1e-4)):
+                    prev_src, last = last, next(gen)       # fetch the next source frame (stays current next time)
+                    gi += 1
+                    raw = (prev_src.astype(np.float32) * (1 - frac) + last.astype(np.float32) * frac).astype(np.uint8)
+                elif prev_src is not None:
+                    raw = (prev_src.astype(np.float32) * (1 - frac) + last.astype(np.float32) * frac).astype(np.uint8)
         # a hand-to-hand cut: the early take's covered frame dissolves into the late one over two frames, so the
         # two swipes read as one movement
         if k in BLEND and prev_raw is not None and skin_share(raw) > 0.4 and skin_share(prev_raw) > 0.4:

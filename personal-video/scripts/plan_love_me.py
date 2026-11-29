@@ -75,9 +75,12 @@ def cut_score(e, l, i, elook):
             fast_e = pe[0] - (beat - 1 / 30)
             if fast_e < -1 / 30 or fast_e > 0.2:
                 continue
-            after = lv[(lt >= beat - 0.02) & (lt <= beat + 0.3)]
-            dirty = float(after.max()) if len(after) else 1
-            best = max(best, pe[1] - 0.5 * max(0, fast_e) - 4 * max(0, dirty - 0.15))
+            # the late take may start up to 0.17 s into itself, on its first clean frame after its own swipe
+            ok_t = [t for t in lt if beat - 0.02 <= t <= beat + 0.17
+                    and lv[(lt >= t) & (lt <= t + 0.25)].max() < 0.15]
+            if not ok_t:
+                continue
+            best = max(best, pe[1] - 0.5 * max(0, fast_e) - 1.5 * (ok_t[0] - beat))
         return best
     # the cut sits on the beat; his swipes may be pulled onto it only by speeding the take up (a slowed take shows)
     best = -9
@@ -128,9 +131,10 @@ def coverage(F):
 
 def take_time(s, t):
     sh = s.get("shift", 0.0)
+    lip = s.get("lip", 0.0)
     if "ease_to" in s:
         sh *= float(np.clip((s["ease_to"] - t) / (s["ease_to"] - s["t0"]), 0, 1))
-    return s["pass"] + t + sh
+    return s["pass"] + t + sh + lip
 
 
 def seg_s0(s):
@@ -145,7 +149,7 @@ def build(path, extra_b):
         n, st = p.split("@")
         s = {"t0": t0, "t1": END, "take": f"IMG_46{n}", "pass": float(st), "look": LOOKS[i]}
         if CLEAN and i == 0 and LIP.get(p):
-            s["shift"] = LIP[p]
+            s["lip"] = LIP[p]
         s.update(pend)
         segs.append(s)
         if i == len(path) - 1:
@@ -169,17 +173,21 @@ def build(path, extra_b):
                 ke = max(ks2, key=lambda k: ce[idx(k)])
                 lip = LIP.get(path[i + 1], 0.0)
                 j0 = int(np.floor((float(lst) + kc / FPS + lip - s0l) * FPS + 0.5 + 1e-4))
-                dirty = float(cl[j0:j0 + 9].max()) if j0 < len(cl) else 1.0
-                options.append((ce[idx(ke)] - 2 * max(0, dirty - 0.15), kc, ke, dirty))
-            _, kc, ke, dirty = max(options)
+                js = [j for j in range(j0, j0 + 6) if j + 8 <= len(cl) and cl[j:j + 8].max() < 0.15]
+                jl = js[0] if js else j0 + 5
+                dirty = float(cl[jl:jl + 8].max())
+                options.append((ce[idx(ke)] - 2 * max(0, dirty - 0.15) - 1.5 * (jl - j0) / FPS, kc, ke, dirty, jl - j0))
+            _, kc, ke, dirty, ahead = max(options)
             tc = (kc - 0.5) / FPS
             s["t1"] = tc
             if ke != kc - 1:
                 s["end_shift"] = round((ke - (kc - 1)) / FPS, 4)
                 s["ease_from"] = round(tc - 0.4, 4)
             print(f"  cut {i + 1} on the beat {kc / FPS:6.3f}s  {p} hand {ce[idx(ke)]:.2f} (moved {(kc - 1 - ke) * 1000 / FPS:+.0f} ms)"
-                  f" -> {path[i + 1]} clean start, its hand at most {dirty:.2f} in the next 0.3 s")
-            t0, pend = tc, {"s0": round(s0l, 4), "shift": LIP.get(path[i + 1], 0.0)}
+                  f" -> {path[i + 1]} starts {ahead * 1000 / FPS:.0f} ms in, on a clean frame (hand {dirty:.2f})")
+            t0, pend = tc, {"s0": round(s0l, 4), "lip": LIP.get(path[i + 1], 0.0)}
+            if ahead:                          # played back to exact sync over 1.2 s (at most ~14% slower)
+                pend.update(shift=round(ahead / FPS, 4), ease_to=round(tc + 1.2, 4))
             continue
         options = []
         for beat in ON_BEAT[i]:

@@ -1,0 +1,244 @@
+{
+ "src_dir": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/r2/src",
+ "seg_model": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/models/selfie_multiclass.tflite",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "take": "IMG_4686",
+   "pass": 94.62,
+   "look": "A",
+   "lip": -0.059,
+   "end_shift": 0.1,
+   "ease_from": 0.35,
+   "soft": 0.1,
+   "chin": 0.681,
+   "head": 0.193,
+   "eyes": 0.406
+  },
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "take": "IMG_4693",
+   "pass": 486.61,
+   "look": "B",
+   "s0": 486.71,
+   "lip": -0.033,
+   "shift": 0.1333,
+   "ease_to": 1.95,
+   "end_shift": 0.1,
+   "ease_from": 2.3167,
+   "soft": 0.0,
+   "chin": 0.646,
+   "head": 0.166,
+   "eyes": 0.387
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "take": "IMG_4688",
+   "pass": 65.64,
+   "look": "A",
+   "s0": 68.04,
+   "lip": -0.035,
+   "shift": 0.1667,
+   "ease_to": 3.9167,
+   "end_shift": 0.0667,
+   "ease_from": 3.4833,
+   "soft": 0.0,
+   "chin": 0.672,
+   "head": 0.18,
+   "eyes": 0.395
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "take": "IMG_4693",
+   "pass": 252.55,
+   "look": "B",
+   "s0": 255.85,
+   "lip": -0.033,
+   "shift": 0.1333,
+   "ease_to": 5.0833,
+   "soft": 0.0,
+   "chin": 0.638,
+   "head": 0.165,
+   "eyes": 0.386
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "take": "IMG_4688",
+   "pass": 44.92,
+   "look": "A",
+   "s0": 50.62,
+   "lip": -0.038,
+   "shift": 0.1667,
+   "ease_to": 7.4167,
+   "end_shift": 0.1667,
+   "ease_from": 6.75,
+   "soft": 0.0,
+   "chin": 0.695,
+   "head": 0.16,
+   "eyes": 0.393
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.116666666666667,
+   "take": "IMG_4693",
+   "pass": 273.27,
+   "look": "B",
+   "s0": 279.74,
+   "lip": -0.033,
+   "shift": 0.0333,
+   "ease_to": 8.35,
+   "end_shift": 0.0667,
+   "ease_from": 8.7167,
+   "soft": 0.0,
+   "chin": 0.63,
+   "head": 0.129,
+   "eyes": 0.361
+  },
+  {
+   "t0": 9.116666666666667,
+   "t1": 14.716666666666667,
+   "take": "IMG_4688",
+   "pass": 24.2,
+   "look": "A",
+   "s0": 32.85,
+   "lip": -0.041,
+   "end_shift": -0.0333,
+   "ease_from": 14.3167,
+   "soft": 0.041,
+   "chin": 0.687,
+   "head": 0.164,
+   "eyes": 0.396
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 30.0,
+   "take": "IMG_4693",
+   "pass": 70.01,
+   "look": "B",
+   "s0": 84.03,
+   "lip": -0.033,
+   "soft": 0.144,
+   "chin": 0.647,
+   "head": 0.133,
+   "eyes": 0.377
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 0.75,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 2.716666666666667,
+   "t1": 3.8833333333333333,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 6.216666666666667,
+   "t1": 7.15,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.116666666666667,
+   "t1": 9.8,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.8,
+   "t1": 10.4,
+   "left": "do you",
+   "right": "love me?"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.97,
+   "left": "I tell her",
+   "right": "only partly"
+  },
+  {
+   "t0": 11.97,
+   "t1": 13.4,
+   "left": "I only love",
+   "right": "my bed"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.716666666666667,
+   "left": "and my mama",
+   "right": "I'm sorry"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.75,
+   "t1": 2.716666666666667,
+   "width": 0.627,
+   "top": 0.387
+  },
+  {
+   "t0": 3.8833333333333333,
+   "t1": 6.216666666666667,
+   "width": 0.627,
+   "top": 0.386
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.116666666666667,
+   "width": 0.627,
+   "top": 0.361
+  },
+  {
+   "t0": 14.716666666666667,
+   "t1": 30.0,
+   "width": 0.6,
+   "width_to": 0.95,
+   "top": 0.377
+  }
+ ],
+ "style": {
+  "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/UnifrakturMaguntia-Book.ttf",
+  "title_text": "Love me",
+  "title_rgb": [
+   178,
+   14,
+   22
+  ],
+  "title_alpha": 0.96,
+  "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/CormorantGaramond-Italic.ttf",
+  "cap_axes": [
+   400
+  ],
+  "cap_size": 0.066,
+  "cap_rgb": [
+   248,
+   244,
+   240
+  ],
+  "cap_left": 0.2,
+  "cap_right": 0.8,
+  "cap_shadow": 0.35
+ },
+ "grade": {
+  "sat": 0.58,
+  "exp": 0.8,
+  "contrast": 1.2,
+  "tint": [
+   1.04,
+   0.95,
+   0.99
+  ],
+  "vignette": 0.45
+ },
+ "name": "gothic",
+ "title_pos": "center"
+}
