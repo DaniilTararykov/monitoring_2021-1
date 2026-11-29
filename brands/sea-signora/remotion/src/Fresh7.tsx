@@ -6,7 +6,7 @@ import {Story} from './Week50';
 
 loadBrandFonts();
 
-// Fresh formats (set 7) (client 30.11: «что-то совсем свежее»): a guest review in the guest's words (translated to English
+// Fresh formats (set 7). Review photo (client 30.11): the chef at work, from the earlier shoot (folder 1ds46…, _-132). (client 30.11: «что-то совсем свежее»): a guest review in the guest's words (translated to English
 // from Italian, Beatrice), a triptych and a diptych of plates, a 2×2 cocktail grid, plus single photo stories.
 // Still the classic look: photography on the night colour, static Skanaus caps + mono, no bands or plates over images.
 // client 30.11: Signora colours, safe zones (nothing in the top 250 / bottom 340 px), readability. Frames sit on the
@@ -30,8 +30,8 @@ const Head: React.FC<{h: string; line: string}> = ({h, line}) => (
 const Review: React.FC = () => (
   <AbsoluteFill style={{background: G}}>
     <div style={{...K, position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center'}}>guest review</div>
-    <Cover src="s46" style={{left: 70, top: 330, width: 940, height: 600}} pos="center 34%" />
-    <div style={{position: 'absolute', left: 80, right: 80, top: 975, textAlign: 'center'}}>
+    <Cover src="chef132" style={{left: 190, top: 320, width: 700, height: 700}} pos="center 48%" />
+    <div style={{position: 'absolute', left: 80, right: 80, top: 1055, textAlign: 'center'}}>
       <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 42, lineHeight: 1.36, color: colors.ivory, textWrap: 'balance'} as React.CSSProperties}>
         “I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!”
       </div>
