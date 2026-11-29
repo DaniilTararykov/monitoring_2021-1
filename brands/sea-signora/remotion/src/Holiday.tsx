@@ -23,4 +23,19 @@ const HolidayHours: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
-export const HOLIDAY = [{id: 'HOL-01p-holiday-hours', view: HolidayHours}];
+
+// client 29.11: the same dates on their green holiday background (gold logo on top, gold star below); text in the
+// empty middle, ivory on the green.
+const Green: React.FC = () => (
+  <AbsoluteFill style={{background: '#08603a'}}>
+    <Img src={staticFile('photos/hol/green.png')} style={{width: '100%', height: '100%'}} />
+    <div style={{position: 'absolute', left: 100, right: 100, top: 770, textAlign: 'center'}}>
+      <div style={{...H, fontSize: 84}}>Holiday hours</div>
+      <div style={{...M, fontSize: 40, marginTop: 56}}>24 & 25 December</div>
+      <div style={{...M, textTransform: 'uppercase', fontSize: 32, opacity: 0.85}}>closed</div>
+      <div style={{...M, fontSize: 40, marginTop: 40}}>31 December & 1 January</div>
+      <div style={{...M, textTransform: 'uppercase', fontSize: 32, opacity: 0.85}}>closed</div>
+    </div>
+  </AbsoluteFill>
+);
+export const HOLIDAY = [{id: 'HOL-01p-holiday-hours', view: HolidayHours}, {id: 'HOL-02p-green', view: Green}];
