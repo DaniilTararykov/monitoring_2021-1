@@ -12,12 +12,12 @@ const H: React.CSSProperties = {fontFamily: fonts.display, fontSize: 62, lineHei
 const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSize: 30, lineHeight: 1.45, letterSpacing: 1, textTransform: 'uppercase', color: colors.ivory, textWrap: 'balance'} as React.CSSProperties;
 const K: React.CSSProperties = {...M, fontSize: 24, opacity: 0.85, letterSpacing: 4};
 
-type S = {photo?: string; video?: string; shots?: string[]; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string};
+export type S = {photo?: string; video?: string; shots?: string[]; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string};
 const Grad: React.FC<{at: 'top' | 'bottom'}> = ({at}) => (
   <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,0.9), rgba(11,11,11,0.6) 45%, rgba(11,11,11,0))`}} />
 );
 const V: React.FC<{src: string}> = ({src}) => <OffthreadVideo src={staticFile(`videos/w49/${src}.mp4`)} startFrom={6} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />;
-const Story: React.FC<S> = ({photo, video, shots, at, top, kicker, h, lines = [], chip, pos}) => {
+export const Story: React.FC<S> = ({photo, video, shots, at, top, kicker, h, lines = [], chip, pos}) => {
   const each = shots ? Math.round(300 / shots.length) : 0;
   return (
     <AbsoluteFill style={{background: colors.night}}>
