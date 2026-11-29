@@ -28,7 +28,7 @@ FPS, W, H = 30, 1920, 1080
 DUR = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                      SONG]).decode())
 N = int(DUR * FPS)
-TITLE_RGB = (112, 4, 6)
+TITLE_RGB = (100, 2, 4)
 TITLE_ALPHA = 0.92
 
 
@@ -80,7 +80,7 @@ def caption_alpha(left, right):
         f = ImageFont.truetype(E["caption_font"], int(0.060 * H))
         im = Image.new("L", (W, H), 0)
         d = ImageDraw.Draw(im)
-        for text, cx in ((left, 0.21), (right, 0.79)):
+        for text, cx in ((left, E.get("cap_left", 0.21)), (right, E.get("cap_right", 0.79))):
             if text:
                 bb = f.getbbox(text)
                 d.text((cx * W - (bb[2] - bb[0]) / 2 - bb[0], 0.53 * H - bb[3]), text, font=f, fill=255)
@@ -103,7 +103,15 @@ def person(frame, ts_ms):
     bg = r.confidence_masks[0].numpy_view()
     m = 1 - cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR)
     m = np.clip((m - 0.25) / 0.5, 0, 1)
-    return cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+    # keep only big blobs (him, his hand): the segmenter also grabs thin neon tubes on the wall
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8), 8)
+    keep = np.zeros(n, bool)
+    if n > 1:
+        areas = st[1:, cv2.CC_STAT_AREA]
+        keep[1 + int(np.argmax(areas))] = True              # him
+        keep[1:] |= areas > 0.05 * W * H                    # a big hand in front of the lens
+    big = cv2.dilate(keep[lab].astype(np.uint8), np.ones((9, 9), np.uint8))
+    return cv2.GaussianBlur(m * big, (0, 0), 1.5)[..., None]
 
 
 def at(items, t):
@@ -114,14 +122,28 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                         "-r", str(FPS), "-i", "-", "-i", SONG, "-map", "0:v", "-map", "1:a", "-t", f"{N / FPS:.3f}",
                         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
-cur, gen = None, None
+def take_time(s, t):
+    """take time shown at song time t; "shift" (s) can ease linearly back to 0 by song time "ease_to" (used to line
+    up two hand swipes at a transition, then return to exact lip sync)"""
+    sh = s.get("shift", 0.0)
+    if "ease_to" in s:
+        sh *= float(np.clip((s["ease_to"] - t) / (s["ease_to"] - s["t0"]), 0, 1))
+    return s["pass"] + t + sh
+
+
+cur, gen, g0, gi, last = None, None, 0.0, -1, None
 for k in range(N):
     t = k / FPS
     s = at(E["segments"], t)
     if s is not cur:
         cur = s
-        gen = reader(s["take"], s["pass"] + t + s.get("shift", 0.0))
-    f = next(gen).astype(np.float32)
+        g0 = take_time(s, t)
+        gen, gi = reader(s["take"], g0), -1
+    want = int(round((take_time(s, t) - g0) * FPS))
+    while gi < want:
+        last = next(gen)
+        gi += 1
+    f = last.astype(np.float32)
     ti = at(E.get("titles", []), t)
     if ti:
         a = title_alpha(ti["width"], ti["yc"]) * TITLE_ALPHA * (1 - person(f.astype(np.uint8), int(t * 1000)))

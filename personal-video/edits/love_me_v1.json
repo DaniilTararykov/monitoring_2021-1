@@ -1,0 +1,188 @@
+{
+ "src_dir": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/r2/src",
+ "seg_model": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/models/selfie_multiclass.tflite",
+ "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Montserrat.ttf",
+ "caption_font": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 0.7,
+   "take": "IMG_4689",
+   "pass": 8.57,
+   "look": "A"
+  },
+  {
+   "t0": 0.7,
+   "t1": 3.0,
+   "take": "IMG_4693",
+   "pass": 486.61,
+   "look": "B"
+  },
+  {
+   "t0": 3.0,
+   "t1": 3.9,
+   "take": "IMG_4688",
+   "pass": 44.92,
+   "look": "A"
+  },
+  {
+   "t0": 3.9,
+   "t1": 6.23,
+   "take": "IMG_4690",
+   "pass": 20.76,
+   "look": "B"
+  },
+  {
+   "t0": 6.23,
+   "t1": 7.1,
+   "take": "IMG_4686",
+   "pass": 94.62,
+   "look": "A",
+   "why": "hand covers 97% of the lens at 7.067"
+  },
+  {
+   "t0": 7.1,
+   "t1": 9.2,
+   "take": "IMG_4693",
+   "pass": 439.02,
+   "look": "B",
+   "shift": -0.033,
+   "ease_to": 7.4,
+   "why": "its hand covers 99% at 7.067: first frame continues the swipe"
+  },
+  {
+   "t0": 9.2,
+   "t1": 14.7,
+   "take": "IMG_4682",
+   "pass": 1.89,
+   "look": "A",
+   "why": "swipe peaks at 14.667"
+  },
+  {
+   "t0": 14.7,
+   "t1": 17.53,
+   "take": "IMG_4693",
+   "pass": 335.43,
+   "look": "B",
+   "shift": -0.083,
+   "ease_to": 15.2,
+   "why": "its swipe peaks at 14.617: starts on it"
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "take": "IMG_4693",
+   "pass": 111.44,
+   "look": "B"
+  },
+  {
+   "t0": 18.43,
+   "t1": 30.0,
+   "take": "IMG_4692",
+   "pass": 40.49,
+   "look": "B"
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 0.7,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 3.0,
+   "t1": 3.9,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 6.23,
+   "t1": 7.0,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.2,
+   "t1": 9.8,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.8,
+   "t1": 10.4,
+   "left": "do you",
+   "right": "love me?"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.97,
+   "left": "I tell her",
+   "right": "only partly"
+  },
+  {
+   "t0": 11.97,
+   "t1": 13.4,
+   "left": "I only love",
+   "right": "my bed"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.6,
+   "left": "and my mama",
+   "right": "I'm sorry"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.7,
+   "t1": 3.0,
+   "width": 0.66,
+   "yc": 0.56
+  },
+  {
+   "t0": 3.9,
+   "t1": 6.23,
+   "width": 0.66,
+   "yc": 0.56
+  },
+  {
+   "t0": 7.1,
+   "t1": 9.2,
+   "width": 0.66,
+   "yc": 0.56
+  },
+  {
+   "t0": 14.7,
+   "t1": 16.3,
+   "width": 0.62,
+   "yc": 0.57
+  },
+  {
+   "t0": 16.3,
+   "t1": 17.53,
+   "width": 0.78,
+   "yc": 0.57
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "width": 0.88,
+   "yc": 0.58
+  },
+  {
+   "t0": 18.43,
+   "t1": 19.2,
+   "width": 0.94,
+   "yc": 0.58
+  },
+  {
+   "t0": 19.2,
+   "t1": 30.0,
+   "width": 1.0,
+   "yc": 0.59
+  }
+ ],
+ "cap_left": 0.3,
+ "cap_right": 0.72
+}
