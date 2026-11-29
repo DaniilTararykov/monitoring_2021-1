@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {brandPalette, colors, fonts} from '../../tokens';
 import {loadBrandFonts} from './fonts';
 
@@ -13,8 +13,8 @@ const H: React.CSSProperties = {fontFamily: fonts.display, fontSize: 62, lineHei
 const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSize: 30, lineHeight: 1.45, letterSpacing: 1, textTransform: 'uppercase', color: colors.ivory, textWrap: 'balance'} as React.CSSProperties;
 const K: React.CSSProperties = {...M, fontSize: 24, opacity: 0.85, letterSpacing: 4};
 
-type S = {photo?: string; video?: string; from?: number; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string; dark?: number};
-const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines = [], chip, pos, dark = 0.82}) => (
+type S = {photo?: string; video?: string; from?: number; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string; dark?: number; tiers?: [string, string][]};
+const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines = [], chip, pos, dark = 0.82, tiers = []}) => (
   <AbsoluteFill style={{background: colors.night}}>
     {photo && <Img src={staticFile(`photos/w49/${photo}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos ?? 'center'}} />}
     {video && <OffthreadVideo src={staticFile(`videos/w49/${video}.mp4`)} startFrom={Math.round(from * 30)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos ?? 'center'}} />}
@@ -23,6 +23,7 @@ const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines =
       {kicker && <div style={{...K, marginBottom: 22}}>{kicker}</div>}
       <div style={H}>{h}</div>
       {lines.map((l, i) => <div key={i} style={{...M, marginTop: i === 0 ? 22 : 8}}>{l}</div>)}
+      {tiers.map(([t, d]) => <div key={t} style={{marginTop: 30}}><div style={{...H, fontSize: 40}}>{t}</div><div style={{...M, fontSize: 26, marginTop: 6}}>{d}</div></div>)}
     </div>
     {chip && (
       <div style={{position: 'absolute', left: 0, right: 0, top: 1660, display: 'flex', justifyContent: 'center'}}>
@@ -32,21 +33,38 @@ const Story: React.FC<S> = ({photo, video, from = 0, at, top, kicker, h, lines =
   </AbsoluteFill>
 );
 
-const D: (S & {id: string; sec?: number})[] = [
-  // holiday events (client 29.11: «двигать ивенты»; footage of a full room). Tiers from the client's «Le feste» text.
-  {id: 'W49-E1v-holidays', video: '4321', at: 'top', top: 270, sec: 9, kicker: 'holiday events', h: 'The holidays at Sea, Signora', lines: ['a touch of excellence in every event']},
-  {id: 'W49-E2v-table', video: '4334', at: 'top', top: 270, sec: 9, kicker: 'table celebration', h: 'Up to 12 guests', lines: ['à la carte menu']},
-  {id: 'W49-E3v-group', video: '4354', at: 'top', top: 270, sec: 9, kicker: 'group experience', h: 'From 13 to 40 guests', lines: ['a dedicated area', 'set menu, a choice of three']},
-  {id: 'W49-E4v-tailor', video: '4339', at: 'top', top: 270, sec: 9, kicker: 'tailor-made experience', h: 'From 41 to 150 guests', lines: ['the whole restaurant, exclusively yours', 'every detail made to measure']},
-  {id: 'W49-E5v-plan', video: '4362', at: 'top', top: 270, sec: 9, kicker: 'corporate dinners & private parties', h: 'Plan your holiday event', lines: ['marketing@seasignorarest.com', '+39 373 874 7802'], chip: 'plan your event'},
-  // life in the room
-  {id: 'W49-L1v-full-house', video: '4337', at: 'top', top: 270, sec: 9, h: 'A full house in Brera', lines: ['via fiori chiari 32']},
-  {id: 'W49-L2v-table', video: '4365', at: 'top', top: 270, sec: 9, h: 'Tables for everyone', lines: ['dinner from 19:00 to midnight']},
-  {id: 'W49-L3v-evening', video: '4341', at: 'top', top: 270, sec: 9, h: 'The room after dark', lines: ['save your seat for the season'], chip: 'reserve now'},
+const D0: (S & {id: string; sec?: number})[] = [
+  // holiday events (client 29.11, 2nd note: fewer event stories, on photos of people in a full room): one story with the
+  // three formats, one with the contacts. Frames from the live footage of a full house.
+  {id: 'W49-EV1p-holidays', photo: 'ev4360', at: 'top', top: 230, kicker: 'holiday events', h: 'The holidays at Sea, Signora', tiers: [['table celebration', 'up to 12 guests · à la carte menu'], ['group experience', '13 to 40 guests · set menu, a choice of three'], ['tailor-made', '41 to 150 guests · the whole restaurant']]},
+  {id: 'W49-EV2p-plan', photo: 'ev4354', at: 'top', top: 270, kicker: 'corporate dinners & private parties', h: 'Plan your holiday event', lines: ['marketing@seasignorarest.com', '+39 373 874 7802'], chip: 'plan your event'},
   // the new menu, second half of the week
   {id: 'W49-NM1p-new-menu', photo: 's47', at: 'top', top: 300, kicker: 'from this week', h: 'A new menu at Sea, Signora', lines: ['new plates, same table in brera']},
   {id: 'W49-NM2p-first-taste', photo: 's14', at: 'bottom', top: 1380, h: 'First taste', lines: ['the new menu is on the table. come and try it']},
   {id: 'W49-NM3p-tomahawk', photo: 's121', at: 'top', top: 280, h: 'Tomahawk Scotch beef', lines: ['dry-aged 45 days, bavarian style, osetra black caviar, pomegranate demi-glace']},
   {id: 'W49-NM4p-served', photo: 's67', at: 'bottom', top: 1330, h: 'Served this weekend', lines: ['the new menu, lunch and dinner'], chip: 'book a table'},
 ];
-export const W49 = D.map(({id, sec, ...p}) => ({id, sec: sec ?? 1, view: () => <Story {...p} />}));
+type Mt = {id: string; shots: string[]; h: string; line: string};
+const MT: Mt[] = [
+  {id: 'W49-M1v-full-house', shots: ['4334-6.0', '4351-8.7', '4360-2.0'], h: 'A full house in Brera', line: 'via fiori chiari 32'},
+  {id: 'W49-M2v-long-tables', shots: ['4330-6.3', '4366-2.3', '4343-7.3', '4361-5.0'], h: 'Long tables, late evenings', line: 'dinner until midnight'},
+  {id: 'W49-M3v-after-dark', shots: ['4345-8.0', '4359-9.2', '4356-4.0', '4331-6.5'], h: 'Sea, Signora after dark', line: 'under the lamp, by the aquarium'},
+];
+const Montage: React.FC<Mt> = ({shots, h, line}) => {
+  const each = Math.round(300 / shots.length);
+  return (
+    <AbsoluteFill style={{background: colors.night}}>
+      {shots.map((v, i) => (
+        <Sequence key={v} from={i * each} durationInFrames={i === shots.length - 1 ? 300 - i * each : each}>
+          <OffthreadVideo src={staticFile(`videos/w49/${v}.mp4`)} startFrom={6} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        </Sequence>
+      ))}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 900, background: 'linear-gradient(to bottom, rgba(11,11,11,0.8), rgba(11,11,11,0.45) 50%, rgba(11,11,11,0))'}} />
+      <div style={{position: 'absolute', left: 80, right: 80, top: 280, textAlign: 'center'}}>
+        <div style={H}>{h}</div>
+        <div style={{...M, marginTop: 22}}>{line}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+export const W49 = [...D0.map(({id, sec, ...p}) => ({id, sec: sec ?? 1, view: () => <Story {...p} />})), ...MT.map((m) => ({id: m.id, sec: 10, view: () => <Montage {...m} />}))];
