@@ -4,13 +4,13 @@
 
 ## 1 · Ephyra or Levante (шармы, до 18.12)
 **W51-01p-couldnt-decide**
-- На экране: EPHYRA OR LEVANTE? / SHE COULDN'T DECIDE
-- Подпись: Ephyra or Levante? She couldn't decide.
+- На экране: TWO COCKTAILS / EPHYRA OR LEVANTE? / SHE COULDN'T DECIDE
+- Подпись: Two cocktails, Ephyra or Levante? She couldn't decide.
 - #seasignora #sempresi #ephyra #levante #cocktails
 
 **W51-02p-so-she-didnt** (🔗 reserve for two)
-- На экране: SO SHE DIDN'T / BOTH, EACH WITH A SĖMPRE SI CRAB, UNTIL 18 DECEMBER
-- Подпись: So she didn't. Both, each with a sėmpre si crab on the glass, until 18 December.
+- На экране: SO SHE DIDN'T / BOTH COCKTAILS, EACH WITH A SĖMPRE SI CRAB, UNTIL 18 DECEMBER
+- Подпись: So she didn't. Both cocktails, each with a sėmpre si crab on the glass, until 18 December.
 - #seasignora #sempresi #collab #brera #milan
 
 ## 2 · Ланч по минутам

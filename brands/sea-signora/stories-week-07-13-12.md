@@ -58,8 +58,8 @@
 - #seasignora #brera #milanfood #pasta #finedining
 
 **W50-10p-wearing-crabs** (картинка: бокал с шармом)
-- На экране: STILL WEARING CRABS / EPHYRA & LEVANTE WITH A SĖMPRE SI CHARM, UNTIL 18 DECEMBER
-- Подпись: Our glasses are still wearing crabs: Ephyra and Levante with a sėmpre si charm, until 18 December.
+- На экране: STILL WEARING CRABS / THE EPHYRA & LEVANTE COCKTAILS WEAR A SĖMPRE SI CHARM UNTIL 18 DECEMBER
+- Подпись: Our glasses are still wearing crabs: the Ephyra and Levante cocktails with a sėmpre si charm, until 18 December.
 - #seasignora #sempresi #ephyra #levante #cocktails
 
 **W50-11p-lunch** (картинка: паста на мраморе, 🔗 book lunch)

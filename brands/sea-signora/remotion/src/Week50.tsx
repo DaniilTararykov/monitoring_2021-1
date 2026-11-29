@@ -51,7 +51,7 @@ const D: (S & {id: string; sec: number})[] = [
   {id: 'W50-07p-very-end', sec: 1, photo: 's61', at: 'bottom', top: 1420, h: 'Olive oil, at the very end', lines: ['the final touch is poured at the table']},
   {id: 'W50-08v-somebody', sec: 10, shots: ['4328-0.5', '4357-1.7', '4329-3.3', '4319-3.8'], at: 'top', top: 280, h: 'Somebody ordered dessert', lines: ['somebody always does']},
   {id: 'W50-09p-fork-first', sec: 1, photo: 's58', at: 'top', top: 270, h: 'Fork first', lines: ['talk later']},
-  {id: 'W50-10p-wearing-crabs', sec: 1, photo: 's95', at: 'top', top: 270, h: 'Still wearing crabs', lines: ['ephyra & levante with a sėmpre si charm, until 18 december']},
+  {id: 'W50-10p-wearing-crabs', sec: 1, photo: 's95', at: 'top', top: 270, h: 'Still wearing crabs', lines: ['the ephyra & levante cocktails wear a sėmpre si charm until 18 december']},
   {id: 'W50-11p-lunch', sec: 1, photo: 's62', at: 'bottom', top: 1380, h: 'Lunch without a clock', lines: ['weekends, 12:30–15:30'], chip: 'book lunch'},
   {id: 'W50-12p-no-knives', sec: 1, photo: 's68', at: 'top', top: 270, h: 'No knives were harmed', lines: ['spaghetti, the only way']},
   {id: 'W50-13p-crabs-left', sec: 1, photo: 's96', at: 'top', top: 270, h: 'Five days of crabs left', lines: ['the sėmpre si charms leave our glasses on 18 december'], chip: 'reserve before the 18th'},

@@ -38,7 +38,7 @@ const Served: React.FC = () => (
     <Shade />
     <div style={{position: 'absolute', left: 80, right: 80, top: 290, textAlign: 'center'}}>
       <div style={H}>A crab for your glass</div>
-      <div style={{...M, marginTop: 18}}>order ephyra or levante, served with a sėmpre si crab charm</div>
+      <div style={{...M, marginTop: 18}}>order the ephyra or levante cocktail, served with a sėmpre si crab charm</div>
     </div>
   </AbsoluteFill>
 );
@@ -48,7 +48,7 @@ const Gift: React.FC = () => (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 900, background: 'linear-gradient(to top, rgba(11,11,11,0.85), rgba(11,11,11,0.5) 50%, rgba(11,11,11,0))'}} />
     <div style={{position: 'absolute', left: 80, right: 80, top: 1310, textAlign: 'center'}}>
       <div style={H}>On us</div>
-      <div style={{...M, marginTop: 18}}>with a bill from €130: ephyra or levante and a sėmpre si crab charm</div>
+      <div style={{...M, marginTop: 18}}>with a bill from €130: an ephyra or levante cocktail and a sėmpre si crab charm</div>
       <div style={{...M, fontSize: 24, marginTop: 18, opacity: 0.85}}>27.11 — 18.12</div>
     </div>
     <Chip label="book a table" />
@@ -70,10 +70,10 @@ const Still: React.FC<Sp> = ({src, at, top, h, line, date, chip, pos}) => (
     {chip && <Chip label={chip} />}
   </AbsoluteFill>
 );
-const Toast = () => <Still src="s97" at="top" top={270} h="Ephyra & Levante" line="two cocktails, each with a sėmpre si crab on the stem" />;
+const Toast = () => <Still src="s97" at="top" top={270} h="Ephyra & Levante" line="our two collab cocktails, each with a sėmpre si crab on the stem" />;
 const Closer = () => <Still src="s94" at="top" top={300} h="Look closer" line="a little crab by sėmpre si, hanging from your glass" />;
 const Marble = () => <Still src="s98" at="bottom" top={1420} h="Cin cin, Brera" line="the crab charms stay on our glasses until 18 december" chip="reserve for two" />;
-const Last = () => <Still src="s87" at="bottom" top={1440} h="Until 18 December" line="ephyra or levante, dressed by sėmpre si" chip="save your seat" pos="40% center" />;
+const Last = () => <Still src="s87" at="bottom" top={1440} h="Until 18 December" line="the ephyra and levante cocktails, dressed by sėmpre si" chip="save your seat" pos="40% center" />;
 export const COLLAB = [
   {id: 'C3-01v-announce', sec: 9.2, view: Announce},
   {id: 'C3-02p-served', sec: 1, view: Served},

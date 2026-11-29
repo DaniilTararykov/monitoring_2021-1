@@ -6,8 +6,8 @@ import {Story, S} from './Week50';
 // glasses' charms and food. Dish names: only the Tomahawk; the collab cocktails are Ephyra and Levante.
 const D: (S & {id: string})[] = [
   // 1 · ephyra or levante (charms, until 18.12)
-  {id: 'W51-01p-couldnt-decide', photo: 's90', at: 'bottom', top: 1470, h: 'Ephyra or Levante?', lines: ["she couldn't decide"]},
-  {id: 'W51-02p-so-she-didnt', photo: 's89', at: 'bottom', top: 1400, h: "So she didn't", lines: ['both, each with a sėmpre si crab, until 18 december'], chip: 'reserve for two'},
+  {id: 'W51-01p-couldnt-decide', photo: 's90', at: 'bottom', top: 1530, kicker: 'two cocktails', h: 'Ephyra or Levante?', lines: ["she couldn't decide"]},
+  {id: 'W51-02p-so-she-didnt', photo: 's89', at: 'bottom', top: 1400, h: "So she didn't", lines: ['both cocktails, each with a sėmpre si crab, until 18 december'], chip: 'reserve for two'},
   // 2 · lunch, minute by minute
   {id: 'W51-03p-lunch-served', photo: 's104', at: 'bottom', top: 1430, h: '12:40, lunch is served', lines: ['weekends, from 12:30']},
   {id: 'W51-04p-no-small-talk', photo: 's105', at: 'top', top: 260, h: '12:41, no small talk', lines: ['lunch until 15:30, conversation after'], chip: 'book a weekend lunch'},
