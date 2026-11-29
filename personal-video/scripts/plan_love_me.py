@@ -33,6 +33,10 @@ ON_BEAT = [[0.767], [2.733], [3.900], [6.233], [6.967, 7.167], [9.133, 9.333], [
 import os
 BAN = set(x for x in os.environ.get("BAN", "").split(",") if x)     # "segment_index:take@pass"
 REUSE = float(os.environ.get("REUSE", "0.6"))
+CLEAN = os.environ.get("CLEAN") == "1"
+LIP = {x.split("=")[0]: float(x.split("=")[1]) for x in os.environ.get("LIP", "").split(",") if x}   # take@pass=s
+FORCE = {int(x.split("=")[0]): x.split("=")[1].split("|") for x in os.environ.get("FORCE", "").split(";") if x}
+EXTRA = {int(x.split("=")[0]): x.split("=")[1].split("|") for x in os.environ.get("EXTRA", "").split(";") if x}
 ONLY = set(int(x) for x in os.environ.get("ONLY", "").split(",") if x)
 WIN = {"A": ["0.7", "3.0", "3.9", "6.25", "7.0", "9.2", "14.5"], "B": ["0.7", "3.0", "3.9", "6.25", "7.1", "9.2", "14.65"]}
 CHORUS_CUTS = [17.53, 18.43]                                     # hard cuts inside the last chorus, as the reference
@@ -59,6 +63,22 @@ def cut_score(e, l, i, elook):
     pe, pl = rough_peak(de, f"{e}@{we}", TARGET[i]), rough_peak(dl, f"{l}@{wl}", TARGET[i])
     if pe is None or pl is None:
         return -9
+    if CLEAN:
+        # as the reference: his hand covers the lens on the last frame before the cut, and the take after the cut
+        # starts on a clean frame (its own swipe already over), so two different hands never meet
+        lv = np.array(dl.get(f"{l}@{wl}", []))
+        if not len(lv):
+            return -9
+        lt = float(wl) - 0.9 + np.arange(len(lv)) / 30
+        best = -9
+        for beat in ON_BEAT[i]:
+            fast_e = pe[0] - (beat - 1 / 30)
+            if fast_e < -1 / 30 or fast_e > 0.2:
+                continue
+            after = lv[(lt >= beat - 0.02) & (lt <= beat + 0.3)]
+            dirty = float(after.max()) if len(after) else 1
+            best = max(best, pe[1] - 0.5 * max(0, fast_e) - 4 * max(0, dirty - 0.15))
+        return best
     # the cut sits on the beat; his swipes may be pulled onto it only by speeding the take up (a slowed take shows)
     best = -9
     for beat in ON_BEAT[i]:
@@ -124,6 +144,8 @@ def build(path, extra_b):
     for i, p in enumerate(path):
         n, st = p.split("@")
         s = {"t0": t0, "t1": END, "take": f"IMG_46{n}", "pass": float(st), "look": LOOKS[i]}
+        if CLEAN and i == 0 and LIP.get(p):
+            s["shift"] = LIP[p]
         s.update(pend)
         segs.append(s)
         if i == len(path) - 1:
@@ -137,6 +159,28 @@ def build(path, extra_b):
         ln, lst = path[i + 1].split("@")
         s0l = float(lst) + TARGET[i] - 0.6
         cl = coverage(frames(ln, s0l, 36))
+        if CLEAN:
+            options = []
+            for beat in ON_BEAT[i]:
+                kc = int(round(beat * FPS))
+                ks2 = [k for k in range(kc - 2, kc + 6) if 0 <= idx(k) < len(ce)]
+                if not ks2:
+                    continue
+                ke = max(ks2, key=lambda k: ce[idx(k)])
+                lip = LIP.get(path[i + 1], 0.0)
+                j0 = int(np.floor((float(lst) + kc / FPS + lip - s0l) * FPS + 0.5 + 1e-4))
+                dirty = float(cl[j0:j0 + 9].max()) if j0 < len(cl) else 1.0
+                options.append((ce[idx(ke)] - 2 * max(0, dirty - 0.15), kc, ke, dirty))
+            _, kc, ke, dirty = max(options)
+            tc = (kc - 0.5) / FPS
+            s["t1"] = tc
+            if ke != kc - 1:
+                s["end_shift"] = round((ke - (kc - 1)) / FPS, 4)
+                s["ease_from"] = round(tc - 0.4, 4)
+            print(f"  cut {i + 1} on the beat {kc / FPS:6.3f}s  {p} hand {ce[idx(ke)]:.2f} (moved {(kc - 1 - ke) * 1000 / FPS:+.0f} ms)"
+                  f" -> {path[i + 1]} clean start, its hand at most {dirty:.2f} in the next 0.3 s")
+            t0, pend = tc, {"s0": round(s0l, 4), "shift": LIP.get(path[i + 1], 0.0)}
+            continue
         options = []
         for beat in ON_BEAT[i]:
             kc = int(round(beat * FPS))
@@ -193,11 +237,13 @@ used = {}
 plans = []
 for v in range(NV):
     sc, path = best_plan(used)
+    if FORCE.get(v + 1):                       # a hand-picked path for this version: "take@pass|take@pass|..."
+        path = FORCE[v + 1]
     for p in path:
         used[p] = used.get(p, 0) + 1
     rest = [p for p in BP if p not in path and used.get(p, 0) == 0 and f"x:{p}" not in BAN]
     rest.sort(key=lambda p: -dict((f"{n}@{st}", sc_) for n in map(str, range(90, 94)) for st, d, sc_ in P[n])[p])
-    extra = rest[:2]
+    extra = EXTRA.get(v + 1, rest[:2])
     for p in extra:
         used[p] = used.get(p, 0) + 1
     print(f"version {v + 1}: score {sc:.2f}  " + " | ".join(path) + "  chorus extra: " + ", ".join(extra))

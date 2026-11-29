@@ -72,6 +72,13 @@ def report(sel, label):
     print(f"{label}: refined {(V - i - frac) * 40:+.0f} ms")
     print(f"{label}: lips later than sound by {off * 40:+d} ms ({off:+d} frames at 25 fps), confidence {conf:.2f}")
 report(slice(None), "whole clip")
+import os
+for rng in [r for r in os.environ.get("RANGES", "").split(";") if r]:     # "0-0.8,2.7-3.95": pooled windows
+    sel = np.zeros(T, bool)
+    for part in rng.split(","):
+        a_, b_ = (float(x) for x in part.split("-"))
+        sel[int(a_ * 25):min(T, int(b_ * 25))] = True
+    report(torch.from_numpy(sel), f"lines {rng}")
 if win:
     n = int(win * 25)
     for s0 in range(0, T - n // 2, n):

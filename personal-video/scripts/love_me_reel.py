@@ -266,7 +266,7 @@ if __name__ == "__main__":
     cur, gen, s0, gi, last, prev_raw = None, None, 0.0, -1, None, None
     cap_seg, cap_pos = None, None
     BLEND = {}
-    for x in E["segments"][1:]:
+    for x in (E["segments"][1:] if E.get("dissolve") else []):     # off by default: plain cuts, as the reference
         kc = int(round(x["t0"] * FPS + 0.5))
         BLEND[kc], BLEND[kc + 1] = 0.5, 0.25
     for k in range(k_from, k_to):
