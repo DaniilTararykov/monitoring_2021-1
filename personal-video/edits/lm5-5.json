@@ -264,8 +264,8 @@
   ],
   "cap_case": "lower",
   "cap_shadow": 0.3,
-  "cap_left": 0.22,
-  "cap_right": 0.78
+  "cap_left": 0.165,
+  "cap_right": 0.835
  },
  "grade": {
   "sat": 0.42,

@@ -105,40 +105,52 @@ def title_alpha(width, yc, top=None, bottom=None):
     return _cache[key]
 
 
-def caption_alpha(left, right, frame=None):
-    """two captions at cap_left / cap_right; given the frame, each one steps toward his head until it is clear of
-    the bright pink neon tubes on the wall (they sit at different places in different takes)"""
-    f = font(STYLE["cap_font"], int(STYLE["cap_size"] * H), STYLE["cap_var"], STYLE["cap_axes"])
-    texts = []
-    for text, cx, step in ((left, STYLE["cap_left"], 0.02), (right, STYLE["cap_right"], -0.02)):
-        if not text:
+def cap_font():
+    return font(STYLE["cap_font"], int(STYLE["cap_size"] * H), STYLE["cap_var"], STYLE["cap_axes"])
+
+
+def cased(text):
+    if STYLE["cap_case"] == "lower":
+        return text.lower()
+    if STYLE["cap_case"] == "upper":
+        return text.upper()
+    return text
+
+
+def caption_layout(caps, frame):
+    """the two lines hang off two fixed edges symmetric about his head: the left line ends (right-aligned) at
+    cap_left, the right line starts (left-aligned) at 1 - cap_left, so they sit as far apart as asked and never
+    jump from line to line. If the pink neon tube is in the way in this take, the pair moves out (or in) together."""
+    f = cap_font()
+    wl = max(f.getbbox(cased(c["left"]))[2] - f.getbbox(cased(c["left"]))[0] for c in caps) / W
+    wr = max(f.getbbox(cased(c["right"]))[2] - f.getbbox(cased(c["right"]))[0] for c in caps) / W
+    r, g, b = frame[..., 0].astype(np.int16), frame[..., 1].astype(np.int16), frame[..., 2].astype(np.int16)
+    neon = (r > 200) & (b > 170) & (r - g > 45) & (b - g > 30)        # the tube's bright pink halo (core is white)
+    y0, y1 = int(STYLE["cap_y"] * H - 0.09 * H), int(STYLE["cap_y"] * H + 0.03 * H)
+    band = cv2.dilate(neon.astype(np.uint8), np.ones((31, 31), np.uint8))[y0:y1].any(0)
+    base = STYLE["cap_left"]
+    for e in [base] + [x for i in range(1, 10) for x in (base - 0.01 * i, base + 0.01 * i)]:
+        spans = [(e - wl, e), (1 - e, 1 - e + wr)]
+        if e - wl < 0.025 or 1 - e + wr > 0.975:
             continue
-        if STYLE["cap_case"] == "lower":
-            text = text.lower()
-        elif STYLE["cap_case"] == "upper":
-            text = text.upper()
-        bb = f.getbbox(text)
-        y = STYLE["cap_y"] * H - bb[3]
-        if frame is not None:
-            r, g, b = frame[..., 0].astype(np.int16), frame[..., 1].astype(np.int16), frame[..., 2].astype(np.int16)
-            neon = (r > 200) & (b > 170) & (r - g > 45) & (b - g > 30)   # the tube's bright pink halo (core is white)
-            neon = cv2.dilate(neon.astype(np.uint8), np.ones((31, 31), np.uint8)) > 0
-            half = (bb[2] - bb[0]) / 2 / W
-            # first further out (away from his head), then in toward it
-            out = [cx - step * i for i in range(0, 8)]
-            cands = [c for c in out if 0.02 + half < c < 0.98 - half] + [cx + step * i for i in range(1, 8)]
-            for c in cands:
-                x0, x1 = int((c - half) * W) - 30, int((c + half) * W) + 30
-                if not neon[int(y + bb[1]) - 20:int(y + bb[3]) + 20, max(0, x0):min(W, x1)].any():
-                    cx = c
-                    break
-        texts.append((text, cx, bb, y))
-    key = ("c",) + tuple((t, round(c, 3)) for t, c, _, _ in texts)
+        if not any(band[max(0, int(x0 * W) - 16):int(x1 * W) + 16].any() for x0, x1 in spans):
+            return e, 1 - e
+    return base, 1 - base
+
+
+def caption_alpha(left, right, el, er):
+    key = ("c", left, right, round(el, 3), round(er, 3))
     if key not in _cache:
+        f = cap_font()
         im = Image.new("L", (W, H), 0)
         d = ImageDraw.Draw(im)
-        for text, cx, bb, y in texts:
-            d.text((cx * W - (bb[2] - bb[0]) / 2 - bb[0], y), text, font=f, fill=255)
+        for text, edge, side in ((left, el, "L"), (right, er, "R")):
+            if not text:
+                continue
+            text = cased(text)
+            bb = f.getbbox(text)
+            x = edge * W - bb[2] if side == "L" else edge * W - bb[0]
+            d.text((x, STYLE["cap_y"] * H - bb[3]), text, font=f, fill=255)
         a = np.asarray(im, np.float32) / 255
         _cache[key] = (cv2.GaussianBlur(a, (0, 0), 0.6)[..., None],
                        cv2.GaussianBlur(a, (0, 0), 6)[..., None] * STYLE["cap_shadow"] if STYLE["cap_shadow"] else None)
@@ -245,7 +257,7 @@ if __name__ == "__main__":
                             "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
                             "+faststart", OUT], stdin=subprocess.PIPE)
     cur, gen, s0, gi, last, prev_raw = None, None, 0.0, -1, None, None
-    cap_cur, cap_frame = None, None
+    cap_seg, cap_pos = None, None
     BLEND = {}
     for x in E["segments"][1:]:
         kc = int(round(x["t0"] * FPS + 0.5))
@@ -274,9 +286,11 @@ if __name__ == "__main__":
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a
         c = at(E.get("captions", []), t)
         if c and skin_share(raw) < 0.3:              # no captions on a hand swiped over the lens
-            if c is not cap_cur:               # place each caption once, on its first frame
-                cap_cur, cap_frame = c, raw
-            a, sh = caption_alpha(c["left"], c["right"], cap_frame)
+            if s is not cap_seg:               # one layout per take, from its first captioned frame
+                cap_seg = s
+                caps = [x for x in E["captions"] if x["t0"] < s["t1"] and x["t1"] > s["t0"]]
+                cap_pos = caption_layout(caps, raw)
+            a, sh = caption_alpha(c["left"], c["right"], *cap_pos)
             if sh is not None:
                 f = f * (1 - sh)
             f = f * (1 - a) + np.array(STYLE["cap_rgb"], np.float32) * a
