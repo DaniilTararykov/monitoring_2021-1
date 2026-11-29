@@ -12,12 +12,12 @@ const H: React.CSSProperties = {fontFamily: fonts.display, fontSize: 62, lineHei
 const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSize: 30, lineHeight: 1.45, letterSpacing: 1, textTransform: 'uppercase', color: colors.ivory, textWrap: 'balance'} as React.CSSProperties;
 const K: React.CSSProperties = {...M, fontSize: 24, opacity: 0.85, letterSpacing: 4};
 
-export type S = {photo?: string; video?: string; shots?: string[]; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string};
+export type S = {photo?: string; video?: string; shots?: string[]; at: 'top' | 'bottom'; top: number; kicker?: string; h: string; lines?: string[]; chip?: string; pos?: string; box?: [number, number]};
 const Grad: React.FC<{at: 'top' | 'bottom'}> = ({at}) => (
   <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,0.9), rgba(11,11,11,0.6) 45%, rgba(11,11,11,0))`}} />
 );
 const V: React.FC<{src: string}> = ({src}) => <OffthreadVideo src={staticFile(`videos/w49/${src}.mp4`)} startFrom={6} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />;
-export const Story: React.FC<S> = ({photo, video, shots, at, top, kicker, h, lines = [], chip, pos}) => {
+export const Story: React.FC<S> = ({photo, video, shots, at, top, kicker, h, lines = [], chip, pos, box = [80, 80]}) => {
   const each = shots ? Math.round(300 / shots.length) : 0;
   return (
     <AbsoluteFill style={{background: colors.night}}>
@@ -27,7 +27,7 @@ export const Story: React.FC<S> = ({photo, video, shots, at, top, kicker, h, lin
         <Sequence key={v} from={i * each} durationInFrames={i === shots.length - 1 ? 300 - i * each : each}><V src={v} /></Sequence>
       ))}
       <Grad at={at} />
-      <div style={{position: 'absolute', left: 80, right: 80, top, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: box[0], right: box[1], top, textAlign: 'center'}}>
         {kicker && <div style={{...K, marginBottom: 22}}>{kicker}</div>}
         <div style={H}>{h}</div>
         {lines.map((l, i) => <div key={i} style={{...M, marginTop: i === 0 ? 22 : 8}}>{l}</div>)}
