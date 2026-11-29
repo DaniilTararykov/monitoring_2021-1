@@ -80,17 +80,27 @@ def draw_text(d, xy, text, f, tracking):
         x += f.getlength(ch) + tracking * f.size
 
 
-def title_alpha(width, yc):
-    key = ("t", width, yc)
+def title_alpha(width, yc, top=None, bottom=None):
+    key = ("t", width, yc, top, bottom)
     if key not in _cache:
         txt, tr = STYLE["title_text"], STYLE["title_tracking"]
         f = font(STYLE["title_font"], 400, STYLE["title_var"], STYLE["title_axes"])
         w0, _ = text_width(txt, f, tr)
         f = font(STYLE["title_font"], int(400 * width * W / w0), STYLE["title_var"], STYLE["title_axes"])
-        w1, x0 = text_width(txt, f, tr)
         bb = f.getbbox(txt)
+        if bottom is not None and bottom * H - (bb[3] - bb[1]) < 0.035 * H:    # keep the masthead inside the frame
+            size = int(f.size * (bottom - 0.035) * H / (bb[3] - bb[1]))
+            f = font(STYLE["title_font"], size, STYLE["title_var"], STYLE["title_axes"])
+            bb = f.getbbox(txt)
+        w1, x0 = text_width(txt, f, tr)
         im = Image.new("L", (W, H), 0)
-        draw_text(ImageDraw.Draw(im), ((W - w1) / 2 - x0, yc * H - (bb[1] + bb[3]) / 2), txt, f, tr)
+        if bottom is not None:                 # magazine-cover masthead: glyph bottom just into his hair
+            y = bottom * H - bb[3]
+        elif top is not None:
+            y = top * H - bb[1]
+        else:
+            y = yc * H - (bb[1] + bb[3]) / 2
+        draw_text(ImageDraw.Draw(im), ((W - w1) / 2 - x0, y), txt, f, tr)
         _cache[key] = cv2.GaussianBlur(np.asarray(im, np.float32) / 255, (0, 0), 0.7)[..., None]
     return _cache[key]
 
@@ -156,7 +166,8 @@ def person(frame, ts_ms):
     r = seg.segment_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(frame)), ts_ms)
     bg = r.confidence_masks[0].numpy_view()
     m = 1 - cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR)
-    m = np.clip((m - 0.25) / 0.5, 0, 1)
+    m = np.clip((m - 0.3) / 0.3, 0, 1)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))    # no holes for the title to show through
     # keep only big blobs (him, his hand): the segmenter also grabs thin neon tubes on the wall
     n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8), 8)
     keep = np.zeros(n, bool)
@@ -174,7 +185,15 @@ def person(frame, ts_ms):
         k2 = np.zeros(n2, bool)
         k2[1:] = st2[1:, cv2.CC_STAT_AREA] > 0.08 * W * H
         m = np.maximum(m, cv2.dilate(k2[lab2].astype(np.float32), np.ones((25, 25), np.uint8)))
-    return cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+    m = cv2.GaussianBlur(m, (0, 0), 1.5)
+    global _prev_m, _prev_ts
+    if _prev_m is not None and 0 < ts_ms - _prev_ts < 60:                 # steady edges from frame to frame
+        m = np.maximum(m, 0.5 * m + 0.5 * _prev_m)
+    _prev_m, _prev_ts = m, ts_ms
+    return m[..., None]
+
+
+_prev_m, _prev_ts = None, -1
 
 
 def at(items, t):
@@ -187,6 +206,9 @@ def take_time(s, t):
     sh = s.get("shift", 0.0)
     if "ease_to" in s:
         sh *= float(np.clip((s["ease_to"] - t) / (s["ease_to"] - s["t0"]), 0, 1))
+    if "end_shift" in s:                       # ease in before the cut so his hand peaks on the last frame
+        last = s["t1"] - 0.5 / FPS
+        sh += s["end_shift"] * float(np.clip((t - s["ease_from"]) / (last - s["ease_from"]), 0, 1))
     return s["pass"] + t + sh
 
 
@@ -203,7 +225,11 @@ if __name__ == "__main__":
                             "-map", "1:a", "-t", f"{(k_to - k_from) / FPS:.3f}", "-c:v", "libx264", "-preset", "slow",
                             "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
                             "+faststart", OUT], stdin=subprocess.PIPE)
-    cur, gen, s0, gi, last = None, None, 0.0, -1, None
+    cur, gen, s0, gi, last, prev_raw = None, None, 0.0, -1, None, None
+    BLEND = {}
+    for x in E["segments"][1:]:
+        kc = int(round(x["t0"] * FPS + 0.5))
+        BLEND[kc], BLEND[kc + 1] = 0.5, 0.25
     for k in range(k_from, k_to):
         t = k / FPS
         s = at(E["segments"], t)
@@ -215,10 +241,16 @@ if __name__ == "__main__":
             last = next(gen)
             gi += 1
         raw = last
+        # a hand-to-hand cut: the early take's covered frame dissolves into the late one over two frames, so the
+        # two swipes read as one movement
+        if k in BLEND and prev_raw is not None and skin_share(raw) > 0.4 and skin_share(prev_raw) > 0.4:
+            raw = (BLEND[k] * prev_raw.astype(np.float32) + (1 - BLEND[k]) * raw).astype(np.uint8)
+        if not any(k == int(round(x["t0"] * FPS + 0.5)) + d for x in E["segments"] for d in (0, 1)):
+            prev_raw = last
         f = grade(raw.astype(np.float32), s.get("look", "A"))
         ti = at(E.get("titles", []), t)
-        if ti:
-            a = title_alpha(ti["width"], ti["yc"]) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
+        if ti and k not in BLEND:              # no title on the two dissolved hand frames of a cut
+            a = title_alpha(ti["width"], ti["yc"], ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a
         c = at(E.get("captions", []), t)
         if c and skin_share(raw) < 0.3:              # no captions on a hand swiped over the lens
