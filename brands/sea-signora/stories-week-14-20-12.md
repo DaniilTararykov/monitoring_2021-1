@@ -63,8 +63,8 @@
 - #seasignora #holidayhours #brera #milano #booknow
 
 **W52-11p-weekend-lunch**
-- На экране: WEEKEND LUNCH / FROM 12:30 TO 15:30
-- Подпись: Weekend lunch at Sea, Signora, from 12:30 to 15:30.
+- На экране: WEEKEND LUNCH / GRILLED OCTOPUS AND A GLASS OF WHITE / FROM 12:30 TO 15:30
+- Подпись: Weekend lunch at Sea, Signora: grilled octopus and a glass of white, from 12:30 to 15:30.
 - #seasignora #weekendlunch #brera #milano #lunch
 
 **W52-12p-new-menu**

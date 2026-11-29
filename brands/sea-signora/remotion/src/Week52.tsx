@@ -15,7 +15,7 @@ const D: (S & {id: string; sec: number})[] = [
   {id: 'W52-08p-pasta', sec: 1, photo: 's48', at: 'bottom', top: 1430, h: 'Pasta on our new menu', lines: ['for lunch and dinner']},
   {id: 'W52-09p-last-day', sec: 1, photo: 's112', at: 'bottom', top: 1430, box: [60, 520], kicker: 'today', h: 'Last day of the crab charms', lines: ['ephyra and levante cocktails with a sėmpre si charm']},
   {id: 'W52-10p-before-holidays', sec: 1, photo: 's10', at: 'bottom', top: 1380, h: 'Book before the holidays', lines: ['we are closed on 24, 25 and 31 december and on 1 january'], chip: 'book a table'},
-  {id: 'W52-11p-weekend-lunch', sec: 1, photo: 's50', at: 'bottom', top: 1450, h: 'Weekend lunch', lines: ['from 12:30 to 15:30']},
+  {id: 'W52-11p-weekend-lunch', sec: 1, photo: 's50', at: 'bottom', top: 1450, h: 'Weekend lunch', lines: ['grilled octopus and a glass of white', 'from 12:30 to 15:30']},
   {id: 'W52-12p-new-menu', sec: 1, photo: 's59', at: 'bottom', top: 1450, h: 'Try the new menu', lines: ['lunch and dinner at sea, signora']},
   {id: 'W52-13v-aquarium', sec: 10, shots: ['4341-16.7', '4358-1.8', '4362-7.5'], at: 'top', top: 280, h: 'Dinner next to the aquarium', lines: ['via fiori chiari 32, brera']},
   {id: 'W52-14p-lunch-or-dinner', sec: 1, photo: 's4', at: 'bottom', top: 1430, h: 'Lunch or dinner?', lines: ['weekends 12:30–15:30', 'every evening 19:00–00:00']},
