@@ -40,6 +40,14 @@ Personal videos (GRWM, reels, photos). Talk to the client in Russian. Not relate
   `remotion-render` for captions, animation and export.
 - Colour: ffmpeg `lut3d` takes `.cube` LUTs; `loudnorm` / pyloudnorm for -14 LUFS social loudness.
 
+## Lip-sync clips
+- He records lip-syncs with AirPods in, so the lips come 150–210 ms after the sound. Measure with SyncNet:
+  `scripts/syncnet_crops.py <clip> <face_landmarker.task> crops.npy` (video venv), then
+  `scripts/syncnet_offset.py crops.npy <16 kHz mono wav> syncnet_v2.model [window_s]` in a venv with CPU torch and
+  python_speech_features (weights: robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model). Fix by delaying
+  the audio (`adelay`), video stream copied (`-c:v copy -tag:v hvc1`), and re-measure: it should read about 0 ms.
+  Hand-picked lip closures and mouth-opening correlations disagree with each other; trust SyncNet.
+
 ## Story logic (check before every render)
 - Read the final transcript as a story: every reaction needs its setup ("Actually, it's not bad" only after
   "I'm not sure about this"), and "I think we're ready" comes last, after hair, jewellery and perfume.
