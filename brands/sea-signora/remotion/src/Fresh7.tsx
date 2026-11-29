@@ -27,16 +27,19 @@ const Head: React.FC<{h: string; line: string}> = ({h, line}) => (
   </div>
 );
 
+// Review v3 (client 30.11: another photo, add stars, a different style): the chef at the pan (_-165) fills the top
+// half edge to edge and melts into the brand green; below, five stars in the brand star yellow, the quote in Spectral
+// italic, the name in orange mono. Everything between the safe zones.
 const Review: React.FC = () => (
   <AbsoluteFill style={{background: G}}>
-    <div style={{...K, position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center'}}>guest review</div>
-    <Cover src="chef132" style={{left: 190, top: 320, width: 700, height: 700}} pos="center 48%" />
-    <div style={{position: 'absolute', left: 80, right: 80, top: 1055, textAlign: 'center'}}>
-      <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 42, lineHeight: 1.36, color: colors.ivory, textWrap: 'balance'} as React.CSSProperties}>
+    <Cover src="chef165" style={{left: 0, top: 0, width: 1080, height: 1160}} pos="center 28%" />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 860, height: 300, background: `linear-gradient(to bottom, rgba(27,47,28,0), ${G})`}} />
+    <div style={{position: 'absolute', left: 80, right: 80, top: 1105, textAlign: 'center'}}>
+      <div style={{fontSize: 50, letterSpacing: 14, color: colors.star, lineHeight: 1}}>★★★★★</div>
+      <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 38, lineHeight: 1.36, color: colors.ivory, marginTop: 26, textWrap: 'balance'} as React.CSSProperties}>
         “I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!”
       </div>
-      <Rule />
-      <div style={{...M, marginTop: 18}}>Beatrice</div>
+      <div style={{...K, marginTop: 24}}>beatrice · guest review</div>
     </div>
   </AbsoluteFill>
 );
