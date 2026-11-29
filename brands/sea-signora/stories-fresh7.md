@@ -3,7 +3,7 @@
 Новые форматы: отзыв гостьи, триптих из трёх блюд, диптих томагавка, сетка коктейлей 2×2, плюс две фото-сторис. Все фото — полноразмерные оригиналы, качество высокое.
 
 **FR-01p-review-beatrice** (отзыв, перевод с итальянского)
-- На экране: ★★★★★ / “I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!” / BEATRICE · GUEST REVIEW (фото: шеф у плиты, верх кадра; низ — фирменный зелёный)
+- На экране: SEA, SIGNORA / REVIEW / ★★★★★ / “I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!” / BEATRICE (фото: шеф у плиты, верх кадра; низ — фирменный зелёный)
 - Подпись: Thank you, Beatrice. See you soon at Sea, Signora.
 - #seasignora #review #brera #milano #pasta
 

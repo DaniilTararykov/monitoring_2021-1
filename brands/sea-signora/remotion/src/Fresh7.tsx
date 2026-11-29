@@ -32,14 +32,19 @@ const Head: React.FC<{h: string; line: string}> = ({h, line}) => (
 // italic, the name in orange mono. Everything between the safe zones.
 const Review: React.FC = () => (
   <AbsoluteFill style={{background: G}}>
-    <Cover src="chef165" style={{left: 0, top: 0, width: 1080, height: 1160}} pos="center 28%" />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 860, height: 300, background: `linear-gradient(to bottom, rgba(27,47,28,0), ${G})`}} />
-    <div style={{position: 'absolute', left: 80, right: 80, top: 1105, textAlign: 'center'}}>
+    <Cover src="chef165" style={{left: 0, top: 110, width: 1080, height: 1250}} pos="center 0%" />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 620, background: `linear-gradient(to bottom, ${G} 0%, ${G} 17%, rgba(27,47,28,0))`}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center'}}>
+      <div style={{...H, fontSize: 64}}>Sea, Signora</div>
+      <div style={{...K, marginTop: 10}}>review</div>
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1060, height: 300, background: `linear-gradient(to bottom, rgba(27,47,28,0), ${G})`}} />
+    <div style={{position: 'absolute', left: 90, right: 90, top: 1215, textAlign: 'center'}}>
       <div style={{fontSize: 50, letterSpacing: 14, color: colors.star, lineHeight: 1}}>★★★★★</div>
-      <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 38, lineHeight: 1.36, color: colors.ivory, marginTop: 26, textWrap: 'balance'} as React.CSSProperties}>
+      <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 36, lineHeight: 1.34, color: colors.ivory, marginTop: 22, textWrap: 'balance'} as React.CSSProperties}>
         “I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!”
       </div>
-      <div style={{...K, marginTop: 24}}>beatrice · guest review</div>
+      <div style={{...K, marginTop: 20}}>beatrice</div>
     </div>
   </AbsoluteFill>
 );
