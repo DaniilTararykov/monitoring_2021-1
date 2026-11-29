@@ -1,18 +1,15 @@
 """Lip-sync reel after the "do you love me" reference: two looks cut on the lyrics, the reference song as audio.
 
-Look A (verse) carries the sung line as two small white serif captions left and right of his head; look B
-(chorus) has a huge dark-red "LOVE ME" behind him (he is cut out with a person segmenter and put back in
-front of it). The phone heard the song while he performed, so every take is synced by audio: a segment shows
-the take at  pass_start + song_time  (+ a small per-segment lip offset).
+Look A (verse) carries the sung line as two small captions left and right of his head; look B (chorus) has a
+huge "LOVE ME" behind him (he is cut out with a person segmenter and put back in front of it). The phone heard
+the song while he performed, so every take is synced by audio: a segment shows the take at
+pass + song_time (+ shift). Every look change is a hand swiped over the lens: the last frame before the cut and
+the first after it are both covered by his hand (plan_love_me.py writes the exact cut frames).
 
-usage: python love_me_reel.py <edit.json> <ref_song.(mp4|wav)> <out.mp4>
-edit.json:
-  {"src_dir": ".../src", "seg_model": ".../selfie_multiclass.tflite",
-   "title_font": ".../Montserrat.ttf", "caption_font": ".../LiberationSerif-Regular.ttf",
-   "segments": [{"t0": 0.0, "t1": 0.70, "take": "IMG_4682", "pass": 1.89, "look": "A", "shift": 0.0}, ...],
-   "captions": [{"t0": 0.0, "t1": 0.70, "left": "she say", "right": "do you"}, ...],
-   "titles": [{"t0": 0.70, "t1": 3.00, "width": 0.66, "yc": 0.52}, ...]}
-Song time 0 = the first frame. Frames are 1920x1080 at 30 fps.
+usage: python love_me_reel.py <edit.json> <song> <out.mp4> [t_from t_to]   (optional range = quick preview)
+edit.json keys: src_dir, seg_model, segments[{t0,t1,take,pass,look,shift?,ease_to?,s0?}],
+  captions[{t0,t1,left,right}], titles[{t0,t1,width,yc}], style{...} (see STYLE), grade{...}
+Frames are 1920x1080 at 30 fps; song time 0 = first frame.
 """
 import json
 import subprocess
@@ -23,17 +20,23 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 EDIT, SONG, OUT = sys.argv[1:4]
+RANGE = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else None
 E = json.load(open(EDIT))
 FPS, W, H = 30, 1920, 1080
 DUR = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                      SONG]).decode())
 N = int(DUR * FPS)
-TITLE_RGB = (100, 2, 4)
-TITLE_ALPHA = 0.92
+STYLE = {"title_font": None, "title_var": None, "title_axes": None, "title_text": "LOVE ME", "title_rgb": [100, 2, 4],
+         "title_alpha": 0.92, "title_tracking": 0.0,
+         "cap_font": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf", "cap_var": None,
+         "cap_axes": None, "cap_size": 0.060, "cap_rgb": [255, 255, 255], "cap_left": 0.30, "cap_right": 0.72,
+         "cap_y": 0.53, "cap_case": None, "cap_shadow": 0.0}
+STYLE.update(E.get("style", {}))
+GRADE = E.get("grade", {})
 
 
-def reader(take, t):
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.3f}", "-i", f"{E['src_dir']}/{take}.MOV",
+def reader(take, s0):
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{max(0, s0):.3f}", "-i", f"{E['src_dir']}/{take}.MOV",
                           "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          stdout=subprocess.PIPE)
     while True:
@@ -44,49 +47,94 @@ def reader(take, t):
         yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
 
 
-# --- text layers (alpha masks), cached by their parameters
+def font(path, size, var=None, axes=None):
+    f = ImageFont.truetype(path, size)
+    try:
+        if axes:
+            f.set_variation_by_axes(axes)
+        elif var:
+            f.set_variation_by_name(var)
+    except Exception as ex:  # a static font has no variations
+        if var or axes:
+            print("font variation not applied:", path, ex)
+    return f
+
+
 _cache = {}
+
+
+def text_width(text, f, tracking):
+    if not tracking:
+        bb = f.getbbox(text)
+        return bb[2] - bb[0], bb[0]
+    return sum(f.getlength(ch) for ch in text) + tracking * f.size * (len(text) - 1), f.getbbox(text[0])[0]
+
+
+def draw_text(d, xy, text, f, tracking):
+    if not tracking:
+        d.text(xy, text, font=f, fill=255)
+        return
+    x, y = xy
+    for ch in text:
+        d.text((x, y), ch, font=f, fill=255)
+        x += f.getlength(ch) + tracking * f.size
 
 
 def title_alpha(width, yc):
     key = ("t", width, yc)
     if key not in _cache:
-        font_path = E["title_font"]
-        f = ImageFont.truetype(font_path, 400)
-        try:
-            f.set_variation_by_name("ExtraBold")
-        except Exception:
-            pass
-        bb = f.getbbox("LOVE ME")
-        size = int(400 * width * W / (bb[2] - bb[0]))
-        f = ImageFont.truetype(font_path, size)
-        try:
-            f.set_variation_by_name("ExtraBold")
-        except Exception:
-            pass
-        bb = f.getbbox("LOVE ME")
+        txt, tr = STYLE["title_text"], STYLE["title_tracking"]
+        f = font(STYLE["title_font"], 400, STYLE["title_var"], STYLE["title_axes"])
+        w0, _ = text_width(txt, f, tr)
+        f = font(STYLE["title_font"], int(400 * width * W / w0), STYLE["title_var"], STYLE["title_axes"])
+        w1, x0 = text_width(txt, f, tr)
+        bb = f.getbbox(txt)
         im = Image.new("L", (W, H), 0)
-        d = ImageDraw.Draw(im)
-        x = (W - (bb[2] - bb[0])) / 2 - bb[0]
-        y = yc * H - (bb[1] + bb[3]) / 2
-        d.text((x, y), "LOVE ME", font=f, fill=255)
-        _cache[key] = np.asarray(im, np.float32)[..., None] / 255
+        draw_text(ImageDraw.Draw(im), ((W - w1) / 2 - x0, yc * H - (bb[1] + bb[3]) / 2), txt, f, tr)
+        _cache[key] = cv2.GaussianBlur(np.asarray(im, np.float32) / 255, (0, 0), 0.7)[..., None]
     return _cache[key]
 
 
 def caption_alpha(left, right):
     key = ("c", left, right)
     if key not in _cache:
-        f = ImageFont.truetype(E["caption_font"], int(0.060 * H))
+        f = font(STYLE["cap_font"], int(STYLE["cap_size"] * H), STYLE["cap_var"], STYLE["cap_axes"])
         im = Image.new("L", (W, H), 0)
         d = ImageDraw.Draw(im)
-        for text, cx in ((left, E.get("cap_left", 0.21)), (right, E.get("cap_right", 0.79))):
-            if text:
-                bb = f.getbbox(text)
-                d.text((cx * W - (bb[2] - bb[0]) / 2 - bb[0], 0.53 * H - bb[3]), text, font=f, fill=255)
+        for text, cx in ((left, STYLE["cap_left"]), (right, STYLE["cap_right"])):
+            if not text:
+                continue
+            if STYLE["cap_case"] == "lower":
+                text = text.lower()
+            elif STYLE["cap_case"] == "upper":
+                text = text.upper()
+            bb = f.getbbox(text)
+            d.text((cx * W - (bb[2] - bb[0]) / 2 - bb[0], STYLE["cap_y"] * H - bb[3]), text, font=f, fill=255)
         a = np.asarray(im, np.float32) / 255
         _cache[key] = cv2.GaussianBlur(a, (0, 0), 0.6)[..., None]
-    return _cache[key]
+        _cache[key + ("s",)] = cv2.GaussianBlur(a, (0, 0), 6)[..., None] * STYLE["cap_shadow"] if STYLE["cap_shadow"] else None
+    return _cache[key], _cache[key + ("s",)]
+
+
+# --- grade: desaturate, exposure, contrast around mid grey, tint, lift, vignette (before any text);
+# a per-look dict ("A"/"B") overrides the shared values
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = (1 - GRADE.get("vignette", 0.0) * np.clip(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2 - 0.25,
+                                                0, 1))[..., None]
+
+
+def grade(f, look):
+    g = {k: v for k, v in GRADE.items() if not isinstance(v, dict)}
+    g.update(GRADE.get(look, {}))
+    if not g:
+        return f
+    x = f / 255
+    lum = (x @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+    x = lum + (x - lum) * g.get("sat", 1.0)
+    x = x * g.get("exp", 1.0)
+    x = 0.5 + (x - 0.5) * g.get("contrast", 1.0)
+    x = x * np.array(g.get("tint", [1, 1, 1]), np.float32) + g.get("lift", 0.0)
+    return np.clip(x * VIG, 0, 1) * 255
 
 
 # --- person segmentation for the title-behind effect
@@ -96,6 +144,12 @@ from mediapipe.tasks.python import BaseOptions, vision  # noqa: E402
 seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
     base_options=BaseOptions(model_asset_path=E["seg_model"]), running_mode=vision.RunningMode.VIDEO,
     output_confidence_masks=True))
+
+
+def skin_share(frame, step=8):
+    sm = frame[::step, ::step]
+    r, g, b = sm[..., 0].astype(np.int16), sm[..., 1].astype(np.int16), sm[..., 2].astype(np.int16)
+    return ((r > 150) & (r > g) & (r - b > 35)).mean()
 
 
 def person(frame, ts_ms):
@@ -108,51 +162,71 @@ def person(frame, ts_ms):
     keep = np.zeros(n, bool)
     if n > 1:
         areas = st[1:, cv2.CC_STAT_AREA]
-        keep[1 + int(np.argmax(areas))] = True              # him
-        keep[1:] |= areas > 0.05 * W * H                    # a big hand in front of the lens
-    big = cv2.dilate(keep[lab].astype(np.uint8), np.ones((9, 9), np.uint8))
-    return cv2.GaussianBlur(m * big, (0, 0), 1.5)[..., None]
+        keep[1 + int(np.argmax(areas))] = True
+        keep[1:] |= areas > 0.05 * W * H
+    m = m * cv2.dilate(keep[lab].astype(np.uint8), np.ones((9, 9), np.uint8))
+    # a hand swiped right in front of the lens is a blurred skin wash the segmenter misses: keep it in front too
+    r_, g_, b_ = frame[..., 0].astype(np.int16), frame[..., 1].astype(np.int16), frame[..., 2].astype(np.int16)
+    skin = ((r_ > 150) & (r_ > g_) & (r_ - b_ > 35)).astype(np.uint8)
+    skin = cv2.morphologyEx(skin, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8))
+    n2, lab2, st2, _ = cv2.connectedComponentsWithStats(skin, 8)
+    if n2 > 1:
+        k2 = np.zeros(n2, bool)
+        k2[1:] = st2[1:, cv2.CC_STAT_AREA] > 0.08 * W * H
+        m = np.maximum(m, cv2.dilate(k2[lab2].astype(np.float32), np.ones((25, 25), np.uint8)))
+    return cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
 
 
 def at(items, t):
     return next((x for x in items if x["t0"] <= t < x["t1"]), None)
 
 
-enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                        "-r", str(FPS), "-i", "-", "-i", SONG, "-map", "0:v", "-map", "1:a", "-t", f"{N / FPS:.3f}",
-                        "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 def take_time(s, t):
-    """take time shown at song time t; "shift" (s) can ease linearly back to 0 by song time "ease_to" (used to line
-    up two hand swipes at a transition, then return to exact lip sync)"""
+    """take time shown at song time t; "shift" eases linearly back to 0 by song time "ease_to" (lines up two hand
+    swipes at a cut, then returns to exact lip sync)"""
     sh = s.get("shift", 0.0)
     if "ease_to" in s:
         sh *= float(np.clip((s["ease_to"] - t) / (s["ease_to"] - s["t0"]), 0, 1))
     return s["pass"] + t + sh
 
 
-cur, gen, g0, gi, last = None, None, 0.0, -1, None
-for k in range(N):
-    t = k / FPS
-    s = at(E["segments"], t)
-    if s is not cur:
-        cur = s
-        g0 = take_time(s, t)
-        gen, gi = reader(s["take"], g0), -1
-    want = int(round((take_time(s, t) - g0) * FPS))
-    while gi < want:
-        last = next(gen)
-        gi += 1
-    f = last.astype(np.float32)
-    ti = at(E.get("titles", []), t)
-    if ti:
-        a = title_alpha(ti["width"], ti["yc"]) * TITLE_ALPHA * (1 - person(f.astype(np.uint8), int(t * 1000)))
-        f = f * (1 - a) + np.array(TITLE_RGB, np.float32) * a
-    c = at(E.get("captions", []), t)
-    if c:
-        a = caption_alpha(c["left"], c["right"])
-        f = f * (1 - a) + 255 * a
-    enc.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
-enc.stdin.close()
-enc.wait()
-print("wrote", OUT, N, "frames")
+def seg_s0(s):
+    """frames are indexed from s0 (half a second before the segment's first frame unless the planner set it): the
+    planner analyses the very same decode, so a frame index means the same picture there and here"""
+    return s.get("s0", take_time(s, s["t0"]) - 0.5)
+
+
+if __name__ == "__main__":
+    k_from, k_to = (int(round(RANGE[0] * FPS)), int(round(RANGE[1] * FPS))) if RANGE else (0, N)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-ss", f"{k_from / FPS:.3f}", "-i", SONG, "-map", "0:v",
+                            "-map", "1:a", "-t", f"{(k_to - k_from) / FPS:.3f}", "-c:v", "libx264", "-preset", "slow",
+                            "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
+                            "+faststart", OUT], stdin=subprocess.PIPE)
+    cur, gen, s0, gi, last = None, None, 0.0, -1, None
+    for k in range(k_from, k_to):
+        t = k / FPS
+        s = at(E["segments"], t)
+        if s is not cur:
+            cur, s0 = s, seg_s0(s)
+            gen, gi = reader(s["take"], s0), -1
+        want = int(round((take_time(s, t) - s0) * FPS))
+        while gi < want:
+            last = next(gen)
+            gi += 1
+        raw = last
+        f = grade(raw.astype(np.float32), s.get("look", "A"))
+        ti = at(E.get("titles", []), t)
+        if ti:
+            a = title_alpha(ti["width"], ti["yc"]) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
+            f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a
+        c = at(E.get("captions", []), t)
+        if c and skin_share(raw) < 0.3:              # no captions on a hand swiped over the lens
+            a, sh = caption_alpha(c["left"], c["right"])
+            if sh is not None:
+                f = f * (1 - sh)
+            f = f * (1 - a) + np.array(STYLE["cap_rgb"], np.float32) * a
+        enc.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
+    enc.stdin.close()
+    enc.wait()
+    print("wrote", OUT, k_to - k_from, "frames")

@@ -1,0 +1,155 @@
+[
+ {
+  "name": "noir-red",
+  "style": {
+   "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Montserrat.ttf",
+   "title_axes": [
+    800
+   ],
+   "title_text": "LOVE ME",
+   "title_rgb": [
+    96,
+    0,
+    8
+   ],
+   "title_alpha": 0.93,
+   "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/InstrumentSerif-Regular.ttf",
+   "cap_size": 0.066,
+   "cap_rgb": [
+    246,
+    242,
+    236
+   ],
+   "cap_shadow": 0.35
+  },
+  "grade": {
+   "sat": 0.55,
+   "exp": 0.8,
+   "contrast": 1.12,
+   "tint": [
+    1.02,
+    0.98,
+    0.96
+   ],
+   "vignette": 0.35
+  }
+ },
+ {
+  "name": "bodoni-editorial",
+  "style": {
+   "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/BodoniModa-Italic.ttf",
+   "title_axes": [
+    800,
+    96
+   ],
+   "title_text": "Love me",
+   "title_rgb": [
+    240,
+    232,
+    218
+   ],
+   "title_alpha": 0.96,
+   "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/BodoniModa-Italic.ttf",
+   "cap_axes": [
+    500,
+    24
+   ],
+   "cap_size": 0.054,
+   "cap_rgb": [
+    240,
+    232,
+    218
+   ],
+   "cap_case": "lower",
+   "cap_shadow": 0.3
+  },
+  "grade": {
+   "sat": 0.42,
+   "exp": 0.8,
+   "contrast": 1.15,
+   "tint": [
+    1.05,
+    1.0,
+    0.92
+   ],
+   "vignette": 0.4
+  },
+  "title_scale": 0.95
+ },
+ {
+  "name": "poster-mono",
+  "style": {
+   "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Anton-Regular.ttf",
+   "title_text": "LOVE ME",
+   "title_tracking": 0.02,
+   "title_rgb": [
+    244,
+    244,
+    244
+   ],
+   "title_alpha": 0.95,
+   "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Inter.ttf",
+   "cap_axes": [
+    14,
+    500
+   ],
+   "cap_size": 0.04,
+   "cap_rgb": [
+    244,
+    244,
+    244
+   ],
+   "cap_case": "lower",
+   "cap_shadow": 0.4
+  },
+  "grade": {
+   "sat": 0.3,
+   "exp": 0.86,
+   "contrast": 1.25,
+   "tint": [
+    0.97,
+    1.0,
+    1.05
+   ],
+   "vignette": 0.3
+  },
+  "title_scale": 0.92,
+  "title_dy": -0.01
+ },
+ {
+  "name": "gothic",
+  "style": {
+   "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/UnifrakturMaguntia-Book.ttf",
+   "title_text": "Love me",
+   "title_rgb": [
+    178,
+    14,
+    22
+   ],
+   "title_alpha": 0.96,
+   "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/CormorantGaramond-Italic.ttf",
+   "cap_axes": [
+    500
+   ],
+   "cap_size": 0.068,
+   "cap_rgb": [
+    248,
+    244,
+    240
+   ],
+   "cap_shadow": 0.35
+  },
+  "grade": {
+   "sat": 0.58,
+   "exp": 0.8,
+   "contrast": 1.2,
+   "tint": [
+    1.04,
+    0.95,
+    0.99
+   ],
+   "vignette": 0.45
+  },
+  "title_scale": 0.95
+ }
+]

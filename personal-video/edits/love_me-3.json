@@ -1,0 +1,233 @@
+{
+ "src_dir": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/r2/src",
+ "seg_model": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/models/selfie_multiclass.tflite",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 0.85,
+   "take": "IMG_4686",
+   "pass": 73.9,
+   "look": "A"
+  },
+  {
+   "t0": 0.85,
+   "t1": 2.95,
+   "take": "IMG_4693",
+   "pass": 335.43,
+   "look": "B",
+   "s0": 335.53,
+   "shift": -0.0,
+   "ease_to": 1.25
+  },
+  {
+   "t0": 2.95,
+   "t1": 4.016666666666667,
+   "take": "IMG_4686",
+   "pass": 32.45,
+   "look": "A",
+   "s0": 34.85,
+   "shift": 0.0333,
+   "ease_to": 3.35
+  },
+  {
+   "t0": 4.016666666666667,
+   "t1": 6.316666666666666,
+   "take": "IMG_4693",
+   "pass": 152.89,
+   "look": "B",
+   "s0": 156.19,
+   "shift": -0.0,
+   "ease_to": 4.4167
+  },
+  {
+   "t0": 6.316666666666666,
+   "t1": 7.083333333333333,
+   "take": "IMG_4687",
+   "pass": 121.81,
+   "look": "A",
+   "s0": 127.51,
+   "shift": 0.0333,
+   "ease_to": 6.7167
+  },
+  {
+   "t0": 7.083333333333333,
+   "t1": 9.15,
+   "take": "IMG_4693",
+   "pass": 273.27,
+   "look": "B",
+   "s0": 279.74,
+   "shift": -0.03,
+   "ease_to": 7.4833
+  },
+  {
+   "t0": 9.15,
+   "t1": 14.65,
+   "take": "IMG_4682",
+   "pass": 1.89,
+   "look": "A",
+   "s0": 10.54,
+   "shift": -0.1167,
+   "ease_to": 9.55
+  },
+  {
+   "t0": 14.65,
+   "t1": 17.53,
+   "take": "IMG_4693",
+   "pass": 397.59,
+   "look": "B",
+   "s0": 411.61,
+   "shift": -0.0467,
+   "ease_to": 15.05
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "take": "IMG_4693",
+   "pass": 111.44,
+   "look": "B"
+  },
+  {
+   "t0": 18.43,
+   "t1": 30.0,
+   "take": "IMG_4690",
+   "pass": 0.04,
+   "look": "B"
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 0.85,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 2.95,
+   "t1": 4.016666666666667,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 6.316666666666666,
+   "t1": 7.083333333333333,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.15,
+   "t1": 9.8,
+   "left": "she say",
+   "right": "do you"
+  },
+  {
+   "t0": 9.8,
+   "t1": 10.4,
+   "left": "do you",
+   "right": "love me?"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.97,
+   "left": "I tell her",
+   "right": "only partly"
+  },
+  {
+   "t0": 11.97,
+   "t1": 13.4,
+   "left": "I only love",
+   "right": "my bed"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.65,
+   "left": "and my mama",
+   "right": "I'm sorry"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.85,
+   "t1": 2.95,
+   "width": 0.607,
+   "yc": 0.55
+  },
+  {
+   "t0": 4.016666666666667,
+   "t1": 6.316666666666666,
+   "width": 0.607,
+   "yc": 0.55
+  },
+  {
+   "t0": 7.083333333333333,
+   "t1": 9.15,
+   "width": 0.607,
+   "yc": 0.55
+  },
+  {
+   "t0": 14.65,
+   "t1": 16.3,
+   "width": 0.57,
+   "yc": 0.56
+  },
+  {
+   "t0": 16.3,
+   "t1": 17.53,
+   "width": 0.718,
+   "yc": 0.56
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.43,
+   "width": 0.81,
+   "yc": 0.57
+  },
+  {
+   "t0": 18.43,
+   "t1": 19.2,
+   "width": 0.865,
+   "yc": 0.57
+  },
+  {
+   "t0": 19.2,
+   "t1": 30.0,
+   "width": 0.92,
+   "yc": 0.58
+  }
+ ],
+ "style": {
+  "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Anton-Regular.ttf",
+  "title_text": "LOVE ME",
+  "title_tracking": 0.02,
+  "title_rgb": [
+   244,
+   244,
+   244
+  ],
+  "title_alpha": 0.95,
+  "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/Inter.ttf",
+  "cap_axes": [
+   14,
+   500
+  ],
+  "cap_size": 0.04,
+  "cap_rgb": [
+   244,
+   244,
+   244
+  ],
+  "cap_case": "lower",
+  "cap_shadow": 0.4
+ },
+ "grade": {
+  "sat": 0.3,
+  "exp": 0.86,
+  "contrast": 1.25,
+  "tint": [
+   0.97,
+   1.0,
+   1.05
+  ],
+  "vignette": 0.3
+ },
+ "name": "poster-mono"
+}
