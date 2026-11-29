@@ -33,7 +33,7 @@ const Hours = () => (
 );
 const Reserve = () => (
   <Frame src="v2">
-    <div style={H}>A table is waiting</div>
+    <div style={H}>Lights low, the good table free</div>
     <div style={{...M, marginTop: 22, marginBottom: 40}}>via fiori chiari 32, brera</div>
     <Chip label="reserve a table" />
   </Frame>
@@ -41,7 +41,7 @@ const Reserve = () => (
 const Events = () => (
   <Frame src="v3">
     <div style={K}>holiday events</div>
-    <div style={{...H, marginTop: 22}}>Celebrate with us</div>
+    <div style={{...H, marginTop: 22}}>This year, the party is here</div>
     <div style={{...M, marginTop: 22}}>from 12 to 150 guests</div>
     <div style={{...M, fontSize: 26, marginTop: 18}}>marketing@seasignorarest.com · +39 373 874 7802</div>
   </Frame>
