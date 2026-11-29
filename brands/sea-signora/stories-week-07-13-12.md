@@ -53,8 +53,8 @@
 - #seasignora #dessert #brera #milano #friends
 
 **W50-09p-fork-first** (картинка: вилка на фоне красной шторы)
-- На экране: FORK FIRST / TALK LATER
-- Подпись: Fork first, talk later.
+- На экране: FORK FIRST / OCTOPUS, PUMPKIN, HAZELNUTS AND SALSIFY
+- Подпись: Fork first: octopus, pumpkin, hazelnuts and salsify.
 - #seasignora #brera #milanfood #pasta #finedining
 
 **W50-10p-wearing-crabs** (картинка: бокал с шармом)
@@ -63,13 +63,13 @@
 - #seasignora #sempresi #ephyra #levante #cocktails
 
 **W50-11p-lunch** (картинка: паста на мраморе, 🔗 book lunch)
-- На экране: LUNCH WITHOUT A CLOCK / WEEKENDS, 12:30–15:30
-- Подпись: Lunch without a clock, on weekends from 12:30 to 15:30.
+- На экране: LUNCH WITHOUT A CLOCK / TAGLIOLINI, SQUID AND CHANTERELLES / WEEKENDS, 12:30–15:30
+- Подпись: Lunch without a clock: tagliolini, squid and chanterelles, on weekends from 12:30 to 15:30.
 - #seasignora #weekendlunch #brera #milano #pasta
 
-**W50-12p-no-knives** (картинка: спагетти на вилке, красная штора)
-- На экране: NO KNIVES WERE HARMED / SPAGHETTI, THE ONLY WAY
-- Подпись: No knives were harmed. Spaghetti, the only way.
+**W50-12p-no-knives** (картинка: тальолини на вилке, красная штора)
+- На экране: NO KNIVES WERE HARMED / TAGLIOLINI, SQUID AND CHANTERELLES
+- Подпись: No knives were harmed: tagliolini, squid and chanterelles.
 - #seasignora #spaghetti #pasta #brera #milanfood
 
 **W50-13p-crabs-left** (картинка: бокал со связкой шармов, 🔗 reserve before the 18th)

@@ -42,7 +42,7 @@ const D0: (S & {id: string; sec?: number})[] = [
   {id: 'W49-NM1p-new-menu', photo: 's47', at: 'top', top: 300, kicker: 'from this week', h: 'A new menu at Sea, Signora', lines: ['new plates, same table in brera']},
   {id: 'W49-NM2p-first-taste', photo: 's14', at: 'bottom', top: 1380, h: 'First taste', lines: ['the new menu is on the table. come and try it']},
   {id: 'W49-NM3p-tomahawk', photo: 's121', at: 'top', top: 280, h: 'Tomahawk Scotch beef', lines: ['dry-aged 45 days, bavarian style, osetra black caviar, pomegranate demi-glace']},
-  {id: 'W49-NM4p-served', photo: 's67', at: 'bottom', top: 1330, h: 'Served this weekend', lines: ['the new menu, lunch and dinner'], chip: 'book a table'},
+  {id: 'W49-NM4p-served', photo: 's67', at: 'bottom', top: 1330, h: 'Served this weekend', lines: ['tagliolini, squid and chanterelles', 'lunch and dinner'], chip: 'book a table'},
 ];
 type Mt = {id: string; shots: string[]; h: string; line: string};
 const MT: Mt[] = [

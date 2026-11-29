@@ -55,8 +55,8 @@
 - #seasignora #tomahawk #caviar #newmenu #brera
 
 **W49-NM4p-served** (картинка, 🔗 book a table)
-- На экране: SERVED THIS WEEKEND / THE NEW MENU, LUNCH AND DINNER
-- Подпись: The new menu is served this weekend, at lunch and dinner.
+- На экране: SERVED THIS WEEKEND / TAGLIOLINI, SQUID AND CHANTERELLES / LUNCH AND DINNER
+- Подпись: Tagliolini, squid and chanterelles: on the new menu this weekend, at lunch and dinner.
 - #seasignora #newmenu #weekendlunch #brera #milan
 
 **HOL-02p-green** (картинка на зелёном фоне)

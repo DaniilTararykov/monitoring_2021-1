@@ -38,9 +38,9 @@
 - #seasignora #sempresi #collab #cocktails #brera
 
 **W52-06p-spaghetti**
-- На экране: SPAGHETTI AND WHITE WINE / NEW ON OUR MENU
-- Подпись: Spaghetti and a glass of white wine, new on our menu.
-- #seasignora #spaghetti #newmenu #brera #milanfood
+- На экране: NEW ON OUR MENU / TAGLIOLINI, SQUID AND CHANTERELLES
+- Подпись: New on our menu: tagliolini, squid and chanterelles.
+- #seasignora #tagliolini #newmenu #brera #milanfood
 
 **W52-07v-friends** (ролик 10 с, 🔗 book for your group)
 - На экране: DINNER WITH FRIENDS / BIG TABLES FOR YOUR GROUP
@@ -63,13 +63,13 @@
 - #seasignora #holidayhours #brera #milano #booknow
 
 **W52-11p-weekend-lunch**
-- На экране: WEEKEND LUNCH / GRILLED OCTOPUS AND A GLASS OF WHITE / FROM 12:30 TO 15:30
-- Подпись: Weekend lunch at Sea, Signora: grilled octopus and a glass of white, from 12:30 to 15:30.
+- На экране: WEEKEND LUNCH / OCTOPUS, PUMPKIN, HAZELNUTS AND SALSIFY / FROM 12:30 TO 15:30
+- Подпись: Weekend lunch at Sea, Signora: octopus, pumpkin, hazelnuts and salsify, from 12:30 to 15:30.
 - #seasignora #weekendlunch #brera #milano #lunch
 
 **W52-12p-new-menu**
-- На экране: TRY THE NEW MENU / LUNCH AND DINNER AT SEA, SIGNORA
-- Подпись: Try the new menu, at lunch and dinner.
+- На экране: TRY THE NEW MENU / OCTOPUS, PUMPKIN, HAZELNUTS AND SALSIFY
+- Подпись: Try the new menu: octopus, pumpkin, hazelnuts and salsify.
 - #seasignora #newmenu #brera #milanfood #finedining
 
 **W52-13v-aquarium** (ролик 10 с)
