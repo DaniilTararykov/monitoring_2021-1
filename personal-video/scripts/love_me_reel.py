@@ -125,21 +125,33 @@ def caption_layout(caps, frame):
     wl = max(f.getbbox(cased(c["left"]))[2] - f.getbbox(cased(c["left"]))[0] for c in caps) / W
     wr = max(f.getbbox(cased(c["right"]))[2] - f.getbbox(cased(c["right"]))[0] for c in caps) / W
     r, g, b = frame[..., 0].astype(np.int16), frame[..., 1].astype(np.int16), frame[..., 2].astype(np.int16)
-    neon = (r > 200) & (b > 170) & (r - g > 45) & (b - g > 30)        # the tube's bright pink halo (core is white)
-    y0, y1 = int(STYLE["cap_y"] * H - 0.07 * H), int(STYLE["cap_y"] * H + 0.012 * H)
-    band = cv2.dilate(neon.astype(np.uint8), np.ones((31, 31), np.uint8))[y0:y1].any(0)
+    neon = cv2.dilate(((r > 200) & (b > 170) & (r - g > 45) & (b - g > 30)).astype(np.uint8),   # the tube's pink halo
+                      np.ones((31, 31), np.uint8))
     base = STYLE["cap_left"]
-    for e in [base] + [x for i in range(1, 26) for x in (base - 0.01 * i, base + 0.01 * i)]:   # out first, then in
+
+    def clear(e, y):
+        band = neon[int(y * H - 0.07 * H):int(y * H + 0.012 * H)].any(0)
         spans = [(e - wl, e), (1 - e, 1 - e + wr)]
         if e - wl < 0.025 or 1 - e + wr > 0.975:
-            continue
-        if not any(band[max(0, int(x0 * W) - 40):int(x1 * W) + 40].any() for x0, x1 in spans):   # a clear gap
-            return e, 1 - e
-    return base, 1 - base
+            return False
+        return not any(band[max(0, int(x0 * W) - 40):int(x1 * W) + 40].any() for x0, x1 in spans)   # a clear gap
+
+    y = STYLE["cap_y"]
+    for e in [base] + [x for i in range(1, 26) for x in (base - 0.01 * i, base + 0.01 * i)]:   # out first, then in
+        if e <= base + 0.03 and clear(e, y):
+            return e, 1 - e, y
+    # the neon is in the way at the edges: keep the lines at the edges and move the pair up (or down) past the tube
+    # instead of pulling them in against his face
+    for dy in [d * 0.01 * k for k in range(2, 26) for d in (-1, 1)]:
+        for e in [base - 0.01 * i for i in range(0, 6)]:
+            if 0.12 < y + dy < 0.85 and clear(e, y + dy):
+                return e, 1 - e, y + dy
+    return base, 1 - base, y
 
 
-def caption_alpha(left, right, el, er):
-    key = ("c", left, right, round(el, 3), round(er, 3))
+def caption_alpha(left, right, el, er, cy=None):
+    cy = STYLE["cap_y"] if cy is None else cy
+    key = ("c", left, right, round(el, 3), round(er, 3), round(cy, 3))
     if key not in _cache:
         f = cap_font()
         im = Image.new("L", (W, H), 0)
@@ -150,7 +162,7 @@ def caption_alpha(left, right, el, er):
             text = cased(text)
             bb = f.getbbox(text)
             x = edge * W - bb[2] if side == "L" else edge * W - bb[0]
-            d.text((x, STYLE["cap_y"] * H - bb[3]), text, font=f, fill=255)
+            d.text((x, cy * H - bb[3]), text, font=f, fill=255)
         a = np.asarray(im, np.float32) / 255
         _cache[key] = (cv2.GaussianBlur(a, (0, 0), 0.6)[..., None],
                        cv2.GaussianBlur(a, (0, 0), 6)[..., None] * STYLE["cap_shadow"] if STYLE["cap_shadow"] else None)
@@ -218,13 +230,26 @@ def person(frame, ts_ms):
         m = np.maximum(m, cv2.dilate(k2[lab2].astype(np.float32), np.ones((25, 25), np.uint8)))
     m = cv2.GaussianBlur(m, (0, 0), 1.5)
     global _prev_m, _prev_ts
-    if _prev_m is not None and 0 < ts_ms - _prev_ts < 60:                 # steady edges from frame to frame
-        m = np.maximum(m, 0.5 * m + 0.5 * _prev_m)
+    if _prev_m is not None and 0 < ts_ms - _prev_ts < 60:                 # steady edges from frame to frame:
+        m = np.maximum(m, 0.7 * _prev_m)          # what was him a frame ago fades out over ~3 frames, never blinks
     _prev_m, _prev_ts = m, ts_ms
     return m[..., None]
 
 
 _prev_m, _prev_ts = None, -1
+
+
+def drop_slivers(a):
+    """hide the small bits of a letter that peek out between him and the dark chair behind him: they come and go
+    with the mask from frame to frame and read as flicker. Whole letters and big parts of them stay."""
+    v = (a[..., 0] > 0.3).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(v, 8)
+    if n <= 1:
+        return a
+    small = np.zeros(n, np.float32)
+    small[1:] = np.clip((3000 - st[1:, cv2.CC_STAT_AREA]) / 1500, 0, 1)        # < 1500 px gone, > 3000 px kept
+    k = cv2.GaussianBlur(small[lab], (0, 0), 2)
+    return a * (1 - k[..., None])
 
 
 def occluder(frame, bg):
@@ -349,6 +374,7 @@ if __name__ == "__main__":
             ti = dict(ti, width=round(ti["width"] + (ti["width_to"] - ti["width"]) * u, 3))
         if ti and k not in BLEND:              # no title on the two dissolved hand frames of a cut
             a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
+            a = drop_slivers(a)
             if wipe_m is not None:
                 a = a * (1 - wipe_m)
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a

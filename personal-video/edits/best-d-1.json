@@ -5,15 +5,13 @@
   {
    "t0": 0.0,
    "t1": 0.75,
-   "take": "IMG_4687",
-   "pass": 18.22,
+   "take": "IMG_4686",
+   "pass": 11.73,
    "look": "A",
-   "end_shift": 0.0333,
-   "ease_from": 0.35,
-   "soft": 0.1,
-   "chin": 0.656,
-   "head": 0.166,
-   "eyes": 0.386
+   "soft": null,
+   "chin": null,
+   "head": null,
+   "eyes": null
   },
   {
    "t0": 0.75,
