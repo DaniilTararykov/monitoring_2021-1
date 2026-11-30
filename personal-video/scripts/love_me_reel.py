@@ -374,7 +374,7 @@ if __name__ == "__main__":
         if ti and "width_to" in ti:            # the title grows smoothly through the interval
             u = float(np.clip((t - ti["t0"]) / (min(ti["t1"], N / FPS) - ti["t0"]), 0, 1))
             ti = dict(ti, width=round(ti["width"] + (ti["width_to"] - ti["width"]) * u, 3))
-        if ti and k not in BLEND:              # no title on the two dissolved hand frames of a cut
+        if ti and (k not in BLEND or skin_share(raw) < 0.3):   # no title on the dissolved hand frames of a cut
             a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
             a = drop_slivers(a)
             if wipe_m is not None:
