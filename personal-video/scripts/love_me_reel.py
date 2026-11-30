@@ -231,7 +231,9 @@ def person(frame, ts_ms):
     m = cv2.GaussianBlur(m, (0, 0), 1.5)
     global _prev_m, _prev_ts
     if _prev_m is not None and 0 < ts_ms - _prev_ts < 60:                 # steady edges from frame to frame:
-        m = np.maximum(m, 0.7 * _prev_m)          # what was him a frame ago fades out over ~3 frames, never blinks
+        # only right at his edge: the outline holds steady, but no trail is left behind where he was when he moves
+        near = cv2.dilate((m > 0.5).astype(np.uint8), np.ones((13, 13), np.uint8)).astype(np.float32)
+        m = np.maximum(m, 0.5 * (m + _prev_m) * near)
     _prev_m, _prev_ts = m, ts_ms
     return m[..., None]
 
