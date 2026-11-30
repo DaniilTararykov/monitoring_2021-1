@@ -34,6 +34,7 @@ import os
 BAN = set(x for x in os.environ.get("BAN", "").split(",") if x)     # "segment_index:take@pass"
 REUSE = float(os.environ.get("REUSE", "0.6"))
 CLEAN = os.environ.get("CLEAN") == "1"
+GLASS = float(os.environ.get("GLASS", "0"))
 LIP = {x.split("=")[0]: float(x.split("=")[1]) for x in os.environ.get("LIP", "").split(",") if x}   # take@pass=s
 FORCE = {int(x.split("=")[0]): x.split("=")[1].split("|") for x in os.environ.get("FORCE", "").split(";") if x}
 EXTRA = {int(x.split("=")[0]): x.split("=")[1].split("|") for x in os.environ.get("EXTRA", "").split(";") if x}
@@ -81,6 +82,8 @@ def cut_score(e, l, i, elook):
             if not ok_t:
                 continue
             best = max(best, pe[1] - 0.5 * max(0, fast_e) - 1.5 * (ok_t[0] - beat))
+        if l.split("@")[0] in ("90", "91"):        # the takes in glasses: he wants them to show up now and then
+            best += GLASS
         return best
     # the cut sits on the beat; his swipes may be pulled onto it only by speeding the take up (a slowed take shows)
     best = -9

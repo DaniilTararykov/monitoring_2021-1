@@ -227,6 +227,23 @@ def person(frame, ts_ms):
 _prev_m, _prev_ts = None, -1
 
 
+def occluder(frame, bg):
+    """what is right in front of the lens in this frame (his hand or sleeve sweeping across): large, very different
+    from the clean frame before the swipe, and touching the frame edge (his face and body are not)"""
+    d = np.abs(frame.astype(np.float32) - bg).max(2)
+    m = (cv2.GaussianBlur(d, (0, 0), 3) > 55).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    keep = np.zeros(n, bool)
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        edge = x == 0 or y == 0 or x + w >= W or y + h >= H
+        keep[i] = edge and a > 0.03 * W * H
+    m = keep[lab].astype(np.float32)
+    m = cv2.dilate(m, np.ones((21, 21), np.uint8))
+    return cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+
+
 def at(items, t):
     return next((x for x in items if x["t0"] <= t < x["t1"]), None)
 
@@ -264,6 +281,8 @@ if __name__ == "__main__":
                             "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
                             "+faststart", OUT], stdin=subprocess.PIPE)
     cur, gen, s0, gi, last, prev_raw, prev_src = None, None, 0.0, -1, None, None, None
+    from collections import deque
+    hist, wipe = deque(maxlen=16), None
     cap_seg, cap_pos = None, None
     BLEND = {}
     for x in (E["segments"][1:] if E.get("dissolve") else []):     # off by default: plain cuts, as the reference
@@ -273,6 +292,10 @@ if __name__ == "__main__":
         t = k / FPS
         s = at(E["segments"], t)
         if s is not cur:
+            if cur is not None and E.get("wipe"):
+                # the early take keeps playing for a few frames: its hand/sleeve sweeping off the lens is the wipe
+                wipe = {"seg": cur, "s0": s0, "gen": gen, "gi": gi, "last": last, "k0": k,
+                        "bg": np.median(np.stack(list(hist)[:5]), 0).astype(np.float32) if len(hist) >= 5 else None}
             cur, s0 = s, seg_s0(s)
             gen, gi = reader(s["take"], s0), -1
         want = frame_index(take_time(s, t), s0)
@@ -280,6 +303,7 @@ if __name__ == "__main__":
             prev_src, last = last, next(gen)
             gi += 1
         raw = last
+        hist.append(last)
         # while a take is being eased (shift / end_shift) its frames fall between source frames: show the in-between
         # as a mix of the two neighbours instead of repeating one (a repeated frame reads as a stutter)
         if ("ease_to" in s and t < s["ease_to"]) or ("end_shift" in s and t >= s.get("ease_from", 99)):
@@ -299,6 +323,25 @@ if __name__ == "__main__":
             raw = (BLEND[k] * prev_raw.astype(np.float32) + (1 - BLEND[k]) * raw).astype(np.uint8)
         if not any(k == int(round(x["t0"] * FPS + 0.5)) + d for x in E["segments"] for d in (0, 1)):
             prev_raw = last
+        wipe_m = None
+        if wipe is not None and k - wipe["k0"] < 10 and wipe["bg"] is not None:
+            w_s = wipe["seg"]
+            w_want = frame_index(take_time(w_s, t), wipe["s0"])
+            try:
+                while wipe["gi"] < w_want:
+                    wipe["last"] = next(wipe["gen"])
+                    wipe["gi"] += 1
+            except StopIteration:
+                wipe = None
+            if wipe is not None:
+                ef = wipe["last"]
+                wipe_m = occluder(ef, wipe["bg"])
+                if wipe_m.mean() < 0.01:       # his hand has left the lens: the wipe is over
+                    wipe, wipe_m = None, None
+                else:
+                    raw = (ef.astype(np.float32) * wipe_m + raw.astype(np.float32) * (1 - wipe_m)).astype(np.uint8)
+        elif wipe is not None:
+            wipe = None
         f = grade(raw.astype(np.float32), s.get("look", "A"))
         ti = at(E.get("titles", []), t)
         if ti and "width_to" in ti:            # the title grows smoothly through the interval
@@ -306,6 +349,8 @@ if __name__ == "__main__":
             ti = dict(ti, width=round(ti["width"] + (ti["width_to"] - ti["width"]) * u, 3))
         if ti and k not in BLEND:              # no title on the two dissolved hand frames of a cut
             a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
+            if wipe_m is not None:
+                a = a * (1 - wipe_m)
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a
         c = at(E.get("captions", []), t)
         if c and skin_share(raw) < 0.3:              # no captions on a hand swiped over the lens
@@ -314,6 +359,9 @@ if __name__ == "__main__":
                 caps = [x for x in E["captions"] if x["t0"] < s["t1"] and x["t1"] > s["t0"]]
                 cap_pos = caption_layout(caps, raw)
             a, sh = caption_alpha(c["left"], c["right"], *cap_pos)
+            if wipe_m is not None:
+                a = a * (1 - wipe_m)
+                sh = sh * (1 - wipe_m) if sh is not None else None
             if sh is not None:
                 f = f * (1 - sh)
             f = f * (1 - a) + np.array(STYLE["cap_rgb"], np.float32) * a

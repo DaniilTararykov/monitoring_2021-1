@@ -1,0 +1,41 @@
+[
+ {
+  "name": "gothic",
+  "title_pos": "center",
+  "style": {
+   "title_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/UnifrakturMaguntia-Book.ttf",
+   "title_text": "Love me",
+   "title_rgb": [
+    178,
+    14,
+    22
+   ],
+   "title_alpha": 0.96,
+   "cap_font": "/tmp/claude-0/-home-user-monitoring-2021-1/dc30951e-5ced-5e85-bef4-3c60acb7a9a5/scratchpad/fonts/CormorantGaramond-Italic.ttf",
+   "cap_axes": [
+    400
+   ],
+   "cap_size": 0.066,
+   "cap_rgb": [
+    248,
+    244,
+    240
+   ],
+   "cap_left": 0.2,
+   "cap_right": 0.8,
+   "cap_shadow": 0.35
+  },
+  "grade": {
+   "sat": 0.58,
+   "exp": 0.8,
+   "contrast": 1.2,
+   "tint": [
+    1.04,
+    0.95,
+    0.99
+   ],
+   "vignette": 0.45
+  },
+  "title_scale": 0.95
+ }
+]
