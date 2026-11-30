@@ -40,9 +40,13 @@ const PRINT_TOP = 370;
 // Prints sit lower when the story bar takes the row under the logo.
 const PRINT_TOP_WITH_STEPS = 430;
 
+// ...and comes down after MAX_HOLD, so it never outstays its line.
+const MAX_HOLD = 6;
+
 const printEnd = (props: Prop[], i: number) =>
   Math.min(
     Math.max(props[i].until, props[i].at + MIN_HOLD),
+    props[i].at + MAX_HOLD,
     props[i + 1]?.at ?? Infinity,
   );
 
