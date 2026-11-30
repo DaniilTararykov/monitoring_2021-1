@@ -223,8 +223,9 @@
    236
   ],
   "cap_shadow": 0.35,
-  "cap_left": 0.24,
-  "cap_right": 0.76
+  "cap_left": 0.165,
+  "cap_right": 0.835,
+  "cap_y": 0.43
  },
  "grade": {
   "sat": 0.55,

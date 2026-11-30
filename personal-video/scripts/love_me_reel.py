@@ -126,7 +126,7 @@ def caption_layout(caps, frame):
     wr = max(f.getbbox(cased(c["right"]))[2] - f.getbbox(cased(c["right"]))[0] for c in caps) / W
     r, g, b = frame[..., 0].astype(np.int16), frame[..., 1].astype(np.int16), frame[..., 2].astype(np.int16)
     neon = (r > 200) & (b > 170) & (r - g > 45) & (b - g > 30)        # the tube's bright pink halo (core is white)
-    y0, y1 = int(STYLE["cap_y"] * H - 0.09 * H), int(STYLE["cap_y"] * H + 0.03 * H)
+    y0, y1 = int(STYLE["cap_y"] * H - 0.07 * H), int(STYLE["cap_y"] * H + 0.012 * H)
     band = cv2.dilate(neon.astype(np.uint8), np.ones((31, 31), np.uint8))[y0:y1].any(0)
     base = STYLE["cap_left"]
     for e in [base] + [x for i in range(1, 26) for x in (base - 0.01 * i, base + 0.01 * i)]:   # out first, then in
