@@ -120,11 +120,29 @@ const Progress: React.FC<{ end: number }> = ({ end }) => {
 
 type Word = { text: string; start: number; end: number };
 
-// Plain captions under the window: up to five words per line, broken at
-// punctuation; the spoken word on a green pill.
+// Plain captions under the window, one row each: a line holds as many
+// words as fit, breaks after punctuation, and never ends on a short
+// preposition or conjunction ("ко", "до", "и"): that word moves down to
+// the word it belongs to. The spoken word sits on a green pill.
+const MAX_CHARS = 26;
+const SHORT = new Set(
+  "в во к ко с со о об от до на по за из у и а но я же не ни бы ли and of the".split(
+    " ",
+  ),
+);
+const bare = (w: string) => w.replace(/[.,!?:;—«»]/g, "").toLowerCase();
+const width = (ws: Word[]) =>
+  ws.reduce((n, w) => n + w.text.length, 0) + ws.length;
+
 const lines = (data: VoicesData) => {
   const out: Word[][] = [];
   let cur: Word[] = [];
+  const flush = () => {
+    if (cur.length) {
+      out.push(cur);
+    }
+    cur = [];
+  };
   for (const c of data.captions) {
     const w = {
       text: c.text.trim(),
@@ -132,19 +150,25 @@ const lines = (data: VoicesData) => {
       end: c.endMs / 1000,
     };
     const gap = cur.length ? w.start - cur[cur.length - 1].end : 0;
-    if (cur.length >= 5 || gap > 0.5) {
-      out.push(cur);
-      cur = [];
+    if (cur.length && (width([...cur, w]) > MAX_CHARS || gap > 0.6)) {
+      // Carry hanging short words over to the next line.
+      const carry: Word[] = [];
+      while (
+        cur.length > 1 &&
+        SHORT.has(bare(cur[cur.length - 1].text)) &&
+        !/[.,!?:;]$/.test(cur[cur.length - 1].text)
+      ) {
+        carry.unshift(cur.pop() as Word);
+      }
+      flush();
+      cur = carry;
     }
     cur.push(w);
-    if (/[.,!?:;—]$/.test(w.text) && cur.length >= 2) {
-      out.push(cur);
-      cur = [];
+    if (/[.!?]$/.test(w.text) || (/[,:;]$/.test(w.text) && width(cur) > 14)) {
+      flush();
     }
   }
-  if (cur.length) {
-    out.push(cur);
-  }
+  flush();
   return out;
 };
 
@@ -160,10 +184,10 @@ const Line: React.FC<{ words: Word[] }> = ({ words }) => {
         left: 80,
         right: 80,
         display: "flex",
-        flexWrap: "wrap",
+        flexWrap: "nowrap",
+        whiteSpace: "nowrap",
         justifyContent: "center",
         columnGap: 6,
-        rowGap: 2,
         fontFamily: INTER_TIGHT,
         letterSpacing: TIGHT_TRACKING,
         fontWeight: 700,

@@ -398,8 +398,12 @@ VIDEOS["R1"] = {"format": "review", "kicker": "отзыв студентки", "
 # Anya's review as a magazine page: one unbroken take in a rounded window,
 # a headline above it that changes with the story ("kicker|text").
 VIDEOS["V1"] = {"format": "magazine", "kicker": "отзыв студентки", "title": "Аня: отзыв о Capitaliano",
-                "cta": "Помогаем поступать в университеты Италии", "endPhoto": "AY-portrait.jpg", "items": [
-    {S: "AY", "ranges": [(0.00, 40.00)], "props": [
+                "cta": "Помогаем поступать в университеты Италии", "endPhoto": "AY-portrait.jpg",
+                # The take is sped up 1.08x (AX = WA_1029x); these pauses are cut out of it.
+                "cuts": [(0.0, 0.37), (7.04, 7.38), (11.82, 12.25), (15.25, 15.52), (23.58, 24.02),
+                         (25.23, 25.72), (27.48, 28.12), (30.5, 31.12), (32.1, 32.46), (33.76, 34.04)],
+                "items": [
+    {S: "AX", "ranges": [(0.00, 37.10)], "props": [
         ("меня", "head", "отзыв студентки|Аня · Università di Siena"),
         ("diplomacy", "head", "программа|Public and Cultural Diplomacy"),
         ("пакет", "head", "формат|Полное сопровождение"),

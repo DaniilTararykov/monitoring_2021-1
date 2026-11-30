@@ -8,7 +8,7 @@ PAD_IN, PAD_OUT = 0.06, 0.14  # breathing room around kept words inside an answe
 HEAD, TAIL = 0.30, 0.60  # more room where an answer starts and ends, so no one is cut off
 
 # "face": approximate face centre in the 1080×1920 proxy (camera origin, avatars).
-FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY"}
+FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX"}
 STUDENTS = {
     "AI": {"face": [475, 1000], "file": "IMG_8993", "name": "Айка", "age": "23", "from": "Кыргызстан", "uni": "IULM", "program": "Fashion Communication & Luxury Strategies", "city": "Милан", "level": "Магистратура"},
     "EM": {"face": [475, 960], "file": "IMG_8994", "name": "Эмиль", "age": "23", "from": "Москва", "uni": "Università Cattolica", "program": "Global Business Management", "city": "Пьяченца", "level": "Магистратура"},
@@ -22,6 +22,7 @@ STUDENTS = {
     "EV": {"face": [470, 975], "file": "IMG_9014", "name": "Евдокия", "age": "21", "from": "Королёв", "uni": "IULM", "program": "Corporate Communication & PR", "city": "Милан", "level": "Бакалавриат"},
     # Video reviews sent in by students; no age or home town given.
     "AN": {"face": [680, 980], "file": "IMG_2711", "name": "Анна", "age": "", "from": "", "uni": "UNIBO", "program": "Intelligent Embedded Control Systems", "city": "Чезена", "level": "Магистратура"},
+    "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
 
@@ -167,6 +168,67 @@ def finish_item(caps):
     caps[-1]["pageBreakAfter"] = True
 
 
+def cut_pauses(segments, captions, items_out, props_out, cuts):
+    """Remove source intervals (pauses) from every segment and shift the timeline.
+
+    cuts: [(a, b), ...] in source seconds of the segments' file. Captions,
+    items and props are moved by the time removed before them; a time that
+    falls inside a cut snaps to where the cut closes.
+    """
+    removed = []  # (timeline start, length) of each removed piece
+    out = []
+    shift = 0.0
+    for seg in segments:
+        pieces = [(seg["from"], seg["to"])]
+        for a, b in sorted(cuts):
+            nxt = []
+            for f, t in pieces:
+                if b <= f or a >= t:
+                    nxt.append((f, t))
+                    continue
+                if f < a:
+                    nxt.append((f, a))
+                if b < t:
+                    nxt.append((b, t))
+            pieces = nxt
+        # Removed stretches, measured on the old timeline.
+        cursor = seg["from"]
+        for f, t in pieces + [(seg["to"], seg["to"])]:
+            if f > cursor:
+                removed.append((seg["at"] + cursor - seg["from"], f - cursor))
+            cursor = max(cursor, t)
+        # Rebuild this segment's pieces on the new timeline.
+        start_at = seg["at"] - shift
+        for k, (f, t) in enumerate(pieces):
+            piece = dict(seg, **{"from": round(f, 3), "to": round(t, 3), "at": round(start_at, 3)})
+            if k:
+                piece["cut"] = "jump"
+            out.append(piece)
+            start_at += t - f
+        shift += (seg["to"] - seg["from"]) - sum(t - f for f, t in pieces)
+
+    def remap(x):
+        # x is on the old timeline; subtract every removed piece before it.
+        d = 0.0
+        for start, length in removed:
+            if x >= start + length:
+                d += length
+            elif x > start:
+                d += x - start
+        return x - d
+
+    for c in captions:
+        c["startMs"] = round(remap(c["startMs"] / 1000) * 1000)
+        c["endMs"] = max(c["startMs"] + 40, round(remap(c["endMs"] / 1000) * 1000))
+        c["timestampMs"] = (c["startMs"] + c["endMs"]) // 2
+    for it in items_out:
+        it["start"], it["end"] = round(remap(it["start"]), 3), round(remap(it["end"]), 3)
+    for pr in props_out:
+        pr["at"], pr["until"] = round(remap(pr["at"]), 3), round(remap(pr["until"]), 3)
+    total = sum(r[1] for r in removed)
+    return out, total
+
+
 def build(vid, spec, tdir, photos):
     t = 0.0
     segments, captions, items_out, props_out = [], [], [], []
@@ -269,6 +331,9 @@ def build(vid, spec, tdir, photos):
         st["avatar"] = f"photos/{sid}-avatar.jpg" if (photos / f"{sid}-avatar.jpg").exists() else f"avatars/{sid}.jpg"
         st["photo"] = f"photos/{sid}-passport.jpg" if (photos / f"{sid}-passport.jpg").exists() else None
         students[sid] = st
+    if spec.get("cuts"):
+        segments, removed = cut_pauses(segments, captions, items_out, props_out, spec["cuts"])
+        t -= removed
     return {"id": vid, "format": spec["format"], "title": spec["title"], "kicker": spec.get("kicker"), "question": None,
             "music": spec.get("music"), "props": props_out,
             "durationSec": round(t, 3), "durationInFrames": int(round(t * FPS)),
