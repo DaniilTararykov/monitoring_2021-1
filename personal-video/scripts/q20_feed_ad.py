@@ -12,14 +12,12 @@ for (w, h), tag in (((1080, 1350), "4x5"), ((1080, 1080), "1x1")):
     text(im, (w // 2, int(150 * k) + 40), "Your next shoot\nin Milan starts here", mont(int(64 * min(1, k + 0.1)), 650), spacing=12)
     text(im, (w // 2, int(300 * k) + 40), "Photo · Video · Podcast · Events", mont(34, 400))
     text(im, (w // 2, h - 175), "Via Filippo Baldinucci, 60 · Milano", mont(32, 500))
-    text(im, (w // 2, h - 90), "@q20.studio", mont(38 + 6, 700))
     im.save(f"{D}/ad-1-chair-{tag}.png")
     # C: card
     im = shade(fill(f"{D}/card.jpg", 0.5, 0.42, w, h), 0.65, 0.65)
     text(im, (w // 2, int(130 * k) + 30), "Save the spot.", mont(80, 700))
     text(im, (w // 2, int(130 * k) + 115), "Photo & video studio in Milan", mont(36, 400))
     text(im, (w // 2, h - 175), "Via Filippo Baldinucci, 60", mont(32, 500))
-    text(im, (w // 2, h - 90), "@q20.studio", mont(38 + 6, 700))
     im.save(f"{D}/ad-3-card-{tag}.png")
     # B: collage
     im = Image.new("RGB", (w, h), CREAM)
@@ -35,7 +33,6 @@ for (w, h), tag in (((1080, 1350), "4x5"), ((1080, 1080), "1x1")):
         m = Image.new("L", (ww, hh2), 0)
         ImageDraw.Draw(m).rounded_rectangle((0, 0, ww - 1, hh2 - 1), 26, fill=255)
         im.paste(p, (x, y), m)
-    text(im, (w // 2, h - 75), "@q20.studio", mont(38 + 6, 700), INK, shadow=False)
     im.save(f"{D}/ad-2-collage-{tag}.png")
 
 tiles = [Image.open(f"{D}/ad-{n}-{t}.png").resize((300, int(300 * (1350 if t == '4x5' else 1080) / 1080)))
