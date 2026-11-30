@@ -26,6 +26,8 @@ const SegmentView: React.FC<{
   // Frames this cut starts early, fading in over the previous one.
   dissolve?: number;
   steady?: boolean;
+  // The next cut carries on this take, so the sound must not dip.
+  joinNext?: boolean;
 }> = ({
   seg,
   index,
@@ -34,7 +36,10 @@ const SegmentView: React.FC<{
   durationInFrames,
   dissolve = 0,
   steady,
+  joinNext,
 }) => {
+  const fadeIn = seg.cut === "join" ? 0 : FADE_FRAMES;
+  const fadeOut = joinNext ? 0 : FADE_FRAMES;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const tight = !steady && seg.cut === "jump" && index % 2 === 1;
@@ -53,10 +58,13 @@ const SegmentView: React.FC<{
               extrapolateRight: "clamp",
             })
           : 1,
-        scale: interpolate(frame, [0, durationInFrames], [base, base + 0.04], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        }),
+        // A steady track holds one framing; otherwise each cut drifts in.
+        scale: steady
+          ? base
+          : interpolate(frame, [0, durationInFrames], [base, base + 0.04], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }),
       }}
     >
       <Video
@@ -67,16 +75,21 @@ const SegmentView: React.FC<{
         volume={(f) =>
           f < muteFrames
             ? 0
-            : interpolate(
-                f,
-                [
-                  muteFrames,
-                  muteFrames + FADE_FRAMES,
-                  durationInFrames - FADE_FRAMES,
-                  durationInFrames,
-                ],
-                [0, 1, 1, 0],
-                { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            : Math.min(
+                fadeIn
+                  ? interpolate(f, [muteFrames, muteFrames + fadeIn], [0, 1], {
+                      extrapolateLeft: "clamp",
+                      extrapolateRight: "clamp",
+                    })
+                  : 1,
+                fadeOut
+                  ? interpolate(
+                      f,
+                      [durationInFrames - fadeOut, durationInFrames],
+                      [1, 0],
+                      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+                    )
+                  : 1,
               )
         }
       />
@@ -95,7 +108,8 @@ export const Track: React.FC<{
   return (
     <>
       {segments.map((seg, i) => {
-        const dissolve = soft && i > 0 ? 3 : 0;
+        // A "join" carries on the same take, so it needs no dissolve.
+        const dissolve = soft && i > 0 && seg.cut !== "join" ? 3 : 0;
         const from = Math.round(seg.at * fps) - dissolve;
         const next = segments[i + 1];
         const end = next
@@ -116,6 +130,7 @@ export const Track: React.FC<{
               mediaBase={mediaBase}
               durationInFrames={Math.max(1, end - from)}
               dissolve={dissolve}
+              joinNext={segments[i + 1]?.cut === "join"}
               steady={soft}
             />
           </Sequence>

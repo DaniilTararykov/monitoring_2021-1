@@ -40,7 +40,7 @@ export type Segment = {
   at: number;
   student: string;
   item: number;
-  cut: "start" | "jump" | "switch";
+  cut: "start" | "jump" | "switch" | "join";
   // Source time before which the audio stays muted (a held question beat).
   muteUntil?: number;
 };

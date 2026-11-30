@@ -378,19 +378,19 @@ VIDEOS = {
 # Anna's review told as a story (problem, path, result) in the series'
 # full-frame look, each line's key point as a print card ("kicker|text").
 VIDEOS["R1"] = {"format": "review", "kicker": "отзыв студентки", "title": "Анна: отзыв о Capitaliano",
-                "music": "lo-fi-02", "cta": "Помогаем поступать в университеты Италии", "endPhoto": "AN", "items": [
-    {S: "AN", "step": "Знакомство", "ranges": [(1.36, 6.60)], "props": [
+                "cta": "Помогаем поступать в университеты Италии", "endPhoto": "AN-portrait.jpg", "items": [
+    # One unbroken take: each story step carries straight on from the last.
+    {S: "AN", "step": "Знакомство", "ranges": [(1.36, 6.92)], "props": [
         ("меня", "print", "отзыв студентки|Поступила в 2 вуза Италии и выбрала Болонью"),
         ("помощью", "name", "студентка|Анна|UNIBO · Чезена|Магистратура")]},
-    {S: "AN", "step": "Выбор вуза", "ranges": [(6.92, 14.90), (15.44, 18.95)], "props": [
+    {S: "AN", "step": "Выбор вуза", "join": True, "ranges": [(6.92, 28.22)], "props": [
         ("миланский", "map2", "поступила в 2 вуза|Милан:Milano-Bicocca;Болонья:UNIBO"),
         ("предпочтение", "print", "выбор|Болонский университет")]},
-    {S: "AN", "step": "Выбор вуза", "ranges": [(19.26, 25.60), (25.96, 26.95)]},
-    {S: "AN", "step": "Поддержка", "ranges": [(35.72, 37.80), (38.16, 38.54), (39.50, 40.48), (40.68, 44.40), (44.66, 46.90)], "props": [
-        ("всегда", "print", "куратор|Всегда на связи"),
+    {S: "AN", "step": "Поддержка", "join": True, "ranges": [(28.22, 47.44)], "props": [
+        ("связи", "print", "куратор|Всегда на связи"),
         ("через", "clock", "результат|Через пару минут — всё готово")]},
-    {S: "AN", "step": "Виза", "ranges": [(47.44, 51.20), (52.10, 52.95), (55.94, 57.20), (58.66, 61.00), (64.98, 66.50), (68.06, 69.30)], "props": [
+    {S: "AN", "step": "Виза", "join": True, "ranges": [(47.44, 72.56)], "props": [
         ("визой", "visa", "виза|Решилась очень быстро")]},
-    {S: "AN", "step": "Итог", "ranges": [(72.56, 75.30), (76.00, 78.30)], "props": [
+    {S: "AN", "step": "Итог", "join": True, "ranges": [(72.56, 79.00)], "props": [
         ("благодарна", "stars", "итог|Рекомендую Capitaliano")]},
 ]}

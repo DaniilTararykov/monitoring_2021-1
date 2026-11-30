@@ -42,12 +42,14 @@ WORD_FIX = {
 WORD_AT = {
     # Video reviews
     ("IMG_2711", 50.78): "интервью,", ("IMG_2711", 56.46): "подготовиться.", ("IMG_2711", 68.76): "будущем.",
-    ("IMG_2711", 74.88): "работу.", ("IMG_2711", 76.00): "Всем", ("IMG_2711", 78.06): "Capitaliano.",
-    ("IMG_2711", 78.20): "", ("IMG_2711", 58.66): "Прислали", ("IMG_2711", 35.72): "Всегда",
+    ("IMG_2711", 78.06): "Capitaliano.", ("IMG_2711", 78.20): "",
+    # Fillers stay in the audio of the seamless take but not in its captions.
+    ("IMG_2711", 14.94): "", ("IMG_2711", 25.70): "", ("IMG_2711", 31.84): "Capitaliano.",
+    ("IMG_2711", 51.24): "то", ("IMG_2711", 64.42): "-либо,", ("IMG_2711", 64.72): "то",
     ("IMG_2711", 5.82): "Capitaliano.", ("IMG_2711", 13.22): "Бикокка", ("IMG_2711", 14.16): "Болонский,",
     ("IMG_2711", 15.52): "своё", ("IMG_2711", 44.02): "взять.", ("IMG_2711", 44.46): "Всё,",
     ("IMG_2711", 47.44): "Всё", ("IMG_2711", 50.02): "всё", ("IMG_2711", 33.92): "момент —",
-    ("IMG_2711", 78.06): "Capitaliano.", ("IMG_2711", 66.66): "я", ("IMG_2711", 60.62): "удобно.", ("IMG_2711", 64.98): "Мы", ("IMG_2711", 69.76): "всё",
+    ("IMG_2711", 78.06): "Capitaliano.", ("IMG_2711", 66.66): "я", ("IMG_2711", 60.62): "удобно.",  ("IMG_2711", 69.76): "всё",
     ("IMG_8994", 81.00): "раза.", ("IMG_9014", 146.44): "Всем", ("IMG_8996", 96.16): "всё",
     ("IMG_9002", 81.44): "поступить.",
     ("IMG_9002", 79.64): "", ("IMG_9002", 79.72): "впопыхах.", ("IMG_9002", 78.06): "всё",
@@ -179,7 +181,8 @@ def build(vid, spec, tdir, photos):
             if it.get("marco"):
                 items_out[-1]["marco"] = it["marco"]
             if it.get("photo"):
-                items_out[-1]["photo"] = f"photos/{it['photo']}-passport.jpg"
+                photo = it["photo"]
+                items_out[-1]["photo"] = f"photos/{photo if '.' in photo else photo + '-passport.jpg'}"
             t += it["dur"]
             prev_student = None
             continue
@@ -203,12 +206,17 @@ def build(vid, spec, tdir, photos):
                 src_from = max(src_from, before[-1]["e"])
             if after:
                 src_to = min(src_to, after[0]["s"])
+            if first and it.get("join") and segments and segments[-1]["src"] == st["file"] + ".mp4":
+                # Carry straight on from the previous answer: no gap, no repeat.
+                src_from = segments[-1]["to"]
             mute_until = None
             if first and lead:
                 # Hold on the speaker, muted, while the question is read.
                 mute_until = src_from
                 src_from = max(0.0, src_from - lead)
             cut = "start" if not segments else ("jump" if prev_student == it["student"] else "switch")
+            if first and it.get("join") and segments and segments[-1]["to"] == round(src_from, 3):
+                cut = "join"
             seg = {"src": st["file"] + ".mp4", "from": round(src_from, 3), "to": round(src_to, 3),
                    "at": round(t, 3), "student": it["student"], "item": idx, "cut": cut}
             if mute_until is not None:
