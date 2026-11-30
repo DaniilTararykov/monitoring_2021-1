@@ -208,8 +208,22 @@ def skin_share(frame, step=8):
 
 def person(frame, ts_ms):
     r = seg.segment_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(frame)), ts_ms)
-    bg = r.confidence_masks[0].numpy_view()
-    m = 1 - cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR)
+    cm = [np.squeeze(x.numpy_view()) for x in r.confidence_masks]          # background, hair, body skin, face skin, clothes, other
+    pm = 1 - cm[0]
+    # the dark arch behind his head is sometimes taken for his hair or his jacket and grows out of the side of his
+    # head into the letters: hair is his only within a little of his face's sides, the jacket only from his nose down
+    face = (cm[3] > 0.5).astype(np.uint8)
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(face, 8)
+    hh, ww = pm.shape
+    if n_ > 1:
+        i = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+        fx, fy, fw, fh = st_[i, 0], st_[i, 1], st_[i, 2], st_[i, 3]
+        if fw > 0.04 * ww:
+            yy_, xx_ = np.mgrid[0:hh, 0:ww]
+            ok_hair = cv2.GaussianBlur(((xx_ > fx - 0.12 * fw) & (xx_ < fx + fw + 0.12 * fw)).astype(np.float32), (0, 0), 1.5)
+            ok_coat = cv2.GaussianBlur((yy_ > fy + 0.55 * fh).astype(np.float32), (0, 0), 1.5)
+            pm = np.clip(pm - cm[1] * (1 - ok_hair) - cm[4] * (1 - ok_coat), 0, 1)
+    m = cv2.resize(pm, (W, H), interpolation=cv2.INTER_LINEAR)
     m = np.clip((m - 0.3) / 0.3, 0, 1)
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))    # no holes for the title to show through
     # keep only big blobs (him, his hand): the segmenter also grabs thin neon tubes on the wall
@@ -281,7 +295,9 @@ def take_time(s, t):
     swipes at a cut, then returns to exact lip sync)"""
     sh = s.get("shift", 0.0)
     if "ease_to" in s:
-        sh *= float(np.clip((s["ease_to"] - t) / (s["ease_to"] - s["t0"]), 0, 1))
+        u = float(np.clip((t - s["t0"]) / (s["ease_to"] - s["t0"]), 0, 1))
+        # "smooth": the speed changes gently in and out instead of dropping at once, so the slow-down is not seen
+        sh *= 1 - (u * u * (3 - 2 * u) if s.get("ease_curve") == "smooth" else u)
     if "end_shift" in s:                       # ease in before the cut so his hand peaks on the last frame
         last = s["t1"] - 0.5 / FPS
         sh += s["end_shift"] * float(np.clip((t - s["ease_from"]) / (last - s["ease_from"]), 0, 1))
@@ -380,7 +396,10 @@ if __name__ == "__main__":
             u = float(np.clip((t - ti["t0"]) / (min(ti["t1"], N / FPS) - ti["t0"]), 0, 1))
             ti = dict(ti, width=round(ti["width"] + (ti["width_to"] - ti["width"]) * u, 3))
         if ti and (k not in BLEND or skin_share(raw) < 0.3):   # no title on the dissolved hand frames of a cut
-            a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - person(raw, int(t * 1000)))
+            pm = person(raw, int(t * 1000))
+            a = title_alpha(ti["width"], ti.get("yc", 0.5), ti.get("top"), ti.get("bottom")) * STYLE["title_alpha"] * (1 - pm)
+            if os.environ.get("MASKDEBUG"):        # paint what the mask counts as him in green
+                f = f * (1 - 0.5 * pm) + np.array([0, 255, 0], np.float32) * 0.5 * pm
             a = drop_slivers(a)
             if wipe_m is not None:
                 a = a * (1 - wipe_m)
