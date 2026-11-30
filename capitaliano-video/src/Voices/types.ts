@@ -72,7 +72,14 @@ export type Item =
 
 export type VoicesData = {
   id: string;
-  format: "story" | "question" | "reviews" | "myths" | "paper" | "review";
+  format:
+    | "story"
+    | "question"
+    | "reviews"
+    | "myths"
+    | "paper"
+    | "review"
+    | "magazine";
   title: string;
   // Overrides the title card's kicker for the format.
   kicker?: string | null;

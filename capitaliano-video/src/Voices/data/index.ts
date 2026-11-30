@@ -8,6 +8,7 @@ import O2 from "./O2.json";
 import P1 from "./P1.json";
 import P2 from "./P2.json";
 import R1 from "./R1.json";
+import V1 from "./V1.json";
 import type { VoicesData } from "../types";
 
 export const VOICES_DATA: VoicesData[] = [
@@ -20,4 +21,5 @@ export const VOICES_DATA: VoicesData[] = [
   P1 as VoicesData,
   P2 as VoicesData,
   R1 as VoicesData,
+  V1 as VoicesData,
 ];

@@ -1,0 +1,583 @@
+{
+  "id": "V1",
+  "format": "magazine",
+  "title": "Аня: отзыв о Capitaliano",
+  "kicker": "отзыв студентки",
+  "question": null,
+  "music": null,
+  "props": [
+    {
+      "kind": "head",
+      "label": "отзыв студентки|Аня · Università di Siena",
+      "at": 0.0,
+      "until": 38.36,
+      "slot": 0
+    },
+    {
+      "kind": "head",
+      "label": "программа|Public and Cultural Diplomacy",
+      "at": 5.36,
+      "until": 38.36,
+      "slot": 1
+    },
+    {
+      "kind": "head",
+      "label": "формат|Полное сопровождение",
+      "at": 9.0,
+      "until": 38.36,
+      "slot": 2
+    },
+    {
+      "kind": "head",
+      "label": "куратор|Яна помогала со всеми вопросами",
+      "at": 14.2,
+      "until": 38.36,
+      "slot": 3
+    },
+    {
+      "kind": "head",
+      "label": "путь|От выбора вуза до зачисления",
+      "at": 23.16,
+      "until": 38.36,
+      "slot": 0
+    },
+    {
+      "kind": "head",
+      "label": "совет|Собирать документы заранее",
+      "at": 27.92,
+      "until": 38.36,
+      "slot": 1
+    },
+    {
+      "kind": "head",
+      "label": "совет|Учить английский и итальянский",
+      "at": 33.7,
+      "until": 38.36,
+      "slot": 2
+    },
+    {
+      "kind": "head",
+      "label": "главное|Верить в себя",
+      "at": 36.74,
+      "until": 38.36,
+      "slot": 3
+    }
+  ],
+  "durationSec": 41.96,
+  "durationInFrames": 1259,
+  "students": {
+    "AY": {
+      "face": [500, 910],
+      "file": "WA_1029",
+      "name": "Аня",
+      "age": "",
+      "from": "",
+      "uni": "Università di Siena",
+      "program": "Public and Cultural Diplomacy",
+      "city": "Сиена",
+      "level": "Магистратура",
+      "female": true,
+      "avatar": "avatars/AY.jpg",
+      "photo": null
+    }
+  },
+  "order": ["AY"],
+  "segments": [
+    {
+      "src": "WA_1029.mp4",
+      "from": 0.0,
+      "to": 38.36,
+      "at": 0.0,
+      "student": "AY",
+      "item": 0,
+      "cut": "start"
+    }
+  ],
+  "items": [
+    {
+      "kind": "clip",
+      "student": "AY",
+      "start": 0.0,
+      "end": 38.36
+    },
+    {
+      "kind": "end",
+      "text": "Помогаем поступать в университеты Италии",
+      "start": 38.36,
+      "end": 41.96,
+      "photo": "photos/AY-portrait.jpg"
+    }
+  ],
+  "captions": [
+    {
+      "text": " Меня",
+      "startMs": 0,
+      "endMs": 840,
+      "timestampMs": 420,
+      "confidence": 0.98
+    },
+    {
+      "text": " зовут",
+      "startMs": 840,
+      "endMs": 1180,
+      "timestampMs": 1010,
+      "confidence": 1.0
+    },
+    {
+      "text": " Аня,",
+      "startMs": 1180,
+      "endMs": 1540,
+      "timestampMs": 1360,
+      "confidence": 1.0
+    },
+    {
+      "text": " и",
+      "startMs": 1760,
+      "endMs": 2120,
+      "timestampMs": 1940,
+      "confidence": 0.99
+    },
+    {
+      "text": " я",
+      "startMs": 2120,
+      "endMs": 2900,
+      "timestampMs": 2510,
+      "confidence": 1.0
+    },
+    {
+      "text": " поступила",
+      "startMs": 2900,
+      "endMs": 3420,
+      "timestampMs": 3160,
+      "confidence": 1.0
+    },
+    {
+      "text": " на",
+      "startMs": 3420,
+      "endMs": 3600,
+      "timestampMs": 3510,
+      "confidence": 1.0
+    },
+    {
+      "text": " программу",
+      "startMs": 3600,
+      "endMs": 4300,
+      "timestampMs": 3950,
+      "confidence": 1.0
+    },
+    {
+      "text": " Public",
+      "startMs": 4300,
+      "endMs": 4920,
+      "timestampMs": 4610,
+      "confidence": 0.93
+    },
+    {
+      "text": " and",
+      "startMs": 4920,
+      "endMs": 5100,
+      "timestampMs": 5010,
+      "confidence": 0.23
+    },
+    {
+      "text": " Cultural",
+      "startMs": 5100,
+      "endMs": 5360,
+      "timestampMs": 5230,
+      "confidence": 0.9
+    },
+    {
+      "text": " Diplomacy",
+      "startMs": 5360,
+      "endMs": 6060,
+      "timestampMs": 5710,
+      "confidence": 0.87
+    },
+    {
+      "text": " в",
+      "startMs": 6060,
+      "endMs": 6580,
+      "timestampMs": 6320,
+      "confidence": 0.97
+    },
+    {
+      "text": " Университете",
+      "startMs": 6580,
+      "endMs": 7080,
+      "timestampMs": 6830,
+      "confidence": 0.9
+    },
+    {
+      "text": " Сиены.",
+      "startMs": 7080,
+      "endMs": 7520,
+      "timestampMs": 7300,
+      "confidence": 0.95
+    },
+    {
+      "text": " Я",
+      "startMs": 8060,
+      "endMs": 8540,
+      "timestampMs": 8300,
+      "confidence": 1.0
+    },
+    {
+      "text": " взяла",
+      "startMs": 8540,
+      "endMs": 9000,
+      "timestampMs": 8770,
+      "confidence": 1.0
+    },
+    {
+      "text": " пакет",
+      "startMs": 9000,
+      "endMs": 9420,
+      "timestampMs": 9210,
+      "confidence": 0.98
+    },
+    {
+      "text": " полного",
+      "startMs": 9420,
+      "endMs": 9820,
+      "timestampMs": 9620,
+      "confidence": 1.0
+    },
+    {
+      "text": " сопровождения",
+      "startMs": 9820,
+      "endMs": 10560,
+      "timestampMs": 10190,
+      "confidence": 1.0
+    },
+    {
+      "text": " от",
+      "startMs": 10560,
+      "endMs": 11500,
+      "timestampMs": 11030,
+      "confidence": 1.0
+    },
+    {
+      "text": " команды",
+      "startMs": 11500,
+      "endMs": 12060,
+      "timestampMs": 11780,
+      "confidence": 1.0
+    },
+    {
+      "text": " Capitaliano.",
+      "startMs": 12060,
+      "endMs": 12680,
+      "timestampMs": 12370,
+      "confidence": 0.92
+    },
+    {
+      "text": " Я",
+      "startMs": 12920,
+      "endMs": 13460,
+      "timestampMs": 13190,
+      "confidence": 0.99
+    },
+    {
+      "text": " очень",
+      "startMs": 13460,
+      "endMs": 13700,
+      "timestampMs": 13580,
+      "confidence": 1.0
+    },
+    {
+      "text": " благодарна",
+      "startMs": 13700,
+      "endMs": 14200,
+      "timestampMs": 13950,
+      "confidence": 1.0
+    },
+    {
+      "text": " куратору",
+      "startMs": 14200,
+      "endMs": 14780,
+      "timestampMs": 14490,
+      "confidence": 0.99
+    },
+    {
+      "text": " Яне",
+      "startMs": 14780,
+      "endMs": 15160,
+      "timestampMs": 14970,
+      "confidence": 0.95
+    },
+    {
+      "text": " за",
+      "startMs": 15160,
+      "endMs": 15420,
+      "timestampMs": 15290,
+      "confidence": 1.0
+    },
+    {
+      "text": " работу.",
+      "startMs": 15420,
+      "endMs": 16360,
+      "timestampMs": 15890,
+      "confidence": 1.0
+    },
+    {
+      "text": " Она",
+      "startMs": 16840,
+      "endMs": 17240,
+      "timestampMs": 17040,
+      "confidence": 1.0
+    },
+    {
+      "text": " относилась",
+      "startMs": 17240,
+      "endMs": 17680,
+      "timestampMs": 17460,
+      "confidence": 1.0
+    },
+    {
+      "text": " очень",
+      "startMs": 17680,
+      "endMs": 18000,
+      "timestampMs": 17840,
+      "confidence": 1.0
+    },
+    {
+      "text": " внимательно",
+      "startMs": 18000,
+      "endMs": 18840,
+      "timestampMs": 18420,
+      "confidence": 1.0
+    },
+    {
+      "text": " ко",
+      "startMs": 18840,
+      "endMs": 19140,
+      "timestampMs": 18990,
+      "confidence": 0.99
+    },
+    {
+      "text": " мне,",
+      "startMs": 19140,
+      "endMs": 19320,
+      "timestampMs": 19230,
+      "confidence": 1.0
+    },
+    {
+      "text": " помогала",
+      "startMs": 19420,
+      "endMs": 19980,
+      "timestampMs": 19700,
+      "confidence": 1.0
+    },
+    {
+      "text": " со",
+      "startMs": 19980,
+      "endMs": 20140,
+      "timestampMs": 20060,
+      "confidence": 0.99
+    },
+    {
+      "text": " всеми",
+      "startMs": 20140,
+      "endMs": 20420,
+      "timestampMs": 20280,
+      "confidence": 1.0
+    },
+    {
+      "text": " интересующими",
+      "startMs": 20420,
+      "endMs": 21060,
+      "timestampMs": 20740,
+      "confidence": 1.0
+    },
+    {
+      "text": " вопросами",
+      "startMs": 21060,
+      "endMs": 21760,
+      "timestampMs": 21410,
+      "confidence": 1.0
+    },
+    {
+      "text": " от",
+      "startMs": 21760,
+      "endMs": 23160,
+      "timestampMs": 22460,
+      "confidence": 0.89
+    },
+    {
+      "text": " выбора",
+      "startMs": 23160,
+      "endMs": 23920,
+      "timestampMs": 23540,
+      "confidence": 1.0
+    },
+    {
+      "text": " университета",
+      "startMs": 23920,
+      "endMs": 24800,
+      "timestampMs": 24360,
+      "confidence": 1.0
+    },
+    {
+      "text": " до",
+      "startMs": 24800,
+      "endMs": 25180,
+      "timestampMs": 24990,
+      "confidence": 1.0
+    },
+    {
+      "text": " финального",
+      "startMs": 25180,
+      "endMs": 26340,
+      "timestampMs": 25760,
+      "confidence": 1.0
+    },
+    {
+      "text": " зачисления.",
+      "startMs": 26340,
+      "endMs": 27020,
+      "timestampMs": 26680,
+      "confidence": 1.0
+    },
+    {
+      "text": " Всем",
+      "startMs": 27020,
+      "endMs": 27920,
+      "timestampMs": 27470,
+      "confidence": 0.85
+    },
+    {
+      "text": " поступающим",
+      "startMs": 27920,
+      "endMs": 28700,
+      "timestampMs": 28310,
+      "confidence": 1.0
+    },
+    {
+      "text": " я",
+      "startMs": 28700,
+      "endMs": 28900,
+      "timestampMs": 28800,
+      "confidence": 1.0
+    },
+    {
+      "text": " могу",
+      "startMs": 28900,
+      "endMs": 29420,
+      "timestampMs": 29160,
+      "confidence": 1.0
+    },
+    {
+      "text": " посоветовать,",
+      "startMs": 29420,
+      "endMs": 31140,
+      "timestampMs": 30280,
+      "confidence": 1.0
+    },
+    {
+      "text": " как",
+      "startMs": 31140,
+      "endMs": 31380,
+      "timestampMs": 31260,
+      "confidence": 1.0
+    },
+    {
+      "text": " можно",
+      "startMs": 31380,
+      "endMs": 31620,
+      "timestampMs": 31500,
+      "confidence": 1.0
+    },
+    {
+      "text": " раньше",
+      "startMs": 31620,
+      "endMs": 31840,
+      "timestampMs": 31730,
+      "confidence": 1.0
+    },
+    {
+      "text": " собирать",
+      "startMs": 31840,
+      "endMs": 32260,
+      "timestampMs": 32050,
+      "confidence": 1.0
+    },
+    {
+      "text": " документы,",
+      "startMs": 32260,
+      "endMs": 32840,
+      "timestampMs": 32550,
+      "confidence": 1.0
+    },
+    {
+      "text": " учить",
+      "startMs": 33700,
+      "endMs": 33960,
+      "timestampMs": 33830,
+      "confidence": 1.0
+    },
+    {
+      "text": " английский,",
+      "startMs": 33960,
+      "endMs": 34580,
+      "timestampMs": 34270,
+      "confidence": 1.0
+    },
+    {
+      "text": " учить",
+      "startMs": 35140,
+      "endMs": 35340,
+      "timestampMs": 35240,
+      "confidence": 1.0
+    },
+    {
+      "text": " итальянский",
+      "startMs": 35340,
+      "endMs": 36000,
+      "timestampMs": 35670,
+      "confidence": 1.0
+    },
+    {
+      "text": " и,",
+      "startMs": 36000,
+      "endMs": 36740,
+      "timestampMs": 36370,
+      "confidence": 0.94
+    },
+    {
+      "text": " конечно",
+      "startMs": 36740,
+      "endMs": 36980,
+      "timestampMs": 36860,
+      "confidence": 1.0
+    },
+    {
+      "text": " же,",
+      "startMs": 36980,
+      "endMs": 37200,
+      "timestampMs": 37090,
+      "confidence": 1.0
+    },
+    {
+      "text": " верить",
+      "startMs": 37240,
+      "endMs": 37460,
+      "timestampMs": 37350,
+      "confidence": 1.0
+    },
+    {
+      "text": " в",
+      "startMs": 37460,
+      "endMs": 37560,
+      "timestampMs": 37510,
+      "confidence": 1.0
+    },
+    {
+      "text": " себя.",
+      "startMs": 37560,
+      "endMs": 37760,
+      "timestampMs": 37660,
+      "confidence": 1.0,
+      "pageBreakAfter": true
+    }
+  ]
+}

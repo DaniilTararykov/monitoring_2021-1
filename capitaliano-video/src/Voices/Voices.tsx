@@ -30,6 +30,7 @@ const KICKER: Record<VoicesData["format"], string> = {
   myths: "разбираем",
   paper: "отзыв студента",
   review: "отзыв студента",
+  magazine: "отзыв студента",
 };
 
 const Sfx: React.FC<{ at: number; src: string; volume: number }> = ({

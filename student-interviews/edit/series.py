@@ -394,3 +394,18 @@ VIDEOS["R1"] = {"format": "review", "kicker": "отзыв студентки", "
     {S: "AN", "step": "Итог", "join": True, "ranges": [(72.56, 79.00)], "props": [
         ("благодарна", "stars", "итог|Рекомендую Capitaliano")]},
 ]}
+
+# Anya's review as a magazine page: one unbroken take in a rounded window,
+# a headline above it that changes with the story ("kicker|text").
+VIDEOS["V1"] = {"format": "magazine", "kicker": "отзыв студентки", "title": "Аня: отзыв о Capitaliano",
+                "cta": "Помогаем поступать в университеты Италии", "endPhoto": "AY-portrait.jpg", "items": [
+    {S: "AY", "ranges": [(0.00, 40.00)], "props": [
+        ("меня", "head", "отзыв студентки|Аня · Università di Siena"),
+        ("diplomacy", "head", "программа|Public and Cultural Diplomacy"),
+        ("пакет", "head", "формат|Полное сопровождение"),
+        ("куратору", "head", "куратор|Яна помогала со всеми вопросами"),
+        ("выбора", "head", "путь|От выбора вуза до зачисления"),
+        ("поступающим", "head", "совет|Собирать документы заранее"),
+        ("учить", "head", "совет|Учить английский и итальянский"),
+        ("конечно", "head", "главное|Верить в себя")]},
+]}
