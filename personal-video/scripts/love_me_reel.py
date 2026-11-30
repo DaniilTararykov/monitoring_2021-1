@@ -12,6 +12,7 @@ edit.json keys: src_dir, seg_model, segments[{t0,t1,take,pass,look,shift?,ease_t
 Frames are 1920x1080 at 30 fps; song time 0 = first frame.
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -305,12 +306,13 @@ if __name__ == "__main__":
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-ss", f"{k_from / FPS:.3f}", "-i", SONG, "-map", "0:v",
                             "-map", "1:a", "-t", f"{(k_to - k_from) / FPS:.3f}", "-c:v", "libx264", "-preset", "slow",
-                            "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
+                            "-crf", os.environ.get("CRF", "16"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags",
                             "+faststart", OUT], stdin=subprocess.PIPE)
     cur, gen, s0, gi, last, prev_raw, prev_src = None, None, 0.0, -1, None, None, None
     from collections import deque
     hist, wipe = deque(maxlen=16), None
     cap_seg, cap_pos = None, None
+    hand_run, cap_vis = 0, 1.0
     BLEND = {}
     for x in (E["segments"][1:] if E.get("dissolve") else []):     # off by default: plain cuts, as the reference
         kc = int(round(x["t0"] * FPS + 0.5))
@@ -381,12 +383,18 @@ if __name__ == "__main__":
                 a = a * (1 - wipe_m)
             f = f * (1 - a) + np.array(STYLE["title_rgb"], np.float32) * a
         c = at(E.get("captions", []), t)
-        if c and skin_share(raw) < 0.3:              # no captions on a hand swiped over the lens
+        # no captions on a hand swiped over the lens, but never a blink: a hand has to stay for two frames before
+        # the lines go, and they fade out and back in over three frames instead of switching off and on
+        hand_run = hand_run + 1 if c and skin_share(raw) >= 0.3 else 0
+        cap_vis = 0.0 if not c else float(np.clip(cap_vis + (-0.34 if hand_run >= 2 else 0.34), 0, 1))
+        if c and cap_vis > 0:
             if s is not cap_seg:               # one layout per take, from its first captioned frame
                 cap_seg = s
                 caps = [x for x in E["captions"] if x["t0"] < s["t1"] and x["t1"] > s["t0"]]
                 cap_pos = caption_layout(caps, raw)
             a, sh = caption_alpha(c["left"], c["right"], *cap_pos)
+            a = a * cap_vis
+            sh = sh * cap_vis if sh is not None else None
             if wipe_m is not None:
                 a = a * (1 - wipe_m)
                 sh = sh * (1 - wipe_m) if sh is not None else None
