@@ -250,7 +250,7 @@ def drop_slivers(a):
     if n <= 1:
         return a
     small = np.zeros(n, np.float32)
-    small[1:] = np.clip((3000 - st[1:, cv2.CC_STAT_AREA]) / 1500, 0, 1)        # < 1500 px gone, > 3000 px kept
+    small[1:] = np.clip((900 - st[1:, cv2.CC_STAT_AREA]) / 500, 0, 1)          # < 400 px gone, > 900 px kept
     k = cv2.GaussianBlur(small[lab], (0, 0), 2)
     return a * (1 - k[..., None])
 
@@ -335,7 +335,10 @@ if __name__ == "__main__":
         hist.append(last)
         # while a take is being eased (shift / end_shift) its frames fall between source frames: show the in-between
         # as a mix of the two neighbours instead of repeating one (a repeated frame reads as a stutter)
-        if ("ease_to" in s and t < s["ease_to"]) or ("end_shift" in s and t >= s.get("ease_from", 99)):
+        # Only where the take is slowed down: sped up, it just skips a source frame now and then, and mixing two
+        # frames there only doubles the picture on a fast move.
+        slow = (take_time(s, t + 1 / FPS) - take_time(s, t)) * FPS < 0.97
+        if slow and (("ease_to" in s and t < s["ease_to"]) or ("end_shift" in s and t >= s.get("ease_from", 99))):
             exact = (take_time(s, t) - s0) * FPS
             frac = exact - np.floor(exact + 1e-4)
             nxt_needed = frac > 0.15 and frac < 0.85
