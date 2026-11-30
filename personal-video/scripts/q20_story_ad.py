@@ -63,7 +63,7 @@ im = shade(fill(f"{D}/chair.jpg", 0.55, 0.5), 0.6, 0.6)
 text(im, (W // 2, 370), "Your next shoot\nin Milan starts here", mont(70, 650), spacing=14)
 text(im, (W // 2, 520), "Photo · Video · Podcast · Events", mont(36, 400))
 text(im, (W // 2, 1370), "Via Filippo Baldinucci, 60 · Milano", mont(34, 500))
-pill(im, W // 2, 1470, "Follow @q20.studio", mont(40, 600))
+text(im, (W // 2, 1470), "@q20.studio", mont(40 + 6, 700))
 im.save(f"{D}/ad-1-chair.png")
 
 # --- B: three-photo collage on cream, like a moodboard
@@ -88,7 +88,7 @@ for path, (x, y, w, h), fx, fy in ((f"{D}/chair.jpg", (60, 470, 600, 660), 0.6, 
     ImageDraw.Draw(sh).rounded_rectangle((x, y + 10, x + w, y + h + 10), 28, fill=70)
     im.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(16)))
     im.paste(p, (x, y), m)
-pill(im, W // 2, 1475, "Follow @q20.studio  →", mont(40, 600), INK, CREAM)
+text(im, (W // 2, 1475), "@q20.studio", mont(40 + 6, 700), INK, shadow=False)
 im.save(f"{D}/ad-2-collage.png")
 
 # --- C: the card in hand, "save the spot"
@@ -96,7 +96,7 @@ im = shade(fill(f"{D}/card.jpg", 0.5, 0.45), 0.65, 0.65)
 text(im, (W // 2, 360), "Save the spot.", mont(84, 700))
 text(im, (W // 2, 455), "Photo & video studio in Milan", mont(38, 400))
 text(im, (W // 2, 1330), "Via Filippo Baldinucci, 60", mont(36, 500))
-pill(im, W // 2, 1460, "Follow @q20.studio", mont(40, 600))
+text(im, (W // 2, 1460), "@q20.studio", mont(40 + 6, 700))
 im.save(f"{D}/ad-3-card.png")
 
 # preview with the Stories UI zones shaded
