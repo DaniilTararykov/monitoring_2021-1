@@ -29,13 +29,13 @@ body{font-family:Inter;color:var(--ink);background:var(--paper)}
 <section class="s">
   <div class="ph" style="right:0;top:0;width:900px;height:1080px;background-image:url(img2/p2.jpg);background-position:50% 25%"></div>
   <div class="kick" style="position:absolute;left:80px;top:72px">Media kit <b>·</b> 2026</div>
-  <div class="big" style="position:absolute;left:70px;top:380px;font-size:330px;white-space:nowrap">Daniil</div><div class="ser it red" style="position:absolute;left:84px;top:700px;font-size:54px">house of danik</div>
+  <div class="big" style="position:absolute;left:70px;top:380px;font-size:330px;white-space:nowrap">Daniil</div>
   <div style="position:absolute;left:80px;top:830px;width:880px">
     <div class="rule"></div>
     <div style="display:flex;justify-content:space-between;margin-top:22px;font:600 22px Inter;letter-spacing:.14em;text-transform:uppercase">
       <span>Lifestyle · Fashion · Travel</span><span class="red">Creator &amp; Model</span>
     </div>
-    <div style="margin-top:14px;font:500 20px Inter;letter-spacing:.14em;color:var(--grey)">MILAN, ITALY &nbsp;·&nbsp; @HAUSOFDANIK</div>
+    <div style="margin-top:14px;font:500 20px Inter;letter-spacing:.14em;color:var(--grey)">MILAN, ITALY</div>
   </div>
 </section>
 
@@ -167,7 +167,7 @@ document.getElementById("ages").innerHTML=ages.map(([k,v])=>`
   <div style="height:16px;background:#E2DED6;border-radius:0 4px 4px 0"><div style="height:16px;width:${v/52*100}%;background:${v>50?'#C63D2F':'#111110'};border-radius:0 4px 4px 0"></div></div>
   <div style="font:400 40px Anton;text-align:right">${Math.round(v)}%</div></div>`).join("");
 const plat=[["Followers","Milan-based community","51K"],["Engagement rate","likes, comments, shares, saves","9.4%"],
-            ["Daily Story views","average","7–10K"],["New follows","last 30 days","+1.2K"]];
+            ["Average Story views","per Story · last 30 days","1.7K"],["New follows","last 30 days","+1.2K"]];
 document.getElementById("plat").innerHTML=plat.map(([p,x,n],i)=>`
  <div style="display:grid;grid-template-columns:1fr auto;align-items:end;padding:24px 0;border-${i?'top:1px solid #D6D2C9':'top:2px solid #111110'}">
   <div><div style="font:700 38px Bodoni">${p}</div><div style="font:400 19px Inter;color:#7C7870;margin-top:6px">${x}</div></div>
