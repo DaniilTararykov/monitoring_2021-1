@@ -72,6 +72,7 @@ import {W50} from './Week50';
 import {W51} from './Week51';
 import {W52} from './Week52';
 import {FRESH7} from './Fresh7';
+import {TRUFFLE3} from './Truffle3';
 import {CLIENT_CLIPS} from './ClientClips';
 import {VillaV1, V1_FRAMES, VillaV2, V2_FRAMES, VillaV3, V3_FRAMES, VillaV4, V4_FRAMES} from './VillaFour';
 import {week11designs, week11live, week11words} from './week11';
@@ -103,6 +104,7 @@ export const RemotionRoot: React.FC = () => (
     {WEEK_FRESH2.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {HOLIDAY.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {FRESH7.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
+    {TRUFFLE3.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {LOYALTY.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {PEOPLE_VID.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {WEEK_PEOPLE.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
