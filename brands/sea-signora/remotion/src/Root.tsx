@@ -73,6 +73,7 @@ import {W51} from './Week51';
 import {W52} from './Week52';
 import {W53, ADDRESS} from './Week53';
 import {WRAPPED} from './Wrapped';
+import {WRAPPED_DISHES} from './WrappedDishes';
 import {FRESH7} from './Fresh7';
 import {TRUFFLE3} from './Truffle3';
 import {CLIENT_CLIPS} from './ClientClips';
@@ -109,6 +110,7 @@ export const RemotionRoot: React.FC = () => (
     {HOLIDAY.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {FRESH7.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {WRAPPED.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
+    {WRAPPED_DISHES.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {TRUFFLE3.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {LOYALTY.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
     {PEOPLE_VID.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}

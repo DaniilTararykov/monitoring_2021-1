@@ -14,7 +14,7 @@ const G = P.green5605, OR = P.orange158, MU = P.mustard605, OL = P.olive5845, SA
 const ph = (n: string) => staticFile(`photos/wr/${n}.jpg`);
 type Blob = [number, number, number, string, number?];
 
-const Field: React.FC<{blobs: Blob[]; children: React.ReactNode}> = ({blobs, children}) => (
+export const Field: React.FC<{blobs: Blob[]; children: React.ReactNode}> = ({blobs, children}) => (
   <AbsoluteFill style={{background: '#10200f'}}>
     <AbsoluteFill style={{filter: 'blur(110px)'}}>
       {blobs.map(([x, y, s, c, o = 0.8], i) => <div key={i} style={{position: 'absolute', left: x - s / 2, top: y - s / 2, width: s, height: s, borderRadius: '50%', background: c, opacity: o}} />)}
@@ -27,24 +27,24 @@ const Field: React.FC<{blobs: Blob[]; children: React.ReactNode}> = ({blobs, chi
     {children}
   </AbsoluteFill>
 );
-const Tag: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Tag: React.FC<{children: React.ReactNode}> = ({children}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center', fontFamily: fonts.mono, fontWeight: 500, fontSize: 26, letterSpacing: 6, textTransform: 'uppercase', color: SA}}>{children}</div>
 );
-const Big: React.FC<{c?: string; size?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({c = MU, size = 92, children, style}) => (
+export const Big: React.FC<{c?: string; size?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({c = MU, size = 92, children, style}) => (
   <div style={{fontFamily: fonts.display, fontSize: size, lineHeight: 1.02, textTransform: 'uppercase', color: c, textAlign: 'center', textWrap: 'balance', ...style} as React.CSSProperties}>{children}</div>
 );
-const Sub: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Sub: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 44, lineHeight: 1.25, color: IV, textAlign: 'center', ...style}}>{children}</div>
 );
-const Mono: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Mono: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{fontFamily: fonts.mono, fontWeight: 500, fontSize: 26, letterSpacing: 3, textTransform: 'uppercase', color: SA, textAlign: 'center', ...style}}>{children}</div>
 );
-const Pic: React.FC<{src: string; x: number; y: number; w: number; h: number; r?: string | number; rot?: number; pos?: string; border?: boolean}> = ({src, x, y, w, h, r = 0, rot = 0, pos = 'center', border = true}) => (
+export const Pic: React.FC<{src: string; x: number; y: number; w: number; h: number; r?: string | number; rot?: number; pos?: string; border?: boolean}> = ({src, x, y, w, h, r = 0, rot = 0, pos = 'center', border = true}) => (
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: r, transform: `rotate(${rot}deg)`, boxShadow: '0 18px 50px rgba(0,0,0,0.5)', border: border ? '6px solid #f8f6f5' : 'none'}}>
     <Img src={ph(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos}} />
   </div>
 );
-const Txt: React.FC<{top: number; children: React.ReactNode}> = ({top, children}) => <div style={{position: 'absolute', left: 70, right: 70, top}}>{children}</div>;
+export const Txt: React.FC<{top: number; children: React.ReactNode}> = ({top, children}) => <div style={{position: 'absolute', left: 70, right: 70, top}}>{children}</div>;
 
 const Intro = () => (
   <Field blobs={[[820, 520, 760, OR, 0.8], [200, 1500, 800, MU, 0.55], [900, 1500, 620, OL, 0.6], [150, 400, 560, SA, 0.35]]}>
@@ -52,13 +52,13 @@ const Intro = () => (
     <Txt top={700}><Big size={104}>You spent many evenings at Sea, Signora</Big><Sub style={{marginTop: 46}}>We kept a tally.</Sub></Txt>
   </Field>
 );
-const SMILES: [string, string][] = [['g72', '50% 18%'], ['s89', '50% 24%'], ['ev_L', 'center'], ['s99', '50% 12%'], ['g60', '78% 12%'], ['ev_M', 'center'], ['s100', '50% 14%'], ['ev_R', 'center'], ['s88', '50% 16%']];
-// 3 × 3 grid of identical rounded squares: 320 × 340 tiles, 20 px gaps, centred between the title and the bottom safe zone
+// Six portrait tiles (320 × 520) in two rows. Every crop is built around the face (face at ~38 % from the top, centred
+// horizontally), so all faces sit on the same line across tiles; grid centred between the title and the bottom safe zone.
 const Smiles = () => (
   <Field blobs={[[200, 450, 700, MU, 0.55], [900, 900, 760, OR, 0.7], [300, 1550, 680, OL, 0.5]]}>
     <Tag>2026 · wrapped</Tag>
     <Txt top={305}><Big size={66}>Your year had endless smiles</Big><Sub style={{marginTop: 8, fontSize: 38}}>we stopped counting</Sub></Txt>
-    {SMILES.map(([src, pos], i) => <Pic key={i} src={src} x={40 + (i % 3) * 340} y={500 + Math.floor(i / 3) * 360} w={320} h={340} r={44} pos={pos} />)}
+    {[0, 1, 2, 3, 4, 5].map((i) => <Pic key={i} src={`sm${i}`} x={40 + (i % 3) * 340} y={520 + Math.floor(i / 3) * 540} w={320} h={520} r={44} pos="center" />)}
   </Field>
 );
 const Seven = () => (
@@ -181,7 +181,7 @@ const One = () => (
 const ChefHands = () => (
   <Field blobs={[[200, 450, 700, OR, 0.6], [900, 900, 740, MU, 0.55], [350, 1550, 660, OL, 0.5]]}>
     <Tag>behind the pass</Tag>
-    <Txt top={305}><Big size={66}>Your year was made by hand</Big><Sub style={{marginTop: 8, fontSize: 38}}>plate by plate, every evening</Sub></Txt>
+    <Txt top={305}><Big size={62}>The hands behind your evenings</Big><Sub style={{marginTop: 8, fontSize: 38}}>every plate leaves the pass by hand</Sub></Txt>
     <Pic src="ch15" x={40} y={500} w={320} h={520} r={44} pos="50% 30%" />
     <Pic src="ch17" x={380} y={500} w={320} h={520} r={44} pos="50% 25%" />
     <Pic src="ch3" x={720} y={500} w={320} h={520} r={44} pos="50% 30%" />
@@ -192,7 +192,7 @@ const ChefSmile = () => (
   <Field blobs={[[860, 400, 720, MU, 0.55], [200, 1200, 760, OR, 0.65], [800, 1550, 600, OL, 0.5]]}>
     <Tag>from our kitchen</Tag>
     <Pic src="ch186" x={110} y={330} w={860} h={950} r="430px 430px 40px 40px" pos="50% 35%" />
-    <Txt top={1330}><Big size={70}>Thank you for every plate</Big><Sub style={{marginTop: 18, fontSize: 38}}>from the whole kitchen</Sub></Txt>
+    <Txt top={1330}><Big size={66}>Our chef says thank you</Big><Sub style={{marginTop: 18, fontSize: 38}}>and see you soon</Sub></Txt>
   </Field>
 );
 const R1 = 'Exceptional restaurant with top quality seafood. Professional knowledgeable service within a beautifully designed atmosphere. Highly recommend, we will be back. Thank you.';

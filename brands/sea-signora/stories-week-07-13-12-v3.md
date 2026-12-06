@@ -56,3 +56,15 @@
 - **Панеттоне (07, 08):** видео без моей стабилизации, как снято. Текста из пресс-релиза у меня нет (в папках на Drive его не нашла), поэтому на экране только то, что видно в кадре: сезон и крем. Пришли пресс-релиз, добавлю факты.
 - **Wrapped:** без выдуманной статистики. Список из пяти блюд — редакционный выбор, не рейтинг продаж. Для настоящего Wrapped пришли данные (самое заказываемое блюдо, любимый коктейль, десерт), заменю.
 - **Бар-меню «Sea × Sea»:** названия коктейлей на экран не выношу. В меню восемь авторских коктейлей и раздел Timeless — отсюда «eight new cocktails» и «sips to try before you die».
+
+## Wrapped про блюда (по механике референса Outback), 9 слайдов WD-01…09
+Отдельная серия, не привязана к плану по дням. Механика референса: «You ate a lot of … / we kept a tally», топ заказов, «Your year had many …» с разбросанными объектами, «Your favourite …» с фото в светящемся круге, «You ate an average of N …» с огромной цифрой.
+- **WD-01** 2026 · WRAPPED / YOU ATE A LOT OF SEAFOOD THIS YEAR / We kept a tally.
+- **WD-02** YOUR TOP ORDERS / 1 Cicatelli with king crab · 2 Risotto with oysters and lime · 3 Black cod cutlet, Milanese style · 4 Crispy lamb chop · 5 Peach tarte tatin with Bellini sorbet (подборка, не рейтинг продаж)
+- **WD-03** THE RAW BAR / YOUR YEAR HAD MANY OYSTERS (6 устриц, разбросаны)
+- **WD-04** YOUR FAVOURITE PASTA / CICATELLI WITH KING CRAB / Puglian pasta and shellfish sauce
+- **WD-05** YOUR FAVOURITE STARTER / NUGGET, CAVIAR, SOUR CREAM / a starter you eat with your hands
+- **WD-06** THE PLATEAU / ONE SIGNORA ROYALE HOLDS / 8 / OYSTERS / no oyster left behind (8 устриц из состава в меню)
+- **WD-07** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS (6 кадров с шармами, разбросаны)
+- **WD-08** YOUR FAVOURITE SWEET ENDING / PEACH TARTE TATIN / with Bellini sorbet
+- **WD-09** SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table.
