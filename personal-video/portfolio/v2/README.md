@@ -1,0 +1,9 @@
+# Model portfolio, four layouts (2026)
+
+- `a.html`: white landscape book (1920×1358), the first portfolio's template.
+- `b.html`: black A4 (1240×1754), the template the client sent.
+- `c.html`: editorial, warm paper, Bodoni Moda (1600×2000).
+- `d.html`: Swiss index, Inter + IBM Plex Mono, 16:9 for screens (1920×1080).
+
+Photos are the developed RAWs (`scripts/model_raw_develop.py`), resized to 2000 px into `img/<frame>.jpg`
+next to the HTML; fonts sit in `../fonts/`. Render: `node render.js $PWD/c.html c.pdf shots 1600 2000`.
