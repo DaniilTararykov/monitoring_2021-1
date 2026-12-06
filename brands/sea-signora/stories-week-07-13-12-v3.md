@@ -33,18 +33,18 @@
 - **18** (фото) FIND US / BRERA, MILANO / VIA FIORI CHIARI 32
 - **19** (зелёная карточка с золотым логотипом) WHERE TO FIND US / VIA FIORI CHIARI 32 / BRERA, MILANO / EVERY EVENING 19:00 – 00:00 / WEEKENDS ALSO 12:30 – 15:30 / 🔗 book a table
 - **Wrapped 01** 2026 · WRAPPED / YOU SPENT MANY EVENINGS AT SEA, SIGNORA / We kept a tally.
-- **Wrapped 02** THE RAW BAR / OYSTERS OF THE DAY / opened on the spot
-- **Wrapped 03** THE PLATEAU / ONE SIGNORA ROYALE / 8 OYSTERS / with 6 langoustines and 8 prawns (из состава в меню)
-- **Wrapped 04** THE STARTER / NUGGET, CAVIAR, SOUR CREAM / a starter you eat with your hands
-- **Wrapped 05** OSETRA & RED CAVIAR / EXTRA CAVIAR? / we can add it to each dish (из меню: «we can add an extra caviar to each dish»)
-- **Wrapped 06** THE RAW BAR / THREE TARTARES, ONE PLATE / fish and shellfish
-- **Wrapped 07** YOUR YEAR IN FIVE DISHES / 1 Cicatelli with king crab · 2 Risotto with oysters and lime · 3 Crispy lamb chop · 4 Black cod cutlet, Milanese style · 5 Tomahawk Scotch beef (dry-aged for 45 days)
-- **Wrapped 08** THE TOMAHAWK / DRY-AGED FOR 45 DAYS
-- **Wrapped 09** WHITE TRUFFLE SEASON / FROM ALBA TO BRERA / the white truffle has arrived
-- **Wrapped 10** THE NEW BAR MENU / EIGHT COCKTAILS INSPIRED BY THE SEA / Sea × Sea
-- **Wrapped 11** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
-- **Wrapped 12** THE SWEET ENDINGS / THREE WAYS TO FINISH / Chocolate mousse, salt and olive oil · Tiramisu with wild strawberries · Peach tarte tatin with Bellini sorbet
-- **Wrapped 13** THE SWEET ENDING / PANETTONE / the taste of the season
+- **Wrapped 02** 2026 · WRAPPED / YOUR YEAR HAD ENDLESS SMILES / we stopped counting (мозаика из 9 гостей)
+- **Wrapped 03** THE SCHEDULE / 7 / EVENINGS A WEEK / from 19:00 to midnight / and lunch on weekends
+- **Wrapped 04** CIN CIN / YOUR YEAR HAD MANY TOASTS (4 фото тостов)
+- **Wrapped 05** THE ROOM / YOUR YEAR IN THREE COLOURS / VELVET RED · MARBLE GREEN · CRYSTAL GOLD
+- **Wrapped 06** YOUR YEAR IN FIVE MOMENTS / 1 The first toast (it always starts with a glass) · 2 A smile across the table · 3 One more bite · 4 Good company (friends, family, colleagues) · 5 A table for three (and a few more chairs)
+- **Wrapped 07** GOOD COMPANY / YOUR YEAR HAD LONG TABLES / and even longer evenings
+- **Wrapped 08** WORDS FROM YOU / ★★★★★ / «Exceptional restaurant with top quality seafood. Professional knowledgeable service within a beautifully designed atmosphere. Highly recommend, we will be back. Thank you.» (дословный отзыв гостя)
+- **Wrapped 09** WORDS FROM YOU / ★★★★★ / «I had a wonderful time! … see you soon!» — Beatrice
+- **Wrapped 10** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
+- **Wrapped 11** HOLIDAY EVENTS / OUR BIGGEST TABLE / 150 / GUESTS
+- **Wrapped 12** BRERA, MILANO / VIA FIORI CHIARI 32 / all of it, on one street in Brera
+- **Wrapped 13** 2026 · WRAPPED / THREE SMILES, ONE TABLE / thank you for sitting at ours
 - **Wrapped 14** 2026 · WRAPPED / SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table. / VIA FIORI CHIARI 32 · BRERA
 - **HOL-02** HOLIDAY HOURS / 24 & 25 DECEMBER — CLOSED / 31 DECEMBER & 1 JANUARY — CLOSED
 - **16** (видео 9,2 с) CHOOSE YOUR FESTIVE DATE / LUNCH OR DINNER, WE WILL KEEP A TABLE FOR YOU / 🔗 reserve your seat
