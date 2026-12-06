@@ -95,7 +95,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter}
 const sp=[["182","HEIGHT CM"],["67","WEIGHT KG"],["95","CHEST"],["72","WAIST"],["92","HIPS"],["43","SHOES EU"]];
 document.getElementById("spec").innerHTML=sp.map(([v,k])=>`<div style="border-top:2px solid #0d0d0d;padding-top:10px;height:380px">
 <div style="font:500 15px Mono;color:#8c8c88">${k}</div><div style="font:800 190px/1 Inter;letter-spacing:-.06em;margin-top:40px">${v}</div></div>`).join("");
-const ix=["7054","7059","7061","7062","7078","7080","7105","7114","7115","7122","7124","7145","7158","7166","7169","7172","7177","7196","7197","7206","7216","7221","7243","7245"];
+const ix=["7054","7059","7061","7062","7078","7080","7105","7121","7115","7122","7124","7145","7158","7166","7169","7172","7177","7196","7197","7206","7216","7171","7243","7245"];
 document.getElementById("idx").innerHTML=ix.map(n=>`<div><div style="height:254px;background:url(img/${n}.jpg) center 30%/cover"></div>
 <div style="font:400 12px Mono;margin-top:5px;color:#0d0d0d">L111${n}</div></div>`).join("");
 </script>
