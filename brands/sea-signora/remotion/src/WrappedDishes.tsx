@@ -98,11 +98,20 @@ const One = () => (
     <Mono style={{position: 'absolute', left: 0, right: 0, top: 1330, fontSize: 28, letterSpacing: 4}}>via fiori chiari 32 · brera</Mono>
   </Field>
 );
+const ChefMany = () => (
+  <Scatter tag="behind the pass" title="Your year had many hands at work" items={[
+    ['ch15', 30, 330, 340, 340, -8, '50% 35%'], ['ch17', 400, 300, 300, 300, 9, '50% 28%'], ['ch3', 720, 330, 320, 320, -6, '50% 32%'],
+    ['cha16', 90, 730, 320, 320, 8, '50% 55%'], ['ch168', 440, 700, 360, 360, -9, '50% 30%'], ['cha17', 790, 760, 240, 240, 11, '50% 35%'],
+  ]} />
+);
 export const WRAPPED_DISHES = [
   {id: 'WD-01p-intro', view: Intro}, {id: 'WD-02p-top-orders', view: Top}, {id: 'WD-03p-oysters', view: Oysters},
   {id: 'WD-04p-fav-pasta', view: () => <Fav tag="2026 · wrapped" k="Your favourite pasta" src="crabplate" name="Cicatelli with king crab" sub="Puglian pasta and shellfish sauce" />},
   {id: 'WD-05p-fav-starter', view: () => <Fav tag="2026 · wrapped" k="Your favourite starter" src="nuggets" name="Nugget, caviar, sour cream" sub="a starter you eat with your hands" pos="50% 55%" />},
   {id: 'WD-06p-royale-8', view: Royale}, {id: 'WD-07p-crab-charms', view: Charms},
-  {id: 'WD-08p-fav-dessert', view: () => <Fav tag="2026 · wrapped" k="Your favourite sweet ending" src="tatin" name="Peach tarte tatin" sub="with Bellini sorbet" />},
-  {id: 'WD-09p-one-year', view: One},
+  {id: 'WD-08p-chef-hands', view: ChefMany},
+  {id: 'WD-09p-chef-moment', view: () => <Fav tag="from our kitchen" k="Your favourite moment at the pass" src="ch186" name="The plate, just before it reaches you" sub="served by the chef's own hands" pos="50% 35%" />},
+  {id: 'WD-10p-fav-dessert', view: () => <Fav tag="2026 · wrapped" k="Your favourite sweet ending" src="tatin" name="Peach tarte tatin" sub="with Bellini sorbet" />},
+  {id: 'WD-11p-chef-thanks', view: () => <Fav tag="from our kitchen" k="The last word goes to the chef" src="ch168" name="Thank you for a delicious year" sub="see you at the table in 2027" pos="50% 30%" />},
+  {id: 'WD-12p-one-year', view: One},
 ];
