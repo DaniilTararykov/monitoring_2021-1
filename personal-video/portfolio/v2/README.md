@@ -10,3 +10,7 @@
 
 Photos are the developed RAWs (`scripts/model_raw_develop.py`), resized to 2000 px into `img/<frame>.jpg`
 next to the HTML; fonts sit in `../fonts/`. Render: `node render.js $PWD/c.html c.pdf shots 1600 2000`.
+
+Current set (client's request: white or black only): `a.html` white book, `b.html` black A4,
+`c2.html` white Swiss grid 4:5 (1600×2000), `d2.html` black film 16:9 (1920×1080). Wall marks were removed
+first with `scripts/model_remove_spots.py`.
