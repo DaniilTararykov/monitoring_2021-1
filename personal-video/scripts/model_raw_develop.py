@@ -2,7 +2,7 @@
 #   1. RAW -> linear RGB (camera white balance, no auto brightness), highlights kept
 #   2. white balance from the studio wall; exposure from skin, capped so the background and skin highlights never go paper-white
 #   3. gentle tone curve (soft contrast, highlight roll-off: nothing clipped, nothing crushed)
-#   4. light skin evening on face and body: mid-frequency blotches reduced, pores, stubble, tattoos kept
+#   4. light skin evening (blotches only, pores and stubble kept), lateral CA fix, light capture sharpening
 #   5. crop: full-length frames to 2:3, the rest to 4:5, subject centred, feet never cut
 import sys, os, glob, json
 import numpy as np, cv2, rawpy
@@ -20,6 +20,8 @@ WARMTH = np.array([1.0, 0.978, 0.952])  # warm whites, like the photographer's e
 FACE_TARGET, BODY_TARGET = 0.50, 0.45    # skin brightness that every frame is brought to
 FACE_MIN = 0.44          # never darker than this, even when the limits below ask for it
 BG_MAX = 0.80            # the background (wall, backdrop) stays a light grey-white, never paper white
+SKIN = float(os.environ.get("SKIN", 0.35))      # skin evening strength on the face (body gets 60% of it)
+SHARP = float(os.environ.get("SHARP", 0.8))     # capture sharpening amount
 SKIN_HI_MAX = 0.80       # the brightest 2% of skin stays below the shoulder (no glare on sunlit skin)
 
 
@@ -50,20 +52,44 @@ def curve(x):
 
 
 def skin_even(img, cm):
-    """reduce mid-frequency unevenness (blotches, redness patches) inside skin; keep fine texture and ink"""
+    """even out blotches and redness patches (4-25 px scale) inside skin; pores, stubble, fine relief and ink stay"""
     face = cv2.GaussianBlur((cm[3] > 0.5).astype(np.float32), (0, 0), 6)
     body = cv2.GaussianBlur((cm[2] > 0.5).astype(np.float32), (0, 0), 6)
     k = img.shape[1] / 4000
-    fine = cv2.GaussianBlur(img, (0, 0), 1.6 * k)
-    low = cv2.GaussianBlur(img, (0, 0), 10 * k)
+    fine = cv2.GaussianBlur(img, (0, 0), 4.5 * k)
+    low = cv2.GaussianBlur(img, (0, 0), 28 * k)
     mid = fine - low
     lum_mid = mid.mean(2)
     # protect tattoo ink, moles, brows, beard edges: strong dark, low-chroma detail stays as is
     sat = img.max(2) - img.min(2)
     ink = np.clip((-lum_mid - 0.035) / 0.03, 0, 1) * np.clip((0.22 - sat) / 0.12, 0, 1)
     ink = cv2.GaussianBlur(cv2.dilate(ink, np.ones((5, 5), np.uint8)), (0, 0), 2)
-    amount = (0.45 * face + 0.28 * body) * (1 - ink)
+    amount = (SKIN * face + SKIN * 0.6 * body) * (1 - ink)
     return img - mid * amount[..., None]
+
+
+def fix_ca(lin):
+    """lateral chromatic aberration: scale red and blue about the centre to line up with green (as a lens profile does)"""
+    h, w = lin.shape[:2]
+    g = lin[..., 1]
+    gx = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)
+    mag = np.hypot(gx, gy)
+    yy, xx = np.mgrid[0:h, 0:w]
+    rr = np.hypot(xx - w / 2, yy - h / 2) / np.hypot(w / 2, h / 2)
+    sel = (mag > np.percentile(mag, 99)) & (rr > 0.35)      # strong edges away from the centre
+    def warp(c, sc):
+        M = np.float32([[sc, 0, (1 - sc) * w / 2], [0, sc, (1 - sc) * h / 2]])
+        return cv2.warpAffine(c, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    out = lin.copy(); found = []
+    for ch in (0, 2):
+        best, bsc = -1, 1.0
+        for sc in np.arange(0.9970, 1.00301, 0.0002):
+            c = warp(lin[..., ch], sc)
+            cx = cv2.Sobel(c, cv2.CV_32F, 1, 0, ksize=3); cy = cv2.Sobel(c, cv2.CV_32F, 0, 1, ksize=3)
+            score = float(((cx * gx + cy * gy)[sel]).sum() / (np.sqrt((cx[sel] ** 2 + cy[sel] ** 2).sum()) + 1e-9))
+            if score > best: best, bsc = score, sc
+        out[..., ch] = warp(lin[..., ch], bsc); found.append(round(float(bsc), 4))
+    return out, found
 
 
 def crop_box(cm, w, h):
@@ -101,6 +127,7 @@ for f in files:
         lin = raw.postprocess(use_camera_wb=True, no_auto_bright=True, output_bps=16, gamma=(1, 1),
                               output_color=rawpy.ColorSpace.sRGB, highlight_mode=rawpy.HighlightMode.Blend,
                               user_flip=None).astype(np.float32) / 65535
+    lin, ca = fix_ca(lin)
     h, w = lin.shape[:2]
     prev8 = (np.clip(to_srgb(lin * 2.2), 0, 1) * 255).astype(np.uint8)
     cm = segment(prev8)
@@ -168,6 +195,12 @@ for f in files:
     lu = img.mean(2, keepdims=True)
     img = np.clip(lu + (img - lu) * 1.08, 0, 1)
     img = skin_even(img.astype(np.float32), cm)
+    if SHARP > 0:   # capture sharpening on luminance, small radius, threshold keeps noise and skin flat areas calm
+        lu = img.mean(2)
+        det = lu - cv2.GaussianBlur(lu, (0, 0), 0.9)
+        thr = 0.004
+        det = np.sign(det) * np.clip(np.abs(det) - thr, 0, None)
+        img = img + (SHARP * det)[..., None]
     l, t, cw, ch, fl = crop_box(cm, w, h)
     img = np.clip(img[t:t + ch, l:l + cw], 0, 1)
     if name in MANUAL_CROP:
@@ -176,7 +209,7 @@ for f in files:
     out8 = (img * 255 + 0.5).astype(np.uint8)
     Image.fromarray(out8).save(f"{OUT}/{name}.jpg", quality=93, subsampling=0)
     clip_hi = float((out8.max(2) >= 252).mean()); clip_lo = float((out8.max(2) <= 6).mean())
-    report[name] = dict(ev=round(float(np.log2(ev)), 2), ev_cut=round(float(np.log2(ev_main / ev)), 2), limits=lim_log, burn=round(burn, 2), wb=[round(float(g), 3) for g in gain],
+    report[name] = dict(ev=round(float(np.log2(ev)), 2), ev_cut=round(float(np.log2(ev_main / ev)), 2), limits=lim_log, burn=round(burn, 2), ca=ca, wb=[round(float(g), 3) for g in gain],
                         size=[cw, ch], full_length=bool(fl), clip_hi=round(clip_hi, 4), clip_lo=round(clip_lo, 4))
     print(name, report[name], flush=True)
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=1)
