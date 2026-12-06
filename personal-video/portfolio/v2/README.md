@@ -5,5 +5,7 @@
 - `c.html`: editorial, warm paper, Bodoni Moda (1600×2000).
 - `d.html`: Swiss index, Inter + IBM Plex Mono, 16:9 for screens (1920×1080).
 
+`layout.js` frames every photo cell from `meta.js` (head and body boxes from segmentation) so heads are never cut; `node check.js <dir>` lists any cell where the head is cut.
+
 Photos are the developed RAWs (`scripts/model_raw_develop.py`), resized to 2000 px into `img/<frame>.jpg`
 next to the HTML; fonts sit in `../fonts/`. Render: `node render.js $PWD/c.html c.pdf shots 1600 2000`.

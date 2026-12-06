@@ -18,7 +18,7 @@ body{font-family:Inter;background:var(--bk);color:var(--fg)}
 
 <!-- 1 COVER -->
 <section class="s">
-  <div class="ph" style="left:0;top:0;width:1240px;height:1380px;background-image:url(img/7197.jpg);background-position:50% 30%"></div>
+  <div class="ph" style="left:0;top:0;width:1240px;height:1380px;background-image:url(img/7197.jpg);"></div>
   <div style="position:absolute;left:76px;top:1450px" class="nm">Daniil Tararykov</div>
   <div class="pf" style="bottom:120px"><span class="k">Model portfolio</span><span class="k">Milano — 2026</span></div>
 </section>
@@ -26,7 +26,7 @@ body{font-family:Inter;background:var(--bk);color:var(--fg)}
 <!-- 2 ABOUT -->
 <section class="s">
   <div class="k" style="position:absolute;left:76px;top:80px">About</div>
-  <div class="ph" style="left:620px;top:0;width:620px;height:1000px;background-image:url(img/7062.jpg);background-position:50% 25%"></div>
+  <div class="ph" style="left:620px;top:0;width:620px;height:1000px;background-image:url(img/7062.jpg);"></div>
   <div class="nm" style="position:absolute;left:76px;top:860px">Daniil<br>Tararykov</div>
   <div class="grid" style="position:absolute;left:76px;right:76px;top:1080px" id="stats"></div>
   <div style="position:absolute;left:76px;right:76px;top:1560px;border-top:1px solid var(--rule);padding-top:18px">
@@ -36,12 +36,12 @@ body{font-family:Inter;background:var(--bk);color:var(--fg)}
 </section>
 
 <!-- 3 FULL BLEED -->
-<section class="s"><div class="ph" style="inset:0;background-image:url(img/7121.jpg);background-position:50% 30%"></div></section>
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7121.jpg);"></div></section>
 
 <!-- 4 TWO PORTRAITS -->
 <section class="s">
-  <div class="ph" style="left:0;top:0;width:1240px;height:872px;background-image:url(img/7243.jpg);background-position:50% 24%"></div>
-  <div class="ph" style="left:0;top:882px;width:1240px;height:872px;background-image:url(img/7245.jpg);background-position:50% 24%"></div>
+  <div class="ph" style="left:0;top:0;width:1240px;height:872px;background-image:url(img/7243.jpg);"></div>
+  <div class="ph" style="left:0;top:882px;width:1240px;height:872px;background-image:url(img/7245.jpg);"></div>
 </section>
 
 <!-- 5 FRAMED -->
@@ -51,18 +51,18 @@ body{font-family:Inter;background:var(--bk);color:var(--fg)}
 </section>
 
 <!-- 6 FULL BLEED -->
-<section class="s"><div class="ph" style="inset:0;background-image:url(img/7216.jpg);background-position:45% 50%"></div></section>
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7216.jpg);"></div></section>
 
 <!-- 7 TATTOOS -->
 <section class="s">
-  <div class="ph" style="left:76px;top:400px;width:534px;height:710px;background-image:url(img/7122.jpg);background-position:50% 30%"></div>
-  <div class="ph" style="left:630px;top:400px;width:534px;height:710px;background-image:url(img/7177.jpg);background-position:50% 30%"></div>
+  <div class="ph" style="left:76px;top:400px;width:534px;height:710px;background-image:url(img/7122.jpg);"></div>
+  <div class="ph" style="left:630px;top:400px;width:534px;height:710px;background-image:url(img/7177.jpg);"></div>
   <div style="position:absolute;left:76px;top:1150px"><div class="k" style="font-size:11px;letter-spacing:.32em">Tattoos</div><div style="font:400 22px Inter;margin-top:8px">Arms, legs</div></div>
   <div class="pf"><span class="k">07</span><span class="k">Daniil Tararykov</span></div>
 </section>
 
 <!-- 8 FULL BLEED -->
-<section class="s"><div class="ph" style="inset:0;background-image:url(img/7059.jpg);background-position:50% 50%"></div></section>
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7059.jpg);"></div></section>
 
 <!-- 9 DIGITALS -->
 <section class="s">
@@ -71,7 +71,7 @@ body{font-family:Inter;background:var(--bk);color:var(--fg)}
   <div class="ph" style="left:76px;top:96px;width:534px;height:790px;background-image:url(img/7158.jpg)"></div>
   <div class="ph" style="left:630px;top:96px;width:534px;height:790px;background-image:url(img/7166.jpg)"></div>
   <div class="ph" style="left:76px;top:906px;width:534px;height:790px;background-image:url(img/7169.jpg)"></div>
-  <div class="ph" style="left:630px;top:906px;width:534px;height:790px;background-image:url(img/7172.jpg)"></div>
+  <div class="ph" style="left:630px;top:906px;width:534px;height:790px;background-image:url(img/7171.jpg)"></div>
 </section>
 
 <!-- 10 CONTACT -->
@@ -89,4 +89,5 @@ const R=[["Eyes","Green-hazel"],["Hair","Dark brown"],["Nationality","Russian"],
 const col=a=>`<div>${a.map(([k,v])=>`<div class="row"><b>${k}</b><span>${v}</span></div>`).join("")}</div>`;
 document.getElementById("stats").innerHTML=col(L)+col(R);
 </script>
+<script src="meta.js"></script><script src="layout.js"></script>
 </body></html>
