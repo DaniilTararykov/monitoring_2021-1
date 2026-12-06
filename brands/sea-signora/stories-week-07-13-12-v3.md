@@ -12,7 +12,7 @@
 | Сб 12.12 | 18 Brera, Milano (адрес) | 16 видео: Choose your festive date 🔗 | 17 Your holiday party |
 | Вс 13.12 | HOL-02 Holiday hours (зелёный) | 19 Via Fiori Chiari 32 (карточка адреса) 🔗 | |
 
-**Sea, Signora wrapped — отдельная серия из 14 слайдов:** предлагаю выложить подряд в субботу вечером (слайды 1–7) и в воскресенье (8–14) или одним блоком.
+*Wrapped (14 слайдов) — общий итог года, не привязан к плану по дням.*
 
 ## Текст на сторис
 - **01** WE ARE OPEN / MONDAY – FRIDAY 19:00 – 00:00 / SATURDAY – SUNDAY 12:30 – 15:30 | 19:00 – 00:00
@@ -37,7 +37,7 @@
 - **Wrapped 03** THE SCHEDULE / 7 / EVENINGS A WEEK / from 19:00 to midnight / and lunch on weekends
 - **Wrapped 04** CIN CIN / YOUR YEAR HAD MANY TOASTS (4 фото тостов)
 - **Wrapped 05** THE ROOM / YOUR YEAR IN THREE COLOURS / VELVET RED · MARBLE GREEN · CRYSTAL GOLD
-- **Wrapped 06** YOUR YEAR IN FIVE MOMENTS / 1 The first toast (it always starts with a glass) · 2 A smile across the table · 3 One more bite · 4 Good company (friends, family, colleagues) · 5 A table for three (and a few more chairs)
+- **Wrapped 06** YOUR YEAR IN FIVE MOMENTS / 1 The first toast (it always starts with a glass) · 2 A smile across the table · 3 A glass to the evening · 4 Good company (friends, family, colleagues) · 5 A table for three (and a few more chairs)
 - **Wrapped 07** GOOD COMPANY / YOUR YEAR HAD LONG TABLES / and even longer evenings
 - **Wrapped 08** WORDS FROM YOU / ★★★★★ / «Exceptional restaurant with top quality seafood. Professional knowledgeable service within a beautifully designed atmosphere. Highly recommend, we will be back. Thank you.» (дословный отзыв гостя)
 - **Wrapped 09** WORDS FROM YOU / ★★★★★ / «I had a wonderful time! … see you soon!» — Beatrice

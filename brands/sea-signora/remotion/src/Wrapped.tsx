@@ -52,7 +52,7 @@ const Intro = () => (
     <Txt top={700}><Big size={104}>You spent many evenings at Sea, Signora</Big><Sub style={{marginTop: 46}}>We kept a tally.</Sub></Txt>
   </Field>
 );
-const SMILES: [string, string][] = [['g72', '50% 22%'], ['s89', '55% 26%'], ['g79', '28% 40%'], ['s99', '60% 14%'], ['g60', '75% 14%'], ['g80', '25% 45%'], ['s100', '62% 14%'], ['g74', '40% 12%'], ['s88', '50% 22%']];
+const SMILES: [string, string][] = [['g72', '50% 22%'], ['s89', '55% 26%'], ['ev_L', 'center'], ['s99', '60% 14%'], ['g60', '75% 14%'], ['ev_M', 'center'], ['s100', '62% 14%'], ['ev_R', 'center'], ['s88', '50% 22%']];
 const Smiles = () => (
   <Field blobs={[[200, 450, 700, MU, 0.55], [900, 900, 760, OR, 0.7], [300, 1550, 680, OL, 0.5]]}>
     <Tag>2026 · wrapped</Tag>
@@ -98,7 +98,7 @@ const Colours = () => (
 const MOMENTS: [string, string, string, number, string][] = [
   ['g72', 'The first toast', 'it always starts with a glass', -8, '50% 22%'],
   ['s89', 'A smile across the table', 'the best part of the evening', 7, '55% 26%'],
-  ['g80', 'One more bite', 'shared with the whole table', -5, '25% 45%'],
+  ['s88', 'A glass to the evening', 'to the end of the year', -5, '50% 20%'],
   ['g60', 'Good company', 'friends, family, colleagues', 8, '75% 14%'],
   ['ev198', 'A table for three', 'and a few more chairs', -6, '35% 35%'],
 ];
@@ -125,7 +125,7 @@ const Moments = () => (
 const LongTables = () => (
   <Field blobs={[[200, 420, 700, OL, 0.6], [900, 1000, 720, OR, 0.65], [400, 1600, 640, MU, 0.45]]}>
     <Tag>good company</Tag>
-    <Pic src="g79" x={140} y={330} w={800} h={900} r="400px 400px 40px 40px" pos="30% 42%" />
+    <Pic src="g70" x={140} y={330} w={800} h={900} r="400px 400px 40px 40px" pos="55% 35%" />
     <Txt top={1290}><Big size={72}>Your year had long tables</Big><Sub style={{marginTop: 18, fontSize: 38}}>and even longer evenings</Sub></Txt>
   </Field>
 );
@@ -150,7 +150,7 @@ const Hundred = () => (
     <Big size={50} c={IV} style={{position: 'absolute', left: 80, right: 80, top: 330}}>Our biggest table</Big>
     <Big size={400} style={{position: 'absolute', left: 0, right: 0, top: 380, lineHeight: 1}}>150</Big>
     <Big size={64} c={IV} style={{position: 'absolute', left: 80, right: 80, top: 860}}>guests</Big>
-    <Pic src="g76" x={300} y={1000} w={480} h={480} r={240} pos="85% 18%" />
+    <Pic src="g75" x={300} y={1000} w={480} h={480} r={240} pos="40% 25%" />
   </Field>
 );
 const Address = () => (
