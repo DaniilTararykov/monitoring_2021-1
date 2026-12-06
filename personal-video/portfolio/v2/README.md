@@ -16,3 +16,4 @@ Current set (client's request: white or black only): `a.html` white book, `b.htm
 first with `scripts/model_remove_spots.py`.
 `b2.html`: the black A4 template again with a different photo selection.
 `ads.html`: five 1080×1920 story ad concepts (comp card, digitals, face, diptych, range; no slogans); text kept inside the Meta Stories safe zone.
+`ads2.html`: five story cards in the client's own ad style (photo on top, light panel, bold headline, outlined facts, Book via DM).
