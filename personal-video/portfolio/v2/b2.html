@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Daniil Tararykov · Portfolio</title>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+:root{--bk:#141414;--fg:#ececec;--mut:#7d7d7d;--rule:#3a3a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter;background:var(--bk);color:var(--fg)}
+.s{width:1240px;height:1754px;position:relative;overflow:hidden;page-break-after:always;background:var(--bk)}
+.ph{position:absolute;background-size:cover;background-position:center}
+.k{font:500 13px Inter;letter-spacing:.42em;text-transform:uppercase;color:var(--mut)}
+.nm{font:700 58px/1.08 Inter;letter-spacing:.08em;text-transform:uppercase}
+.pf{position:absolute;left:76px;right:76px;bottom:46px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:84px}
+.row{border-top:1px solid var(--rule);padding:14px 0 15px}
+.row b{display:block;font:500 11px Inter;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.row span{font:400 22px Inter}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="s">
+  <div class="ph" style="left:0;top:0;width:1240px;height:1380px;background-image:url(img/7206.jpg);"></div>
+  <div style="position:absolute;left:76px;top:1450px" class="nm">Daniil Tararykov</div>
+  <div class="pf" style="bottom:120px"><span class="k">Model portfolio</span><span class="k">Milano — 2026</span></div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="s">
+  <div class="k" style="position:absolute;left:76px;top:80px">About</div>
+  <div class="ph" style="left:620px;top:0;width:620px;height:1000px;background-image:url(img/7153.jpg);"></div>
+  <div class="nm" style="position:absolute;left:76px;top:860px">Daniil<br>Tararykov</div>
+  <div class="grid" style="position:absolute;left:76px;right:76px;top:1080px" id="stats"></div>
+  <div style="position:absolute;left:76px;right:76px;top:1560px;border-top:1px solid var(--rule);padding-top:18px">
+    <div class="k" style="font-size:11px;letter-spacing:.32em">Contact</div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;font:400 22px Inter"><span>hausofdanik.pr@gmail.com</span><span>Instagram&nbsp; @hausofdanik</span></div>
+  </div>
+</section>
+
+<!-- 3 FULL BLEED -->
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7136.jpg);"></div></section>
+
+<!-- 4 TWO PORTRAITS -->
+<section class="s">
+  <div class="ph" style="left:0;top:0;width:1240px;height:872px;background-image:url(img/7052.jpg);"></div>
+  <div class="ph" style="left:0;top:882px;width:1240px;height:872px;background-image:url(img/7054.jpg);"></div>
+</section>
+
+<!-- 5 FRAMED -->
+<section class="s">
+  <div class="ph" style="left:76px;top:76px;width:1088px;height:1360px;background-image:url(img/7078.jpg)"></div>
+  <div class="pf"><span class="k">05</span><span class="k">Daniil Tararykov</span></div>
+</section>
+
+<!-- 6 FULL BLEED -->
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7192.jpg);"></div></section>
+
+<!-- 7 TATTOOS -->
+<section class="s">
+  <div class="ph" style="left:76px;top:400px;width:534px;height:710px;background-image:url(img/7124.jpg);"></div>
+  <div class="ph" style="left:630px;top:400px;width:534px;height:710px;background-image:url(img/7176.jpg);"></div>
+  <div style="position:absolute;left:76px;top:1150px"><div class="k" style="font-size:11px;letter-spacing:.32em">Tattoos</div><div style="font:400 22px Inter;margin-top:8px">Arms, legs</div></div>
+  <div class="pf"><span class="k">07</span><span class="k">Daniil Tararykov</span></div>
+</section>
+
+<!-- 8 FULL BLEED -->
+<section class="s"><div class="ph" style="inset:0;background-image:url(img/7105.jpg);"></div></section>
+
+<!-- 9 DIGITALS -->
+<section class="s">
+  <div class="k" style="position:absolute;left:76px;top:44px;font-size:11px">Digitals</div>
+  <div class="k" style="position:absolute;right:76px;top:44px;font-size:11px">Daniil Tararykov</div>
+  <div class="ph" style="left:76px;top:96px;width:534px;height:790px;background-image:url(img/7158.jpg)"></div>
+  <div class="ph" style="left:630px;top:96px;width:534px;height:790px;background-image:url(img/7166.jpg)"></div>
+  <div class="ph" style="left:76px;top:906px;width:534px;height:790px;background-image:url(img/7169.jpg)"></div>
+  <div class="ph" style="left:630px;top:906px;width:534px;height:790px;background-image:url(img/7171.jpg)"></div>
+</section>
+
+<!-- 10 CONTACT -->
+<section class="s">
+  <div style="position:absolute;left:0;right:0;top:700px;text-align:center">
+    <div style="font:400 50px Inter;letter-spacing:.01em">Daniil Tararykov</div>
+    <div style="font:400 20px/1.7 Inter;margin-top:28px;color:#cfcfcf">hausofdanik.pr@gmail.com<br>Instagram&nbsp; @hausofdanik</div>
+    <div class="k" style="margin-top:44px;font-size:11px">Milano</div>
+  </div>
+</section>
+
+<script>
+const L=[["Height","182 cm"],["Weight","67 kg"],["Chest","95 cm"],["Waist","72 cm"],["Hips","92 cm"],["Shoes","EU 43"]];
+const R=[["Eyes","Green-hazel"],["Hair","Dark brown"],["Nationality","Russian"],["Languages","Russian, English, Italian"],["Based in","Milan, Italy"],["Tattoos","Arms, legs"]];
+const col=a=>`<div>${a.map(([k,v])=>`<div class="row"><b>${k}</b><span>${v}</span></div>`).join("")}</div>`;
+document.getElementById("stats").innerHTML=col(L)+col(R);
+</script>
+<script src="meta.js"></script><script src="layout.js"></script>
+</body></html>
