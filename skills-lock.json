@@ -1,0 +1,37 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "ggplot2": {
+      "commit": "7a10126fafd6d19b340da2661c7559b120264ffb",
+      "computedHash": "267d1a3dae33f33a41b4e9fb1e073f1f77d5d7bd05e9e9a9bec0276182450959",
+      "installMode": "copy",
+      "skillPath": "skills/ggplot2/SKILL.md",
+      "source": "jsperger/llm-r-skills",
+      "sourceType": "github"
+    },
+    "remote-sensing-analysis": {
+      "commit": "b3a642db8ea0a8580ba87af8ce3d3a6c88d3c0f9",
+      "computedHash": "7d5a10d0a3bbd20d1b3d195358c78ae6f09dd254d989c457834e8940f5e57560",
+      "installMode": "copy",
+      "skillPath": "skills/remote-sensing-analysis/SKILL.md",
+      "source": "muend/geoai-skills",
+      "sourceType": "github"
+    },
+    "spatial-statistics": {
+      "commit": "b3a642db8ea0a8580ba87af8ce3d3a6c88d3c0f9",
+      "computedHash": "f48d10509eb3e31239a34c42cbb7ae18c973117a38878b22effba4c0cd21db5e",
+      "installMode": "copy",
+      "skillPath": "skills/spatial-statistics/SKILL.md",
+      "source": "muend/geoai-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
