@@ -1,6 +1,6 @@
 # Develop the Leica RAWs for a model portfolio: one consistent, natural look across the set.
 #   1. RAW -> linear RGB (camera white balance, no auto brightness), highlights kept
-#   2. white balance from the studio wall; exposure set so face (or body) skin lands on one shared brightness
+#   2. white balance from the studio wall; exposure from skin, capped so the background and skin highlights never go paper-white
 #   3. gentle tone curve (soft contrast, highlight roll-off: nothing clipped, nothing crushed)
 #   4. light skin evening on face and body: mid-frequency blotches reduced, pores, stubble, tattoos kept
 #   5. crop: full-length frames to 2:3, the rest to 4:5, subject centred, feet never cut
@@ -17,7 +17,15 @@ seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
     base_options=BaseOptions(model_asset_path=MODEL), output_confidence_masks=True))
 
 WARMTH = np.array([1.0, 0.978, 0.952])  # warm whites, like the photographer's edit, same for all frames
-FACE_TARGET, BODY_TARGET = 0.57, 0.50    # skin brightness that every frame is brought to
+FACE_TARGET, BODY_TARGET = 0.50, 0.45    # skin brightness that every frame is brought to
+FACE_MIN = 0.44          # never darker than this, even when the limits below ask for it
+BG_MAX = 0.80            # the background (wall, backdrop) stays a light grey-white, never paper white
+SKIN_HI_MAX = 0.80       # the brightest 2% of skin stays below the shoulder (no glare on sunlit skin)
+
+
+# frames where the ceiling or studio shelves are in shot: box (x0, y0, x1, y1) inside the automatic crop
+MANUAL_CROP = {"L1117061": (129, 223, 3519, 4460), "L1117221": (718, 595, 2690, 3553),
+               "L1117234": (649, 942, 2948, 4391), "L1117226": (0, 0, 1790, 3148)}
 
 
 def to_lin(x): return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
@@ -34,7 +42,7 @@ def segment(rgb8):
 def curve(x):
     """soft S in the mids, a long shoulder from 0.70 that lands the brightest white at 0.955 (no clipping)"""
     x = np.clip(x, 0, None)
-    s = x + 0.05 * np.sin(np.clip(x, 0, 1) * np.pi) * (x - 0.5)
+    s = x + 0.08 * np.sin(np.clip(x, 0, 1) * np.pi) * (x - 0.5)
     knee, top = 0.70, 0.955
     over = s - knee
     sh = knee + (top - knee) * (1 - np.exp(-np.clip(over, 0, None) / (top - knee) * 1.25))
@@ -118,29 +126,57 @@ for f in files:
         y = curve(to_srgb(x * ev))
         lu = y.mean(-1)
         return y
-    def measure(ev):
-        y = look(small, ev); l_ = lum(y)
-        if face_m.sum() > 200: return float(np.median(l_[face_m])), FACE_TARGET
-        if body_m.sum() > 200: return float(np.median(l_[body_m])), BODY_TARGET
-        return float(np.median(l_[(cm[0] > 0.8)[::6, ::6]])), 0.86
-    lo_ev, hi_ev = 0.25, 40.0
-    for _ in range(22):                     # exposure so the skin lands on the shared target
-        mid_ev = (lo_ev * hi_ev) ** 0.5
-        v, tgt = measure(mid_ev)
-        if v < tgt: lo_ev = mid_ev
-        else: hi_ev = mid_ev
-    ev = (lo_ev * hi_ev) ** 0.5
+    bg_m = (cm[0] > 0.8)[::6, ::6]
+    skin_m = ((cm[2] > 0.6) | (cm[3] > 0.6))[::6, ::6]
+    def solve(stat, target):
+        lo_ev, hi_ev = 0.25, 40.0
+        for _ in range(22):
+            mid_ev = (lo_ev * hi_ev) ** 0.5
+            if stat(lum(look(small, mid_ev))) < target: lo_ev = mid_ev
+            else: hi_ev = mid_ev
+        return (lo_ev * hi_ev) ** 0.5
+    if face_m.sum() > 200: main = lambda l_: np.median(l_[face_m]); tgt = FACE_TARGET
+    elif body_m.sum() > 200: main = lambda l_: np.median(l_[body_m]); tgt = BODY_TARGET
+    else: main = lambda l_: np.median(l_[bg_m]); tgt = 0.80
+    ev_main = solve(main, tgt)                          # exposure so the skin lands on the shared target
+    limits = [ev_main]
+    if bg_m.sum() > 500: limits.append(solve(lambda l_: np.median(l_[bg_m]), BG_MAX))
+    if skin_m.sum() > 500: limits.append(solve(lambda l_: np.percentile(l_[skin_m], 98), SKIN_HI_MAX))
+    ev = min(limits)
+    ev_floor = solve(main, FACE_MIN * tgt / FACE_TARGET)   # do not go darker than the floor
+    ev = max(ev, min(ev_floor, ev_main))
+    lim_log = [round(float(np.log2(e)), 2) for e in limits]
     img = look(lin, ev)
+    # background still paper-white (lit backdrop, sun on the wall): bring it down to a light grey-white
+    #   a monotone highlight curve (tones below 0.6 untouched) applied over the background and a band
+    #   around the figure, so the bright rim next to the body is compressed too (no halo) and skin is not
+    bgl = float(np.median(img.mean(2)[cm[0] > 0.8]))
+    burn = 0.0
+    tgt_bg = BG_MAX + 0.02
+    if bgl > tgt_bg:
+        r = int(w / 70) | 1
+        region = cv2.dilate((cm[0] > 0.5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+        region = cv2.GaussianBlur(region.astype(np.float32), (0, 0), w / 200)
+        p = 0.6
+        slope = (tgt_bg - p) / (bgl - p)
+        lu = img.mean(2)
+        g = np.where(lu > p, p + (lu - p) * slope, lu)
+        ratio = np.where(lu > 1e-4, g / np.maximum(lu, 1e-4), 1.0)
+        img = img * (1 + (ratio - 1) * region)[..., None]
+        burn = round(1 - slope, 2)
     # a touch more colour (the RAW is flatter than a finished edit), skin hue untouched
     lu = img.mean(2, keepdims=True)
     img = np.clip(lu + (img - lu) * 1.08, 0, 1)
     img = skin_even(img.astype(np.float32), cm)
     l, t, cw, ch, fl = crop_box(cm, w, h)
     img = np.clip(img[t:t + ch, l:l + cw], 0, 1)
+    if name in MANUAL_CROP:
+        x0, y0, x1, y1 = MANUAL_CROP[name]
+        img = img[y0:y1, x0:x1]; cw, ch = x1 - x0, y1 - y0
     out8 = (img * 255 + 0.5).astype(np.uint8)
     Image.fromarray(out8).save(f"{OUT}/{name}.jpg", quality=93, subsampling=0)
     clip_hi = float((out8.max(2) >= 252).mean()); clip_lo = float((out8.max(2) <= 6).mean())
-    report[name] = dict(ev=round(float(np.log2(ev)), 2), wb=[round(float(g), 3) for g in gain],
+    report[name] = dict(ev=round(float(np.log2(ev)), 2), ev_cut=round(float(np.log2(ev_main / ev)), 2), limits=lim_log, burn=round(burn, 2), wb=[round(float(g), 3) for g in gain],
                         size=[cw, ch], full_length=bool(fl), clip_hi=round(clip_hi, 4), clip_lo=round(clip_lo, 4))
     print(name, report[name], flush=True)
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=1)
