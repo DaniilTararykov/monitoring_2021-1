@@ -12,7 +12,7 @@
 | Сб 12.12 | 18 Brera, Milano (адрес) | 16 видео: Choose your festive date 🔗 | 17 Your holiday party |
 | Вс 13.12 | HOL-02 Holiday hours (зелёный) | 19 Via Fiori Chiari 32 (карточка адреса) 🔗 | |
 
-*Wrapped (14 слайдов) — общий итог года, не привязан к плану по дням.*
+*Wrapped (16 слайдов) — общий итог года, не привязан к плану по дням.*
 
 ## Текст на сторис
 - **01** WE ARE OPEN / MONDAY – FRIDAY 19:00 – 00:00 / SATURDAY – SUNDAY 12:30 – 15:30 | 19:00 – 00:00
@@ -33,19 +33,21 @@
 - **18** (фото) FIND US / BRERA, MILANO / VIA FIORI CHIARI 32
 - **19** (зелёная карточка с золотым логотипом) WHERE TO FIND US / VIA FIORI CHIARI 32 / BRERA, MILANO / EVERY EVENING 19:00 – 00:00 / WEEKENDS ALSO 12:30 – 15:30 / 🔗 book a table
 - **Wrapped 01** 2026 · WRAPPED / YOU SPENT MANY EVENINGS AT SEA, SIGNORA / We kept a tally.
-- **Wrapped 02** 2026 · WRAPPED / YOUR YEAR HAD ENDLESS SMILES / we stopped counting (мозаика из 9 гостей)
+- **Wrapped 02** 2026 · WRAPPED / YOUR YEAR HAD ENDLESS SMILES / we stopped counting (мозаика 3×3, 9 лиц гостей)
 - **Wrapped 03** THE SCHEDULE / 7 / EVENINGS A WEEK / from 19:00 to midnight / and lunch on weekends
 - **Wrapped 04** CIN CIN / YOUR YEAR HAD MANY TOASTS (4 фото тостов)
 - **Wrapped 05** THE ROOM / YOUR YEAR IN THREE COLOURS / VELVET RED · MARBLE GREEN · CRYSTAL GOLD
-- **Wrapped 06** YOUR YEAR IN FIVE MOMENTS / 1 The first toast (it always starts with a glass) · 2 A smile across the table · 3 A glass to the evening · 4 Good company (friends, family, colleagues) · 5 A table for three (and a few more chairs)
-- **Wrapped 07** GOOD COMPANY / YOUR YEAR HAD LONG TABLES / and even longer evenings
-- **Wrapped 08** WORDS FROM YOU / ★★★★★ / «Exceptional restaurant with top quality seafood. Professional knowledgeable service within a beautifully designed atmosphere. Highly recommend, we will be back. Thank you.» (дословный отзыв гостя)
-- **Wrapped 09** WORDS FROM YOU / ★★★★★ / «I had a wonderful time! … see you soon!» — Beatrice
-- **Wrapped 10** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
-- **Wrapped 11** HOLIDAY EVENTS / OUR BIGGEST TABLE / 150 / GUESTS
-- **Wrapped 12** BRERA, MILANO / VIA FIORI CHIARI 32 / all of it, on one street in Brera
-- **Wrapped 13** 2026 · WRAPPED / THREE SMILES, ONE TABLE / thank you for sitting at ours
-- **Wrapped 14** 2026 · WRAPPED / SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table. / VIA FIORI CHIARI 32 · BRERA
+- **Wrapped 06** YOUR YEAR IN FIVE MOMENTS / The first toast · A smile across the table · A glass to the evening · Good company · A table for three
+- **Wrapped 07** BEHIND THE PASS / YOUR YEAR WAS MADE BY HAND / plate by plate, every evening (шеф за работой, 4 фото)
+- **Wrapped 08** GOOD COMPANY / YOUR YEAR HAD LONG TABLES / and even longer evenings
+- **Wrapped 09** WORDS FROM YOU / ★★★★★ / дословный отзыв гостя «Exceptional restaurant with top quality seafood…»
+- **Wrapped 10** WORDS FROM YOU / ★★★★★ / отзыв Беатриче «I had a wonderful time! …»
+- **Wrapped 11** FROM OUR KITCHEN / THANK YOU FOR EVERY PLATE / from the whole kitchen (шеф с десертом)
+- **Wrapped 12** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
+- **Wrapped 13** HOLIDAY EVENTS / OUR BIGGEST TABLE / 150 / GUESTS
+- **Wrapped 14** BRERA, MILANO / VIA FIORI CHIARI 32 / all of it, on one street in Brera
+- **Wrapped 15** 2026 · WRAPPED / THREE SMILES, ONE TABLE / thank you for sitting at ours
+- **Wrapped 16** 2026 · WRAPPED / SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table. / VIA FIORI CHIARI 32 · BRERA
 - **HOL-02** HOLIDAY HOURS / 24 & 25 DECEMBER — CLOSED / 31 DECEMBER & 1 JANUARY — CLOSED
 - **16** (видео 9,2 с) CHOOSE YOUR FESTIVE DATE / LUNCH OR DINNER, WE WILL KEEP A TABLE FOR YOU / 🔗 reserve your seat
 - **17** HOLIDAY EVENTS / YOUR HOLIDAY PARTY / UP TO 12 GUESTS, À LA CARTE · 13 TO 40 GUESTS, A DEDICATED AREA · 41 TO 150 GUESTS, THE WHOLE RESTAURANT

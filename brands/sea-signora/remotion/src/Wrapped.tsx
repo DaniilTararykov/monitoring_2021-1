@@ -52,12 +52,13 @@ const Intro = () => (
     <Txt top={700}><Big size={104}>You spent many evenings at Sea, Signora</Big><Sub style={{marginTop: 46}}>We kept a tally.</Sub></Txt>
   </Field>
 );
-const SMILES: [string, string][] = [['g72', '50% 22%'], ['s89', '55% 26%'], ['ev_L', 'center'], ['s99', '60% 14%'], ['g60', '75% 14%'], ['ev_M', 'center'], ['s100', '62% 14%'], ['ev_R', 'center'], ['s88', '50% 22%']];
+const SMILES: [string, string][] = [['g72', '50% 18%'], ['s89', '50% 24%'], ['ev_L', 'center'], ['s99', '50% 12%'], ['g60', '78% 12%'], ['ev_M', 'center'], ['s100', '50% 14%'], ['ev_R', 'center'], ['s88', '50% 16%']];
+// 3 × 3 grid of identical rounded squares: 320 × 340 tiles, 20 px gaps, centred between the title and the bottom safe zone
 const Smiles = () => (
   <Field blobs={[[200, 450, 700, MU, 0.55], [900, 900, 760, OR, 0.7], [300, 1550, 680, OL, 0.5]]}>
     <Tag>2026 · wrapped</Tag>
     <Txt top={305}><Big size={66}>Your year had endless smiles</Big><Sub style={{marginTop: 8, fontSize: 38}}>we stopped counting</Sub></Txt>
-    {SMILES.map(([src, pos], i) => <Pic key={i} src={src} x={40 + (i % 3) * 339} y={545 + Math.floor(i / 3) * 338} w={321} h={320} r={i % 2 ? 160 : 36} pos={pos} />)}
+    {SMILES.map(([src, pos], i) => <Pic key={i} src={src} x={40 + (i % 3) * 340} y={500 + Math.floor(i / 3) * 360} w={320} h={340} r={44} pos={pos} />)}
   </Field>
 );
 const Seven = () => (
@@ -177,13 +178,40 @@ const One = () => (
     <Mono style={{position: 'absolute', left: 0, right: 0, top: 1330, fontSize: 28, letterSpacing: 4}}>via fiori chiari 32 · brera</Mono>
   </Field>
 );
+const ChefHands = () => (
+  <Field blobs={[[200, 450, 700, OR, 0.6], [900, 900, 740, MU, 0.55], [350, 1550, 660, OL, 0.5]]}>
+    <Tag>behind the pass</Tag>
+    <Txt top={305}><Big size={66}>Your year was made by hand</Big><Sub style={{marginTop: 8, fontSize: 38}}>plate by plate, every evening</Sub></Txt>
+    <Pic src="ch15" x={40} y={500} w={320} h={520} r={44} pos="50% 30%" />
+    <Pic src="ch17" x={380} y={500} w={320} h={520} r={44} pos="50% 25%" />
+    <Pic src="ch3" x={720} y={500} w={320} h={520} r={44} pos="50% 30%" />
+    <Pic src="ch168" x={40} y={1040} w={1000} h={520} r={44} pos="50% 30%" />
+  </Field>
+);
+const ChefSmile = () => (
+  <Field blobs={[[860, 400, 720, MU, 0.55], [200, 1200, 760, OR, 0.65], [800, 1550, 600, OL, 0.5]]}>
+    <Tag>from our kitchen</Tag>
+    <Pic src="ch186" x={110} y={330} w={860} h={950} r="430px 430px 40px 40px" pos="50% 35%" />
+    <Txt top={1330}><Big size={70}>Thank you for every plate</Big><Sub style={{marginTop: 18, fontSize: 38}}>from the whole kitchen</Sub></Txt>
+  </Field>
+);
 const R1 = 'Exceptional restaurant with top quality seafood. Professional knowledgeable service within a beautifully designed atmosphere. Highly recommend, we will be back. Thank you.';
 const R2 = 'I had a wonderful time! The atmosphere is welcoming, the staff extremely kind, and not with their noses in the air, as I often see in Milan! All the first courses were delicious, it’s rare to find every first course this good. Thank you, see you soon!';
 export const WRAPPED = [
-  {id: 'WR-01p-intro', view: Intro}, {id: 'WR-02p-smiles', view: Smiles}, {id: 'WR-03p-seven', view: Seven},
-  {id: 'WR-04p-toasts', view: Toasts}, {id: 'WR-05p-colours', view: Colours}, {id: 'WR-06p-moments', view: Moments},
-  {id: 'WR-07p-long-tables', view: LongTables}, {id: 'WR-08p-words-1', view: () => <Words quote={R1} who="a guest review" />},
-  {id: 'WR-09p-words-2', view: () => <Words quote={R2} who="Beatrice" />}, {id: 'WR-10p-charms', view: Charms},
-  {id: 'WR-11p-150', view: Hundred}, {id: 'WR-12p-address', view: Address}, {id: 'WR-13p-three-smiles', view: Three},
-  {id: 'WR-14p-one-year', view: One},
+  {id: 'WR-01p-intro', view: Intro},
+  {id: 'WR-02p-smiles', view: Smiles},
+  {id: 'WR-03p-seven', view: Seven},
+  {id: 'WR-04p-toasts', view: Toasts},
+  {id: 'WR-05p-colours', view: Colours},
+  {id: 'WR-06p-moments', view: Moments},
+  {id: 'WR-07p-chef-hands', view: ChefHands},
+  {id: 'WR-08p-long-tables', view: LongTables},
+  {id: 'WR-09p-words-1', view: () => <Words quote={R1} who="a guest review" />},
+  {id: 'WR-10p-words-2', view: () => <Words quote={R2} who="Beatrice" />},
+  {id: 'WR-11p-chef-smile', view: ChefSmile},
+  {id: 'WR-12p-charms', view: Charms},
+  {id: 'WR-13p-150', view: Hundred},
+  {id: 'WR-14p-address', view: Address},
+  {id: 'WR-15p-three-smiles', view: Three},
+  {id: 'WR-16p-one-year', view: One},
 ];
