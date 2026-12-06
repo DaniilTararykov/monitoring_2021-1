@@ -65,10 +65,29 @@ const D: (S & {id: string})[] = [
   {id: 'W53-12p-on-us', photo: 'charm3', at: 'top', top: 255, h: 'A cocktail and a crab, on us', lines: ['with a bill of €130 or more', 'a collab cocktail and a charm, wrapped as a gift', {t: 'until 23 december', small: true, gap: 14}], chip: 'book a table', chipTop: 800},
   // Fri 11 — the holiday room (videos) and the weekend lunch
   {id: 'W53-13v-tree', shots: [['tree', 9.2]], at: 'right', top: 330, box: [540, 40], h: 'The tree is up', lines: ['festive evenings', 'at sea, signora']},
-  {id: 'W53-14v-full-tables', shots: [['room', 9.2]], at: 'right', top: 330, box: [520, 40], h: 'Full tables, warm lights', lines: ['december in brera']},
+  {id: 'W53-14v-full-tables', shots: [['room', 9.2]], at: 'bottom', top: 1330, h: 'Full tables, warm lights', lines: ['december in brera']},
   {id: 'W53-15p-weekend-lunch', photo: 'ph53', at: 'bottom', top: 1340, h: 'Weekend lunch', lines: ['from 12:30 to 15:30']},
+  // address stories (client 06.12 evening)
+  {id: 'W53-18p-find-us', photo: 'chand', at: 'top', top: 265, kicker: 'find us', h: 'Brera, Milano', lines: ['via fiori chiari 32']},
   // Sun 13 — holiday reminder is HOL-02; booking and the party
   {id: 'W53-16v-festive-date', shots: [['table', 9.2]], at: 'top', top: 265, h: 'Choose your festive date', lines: ['lunch or dinner, we will keep a table for you'], chip: 'reserve your seat'},
   {id: 'W53-17p-party', photo: 'ev198', at: 'bottom', top: 1105, box: [60, 60], kicker: 'holiday events', h: 'Your holiday party', lines: [{t: 'up to 12 guests, à la carte', gap: 24}, '13 to 40 guests, a dedicated area', '41 to 150 guests, the whole restaurant']},
 ];
+// address card on the client's green background (gold logo and star), same base as the holiday-hours story
+const Address: React.FC = () => (
+  <AbsoluteFill style={{background: '#08603a'}}>
+    <Img src={staticFile('photos/hol/green.png')} style={{width: '100%', height: '100%'}} />
+    <div style={{position: 'absolute', left: 100, right: 100, top: 760, textAlign: 'center'}}>
+      <div style={{...K, marginBottom: 22}}>where to find us</div>
+      <div style={{...H, fontSize: 84}}>Via Fiori Chiari 32</div>
+      <div style={{...M, fontSize: 38, marginTop: 26}}>Brera, Milano</div>
+      <div style={{...M, fontSize: 28, marginTop: 34, opacity: 0.9}}>every evening 19:00 – 00:00</div>
+      <div style={{...M, fontSize: 28, marginTop: 4, opacity: 0.9}}>weekends also 12:30 – 15:30</div>
+      <div style={{display: 'flex', justifyContent: 'center', marginTop: 52}}>
+        <div style={{background: brandPalette.orange158, borderRadius: 22, padding: '14px 30px', fontFamily: fonts.mono, fontWeight: 600, fontSize: 32, color: colors.ivory}}>🔗 book a table</div>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+export const ADDRESS = [{id: 'W53-19p-address', sec: 1, view: Address}];
 export const W53 = D.map(({id, ...p}) => ({id, sec: p.shots ? p.shots.reduce((a, s) => a + s[1], 0) : 1, view: () => <Story {...p} />}));

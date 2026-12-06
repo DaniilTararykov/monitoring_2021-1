@@ -9,8 +9,10 @@
 | Ср 09.12 | 07 видео: Panettone season | 08 видео: Panettone and cream | 09 видео: Celebrate with us 🔗 |
 | Чт 10.12 | 10 A crab on every glass | 11 Two cocktails, one special touch | 12 A cocktail and a crab, on us 🔗 |
 | Пт 11.12 | 13 видео: The tree is up | 14 видео: Full tables, warm lights | 15 Weekend lunch |
-| Сб 12.12 | Wrapped: 01 intro · 02 dishes · 03 charms · 04 45 days · 05 panettone · 06 one year | | |
-| Вс 13.12 | HOL-02 Holiday hours (зелёный) | 16 видео: Choose your festive date 🔗 | 17 Your holiday party |
+| Сб 12.12 | 18 Brera, Milano (адрес) | 16 видео: Choose your festive date 🔗 | 17 Your holiday party |
+| Вс 13.12 | HOL-02 Holiday hours (зелёный) | 19 Via Fiori Chiari 32 (карточка адреса) 🔗 | |
+
+**Sea, Signora wrapped — отдельная серия из 14 слайдов:** предлагаю выложить подряд в субботу вечером (слайды 1–7) и в воскресенье (8–14) или одним блоком.
 
 ## Текст на сторис
 - **01** WE ARE OPEN / MONDAY – FRIDAY 19:00 – 00:00 / SATURDAY – SUNDAY 12:30 – 15:30 | 19:00 – 00:00
@@ -26,19 +28,29 @@
 - **11** TWO COCKTAILS, ONE SPECIAL TOUCH / ORDER EPHYRA OR LEVANTE, EACH WITH A CRAB-SHAPED CHARM
 - **12** A COCKTAIL AND A CRAB, ON US / WITH A BILL OF €130 OR MORE / A COLLAB COCKTAIL AND A CHARM, WRAPPED AS A GIFT / UNTIL 23 DECEMBER / 🔗 book a table
 - **13** (видео 9,2 с) THE TREE IS UP / FESTIVE EVENINGS AT SEA, SIGNORA
-- **14** (видео 9,2 с) FULL TABLES, WARM LIGHTS / DECEMBER IN BRERA
+- **14** (видео 9,2 с, текст на диване внизу) FULL TABLES, WARM LIGHTS / DECEMBER IN BRERA
 - **15** WEEKEND LUNCH / FROM 12:30 TO 15:30
+- **18** (фото) FIND US / BRERA, MILANO / VIA FIORI CHIARI 32
+- **19** (зелёная карточка с золотым логотипом) WHERE TO FIND US / VIA FIORI CHIARI 32 / BRERA, MILANO / EVERY EVENING 19:00 – 00:00 / WEEKENDS ALSO 12:30 – 15:30 / 🔗 book a table
 - **Wrapped 01** 2026 · WRAPPED / YOU SPENT MANY EVENINGS AT SEA, SIGNORA / We kept a tally.
-- **Wrapped 02** YOUR YEAR IN FIVE DISHES / 1 Tomahawk Scotch beef (dry-aged for 45 days) · 2 Tagliolini, squid and chanterelles (from the sea and the woods) · 3 Octopus, pumpkin, hazelnuts and salsify (tender, sweet and nutty) · 4 Scampo and lardo di Colonnata (foie gras royale, black trumpets) · 5 Panettone (the taste of the season)
-- **Wrapped 03** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
-- **Wrapped 04** THE TOMAHAWK / DRY-AGED FOR 45 DAYS
-- **Wrapped 05** THE SWEET ENDING / PANETTONE / the taste of the season
-- **Wrapped 06** SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table. / VIA FIORI CHIARI 32 · BRERA
+- **Wrapped 02** THE RAW BAR / OYSTERS OF THE DAY / opened on the spot
+- **Wrapped 03** THE PLATEAU / ONE SIGNORA ROYALE / 8 OYSTERS / with 6 langoustines and 8 prawns (из состава в меню)
+- **Wrapped 04** THE STARTER / NUGGET, CAVIAR, SOUR CREAM / a starter you eat with your hands
+- **Wrapped 05** OSETRA & RED CAVIAR / EXTRA CAVIAR? / we can add it to each dish (из меню: «we can add an extra caviar to each dish»)
+- **Wrapped 06** THE RAW BAR / THREE TARTARES, ONE PLATE / fish and shellfish
+- **Wrapped 07** YOUR YEAR IN FIVE DISHES / 1 Cicatelli with king crab · 2 Risotto with oysters and lime · 3 Crispy lamb chop · 4 Black cod cutlet, Milanese style · 5 Tomahawk Scotch beef (dry-aged for 45 days)
+- **Wrapped 08** THE TOMAHAWK / DRY-AGED FOR 45 DAYS
+- **Wrapped 09** WHITE TRUFFLE SEASON / FROM ALBA TO BRERA / the white truffle has arrived
+- **Wrapped 10** THE NEW BAR MENU / EIGHT COCKTAILS INSPIRED BY THE SEA / Sea × Sea
+- **Wrapped 11** SEA, SIGNORA × SĖMPRE SI / YOUR YEAR HAD MANY CRAB CHARMS / ephyra & levante, until 23 december
+- **Wrapped 12** THE SWEET ENDINGS / THREE WAYS TO FINISH / Chocolate mousse, salt and olive oil · Tiramisu with wild strawberries · Peach tarte tatin with Bellini sorbet
+- **Wrapped 13** THE SWEET ENDING / PANETTONE / the taste of the season
+- **Wrapped 14** 2026 · WRAPPED / SEA, SIGNORA TURNED 1 YEAR OLD / Thank you for every table. / VIA FIORI CHIARI 32 · BRERA
 - **HOL-02** HOLIDAY HOURS / 24 & 25 DECEMBER — CLOSED / 31 DECEMBER & 1 JANUARY — CLOSED
 - **16** (видео 9,2 с) CHOOSE YOUR FESTIVE DATE / LUNCH OR DINNER, WE WILL KEEP A TABLE FOR YOU / 🔗 reserve your seat
 - **17** HOLIDAY EVENTS / YOUR HOLIDAY PARTY / UP TO 12 GUESTS, À LA CARTE · 13 TO 40 GUESTS, A DEDICATED AREA · 41 TO 150 GUESTS, THE WHOLE RESTAURANT
 
 ## Что проверить
-- **Панеттоне (07, 08):** текста из пресс-релиза у меня нет (в папках на Drive его не нашла), поэтому на экране только то, что видно в кадре: сезон и крем. Пришли пресс-релиз, добавлю факты.
+- **Панеттоне (07, 08):** видео без моей стабилизации, как снято. Текста из пресс-релиза у меня нет (в папках на Drive его не нашла), поэтому на экране только то, что видно в кадре: сезон и крем. Пришли пресс-релиз, добавлю факты.
 - **Wrapped:** без выдуманной статистики. Список из пяти блюд — редакционный выбор, не рейтинг продаж. Для настоящего Wrapped пришли данные (самое заказываемое блюдо, любимый коктейль, десерт), заменю.
 - **Бар-меню «Sea × Sea»:** названия коктейлей на экран не выношу. В меню восемь авторских коктейлей и раздел Timeless — отсюда «eight new cocktails» и «sips to try before you die».
