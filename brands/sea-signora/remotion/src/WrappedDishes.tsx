@@ -48,12 +48,14 @@ const Top = () => (
     </div>
   </Field>
 );
+// the scattered block sits lower, centred in the free area between the top and the bottom safe zones (client 06.12)
+const DY = 130;
 type Sc = [string, number, number, number, number, number, string?];
 const Scatter: React.FC<{items: Sc[]; title: string; tag: string; round?: boolean}> = ({items, title, tag, round = true}) => (
   <Field blobs={[[200, 600, 720, OR, 0.6], [900, 1100, 720, MU, 0.5], [450, 1600, 640, OL, 0.5]]}>
     <Tag>{tag}</Tag>
-    {items.map(([src, x, y, w, h, rot, pos], i) => <Pic key={i} src={src} x={x} y={y} w={w} h={h} rot={rot} r={round ? Math.min(w, h) / 2 : 40} pos={pos ?? 'center'} />)}
-    <div style={{position: 'absolute', left: 60, right: 60, top: 1130, textAlign: 'center', fontFamily: fonts.display, fontSize: 78, lineHeight: 1.04, textTransform: 'uppercase', color: MU, textWrap: 'balance'} as React.CSSProperties}>{title}</div>
+    {items.map(([src, x, y, w, h, rot, pos], i) => <Pic key={i} src={src} x={x} y={y + DY} w={w} h={h} rot={rot} r={round ? Math.min(w, h) / 2 : 40} pos={pos ?? 'center'} />)}
+    <div style={{position: 'absolute', left: 60, right: 60, top: 1130 + DY, textAlign: 'center', fontFamily: fonts.display, fontSize: 78, lineHeight: 1.04, textTransform: 'uppercase', color: MU, textWrap: 'balance'} as React.CSSProperties}>{title}</div>
   </Field>
 );
 const Oysters = () => (
