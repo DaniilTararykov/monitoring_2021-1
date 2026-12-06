@@ -4,6 +4,7 @@
 - `b.html`: black A4 (1240×1754), the template the client sent.
 - `c.html`: editorial, warm paper, Bodoni Moda (1600×2000).
 - `d.html`: Swiss index, Inter + IBM Plex Mono, 16:9 for screens (1920×1080).
+- `e.html`: gallery, warm graphite, Instrument Serif, 4:5 for phones (1080×1350); replaced `d` as the client's fourth option.
 
 `layout.js` frames every photo cell from `meta.js` (head and body boxes from segmentation) so heads are never cut; `node check.js <dir>` lists any cell where the head is cut.
 
