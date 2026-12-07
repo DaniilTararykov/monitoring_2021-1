@@ -6,13 +6,19 @@
 |---|---|---|---|
 | Пн 07.12 | 01 We are open | 02 From Alba to Brera | 03 видео: Three ways to taste it |
 | Вт 08.12 | 04 The sea, in a glass | 05 Every sip, a different sea | 06 Timeless |
-| Ср 09.12 | 07 видео: Panettone season | 08 видео: Panettone and cream | 09 видео: Celebrate with us 🔗 |
+| Ср 09.12 | CH-01 цветная плашка: Panettone, golden crust | 08 видео: Panettone and cream | 09 видео: Celebrate with us 🔗 |
 | Чт 10.12 | 10 A crab on every glass | 11 Two cocktails, one special touch | 12 A cocktail and a crab, on us 🔗 |
-| Пт 11.12 | 13 видео: The tree is up | 14 видео: Full tables, warm lights | 15 Weekend lunch |
-| Сб 12.12 | 18 Brera, Milano (адрес) | 16 видео: Choose your festive date 🔗 | 17 Your holiday party |
-| Вс 13.12 | HOL-02 Holiday hours (зелёный) | 19 Via Fiori Chiari 32 (карточка адреса) 🔗 | |
+| Пт 11.12 | 13 видео: The tree is up | 14 видео: Full tables, warm lights | CH-02 цветная плашка: Panettone, soft crumb |
+| Сб 12.12 | 18 Brera, Milano (адрес) | 15 Weekend lunch | 16 видео: Choose your festive date 🔗 |
+| Вс 13.12 | HOL-02 Holiday hours (зелёный) | 17 Your holiday party | CH-03 цветная плашка: Panettone with cream and cherries · 19 Via Fiori Chiari 32 🔗 |
 
 *Wrapped (16 слайдов) — общий итог года, не привязан к плану по дням.*
+
+## Панеттоне: цветные плашки по референсу (вместо видео с коробками)
+Макро-кадр панеттоне и по центру плашка-образец цвета (цвет — реальный средний цвет кадра, код — его hex) с подписью «Sea, Signora» и названием. Слово Pantone не используем.
+- **CH-01** SEA, SIGNORA / 8C4317 / Panettone, golden crust
+- **CH-02** SEA, SIGNORA / AD7B34 / Panettone, soft crumb
+- **CH-03** SEA, SIGNORA / A97C4F / Panettone with cream and cherries
 
 ## Текст на сторис
 - **01** WE ARE OPEN / MONDAY – FRIDAY 19:00 – 00:00 / SATURDAY – SUNDAY 12:30 – 15:30 | 19:00 – 00:00
@@ -21,7 +27,6 @@
 - **04** NEW BAR MENU / THE SEA, IN A GLASS / EIGHT NEW COCKTAILS INSPIRED BY THE SEA
 - **05** EVERY SIP, A DIFFERENT SEA / FROM TROPICAL SHORES TO OPEN WATER
 - **06** AND THE CLASSICS / TIMELESS / SIPS TO TRY BEFORE YOU DIE
-- **07** (видео 9,6 с) PANETTONE SEASON / WRAPPED FOR THE HOLIDAYS
 - **08** (видео 9,4 с) PANETTONE AND CREAM / THE SWEET END OF THE SEASON
 - **09** (видео 9,2 с) HOLIDAY EVENTS / CELEBRATE WITH US / DINNERS FOR 12 TO 150 GUESTS / 🔗 plan your event
 - **10** SEA, SIGNORA × SĖMPRE SI / A CRAB ON EVERY GLASS / EPHYRA & LEVANTE COCKTAILS, UNTIL 23 DECEMBER
