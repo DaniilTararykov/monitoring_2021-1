@@ -19,9 +19,18 @@ for k in range(4):
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
 # squares stay in one place (they don't follow him): median face position and size over the overlay span
 FX, FY, FW = np.median(arr[START:228, 0]), np.median(arr[START:228, 1]), np.median(arr[START:228, 2])
-sched = []; f = START
-for p, d in zip(photos, durs):
-    sched.append((f, f + d, p, random.choice([-1, 1]) * random.uniform(3, 9))); f += d
+# cuts on the beat of the reference sound (129 BPM, beats at 2.21 s + k*0.465 s in video time), every half beat;
+# photos run once in order (older -> younger), then repeat in a shuffled order with no photo twice in a row
+BEAT0, BEAT = 2.21, 60 / 129.2
+cuts = [t for t in np.arange(BEAT0 - 2 * BEAT, 228 / FPS, BEAT / 2) if t >= START / FPS - 0.12]
+cuts = [c for c in (int(round(t * FPS)) for t in cuts) if 228 - c >= 4] + [228]   # no 1-frame flash at the end
+order = list(photos)
+while len(order) < len(cuts) - 1:
+    extra = photos[:]; random.shuffle(extra)
+    if extra[0] == order[-1]: extra.append(extra.pop(0))
+    order += extra
+sched = [(a, b, p, random.choice([-1, 1]) * random.uniform(3, 9)) for a, b, p in zip(cuts[:-1], cuts[1:], order)]; f = cuts[-1]
+print("cuts", len(sched), [round(a / FPS, 2) for a, _, _, _ in sched])
 print("overlays end at", f / FPS)
 cache = {}
 def card_photo(path, ang, size):
