@@ -6,7 +6,7 @@ W, H, FPS = 1080, 1920, 30
 tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
 START, END_VIDEO, CARD = 55, 398, 0             # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
-REF_AUDIO, REF_OFFSET = "ref.wav", 0.9          # reference sound, shifted so his blow (8.1 s) lands on its blow (9.0 s)
+REF_AUDIO, REF_OFFSET = "music.wav", 0.0     # the song he sent, aligned to the reference and extended past its end-card hit (song_extend.py)
 n = len(photos); span = 220 - START
 durs = [span // n + (1 if k < span % n else 0) for k in range(n)]
 font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
@@ -49,7 +49,7 @@ def ig_glyph(d, cx, cy, s, col):
 def watermark(img):
     d = ImageDraw.Draw(img, "RGBA"); ig_glyph(d, W - 236, 180, 30, (255, 255, 255, 170))
     d.text((W - 210, 180), "@hausofdanik", font=font_s, fill=(255, 255, 255, 170), anchor="lm")
-import candle_flame as flame
+import candle_flame as flame; import birthday_fireworks as fireworks
 rc = cv2.VideoCapture("base.mp4")
 for _ in range(241): ok, rf = rc.read()
 flame.set_ref(cv2.cvtColor(rf, cv2.COLOR_BGR2RGB))          # flame-free frame used to erase the short real flame
@@ -60,6 +60,7 @@ last = None
 for i in range(END_VIDEO):
     ok, fr = cap.read()
     rgb = flame.apply(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).astype(np.float32), i)     # candle flame, blow-out, smoke
+    rgb = fireworks.apply(rgb, i)                                                    # fireworks behind him after the blow
     img = Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).convert("RGBA")
     for a, b, p, ang in sched:
         if a <= i < b:
