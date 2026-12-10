@@ -18,11 +18,16 @@ for k in range(4):
     col = arr[:, k]; idx = np.arange(len(col)); good = ~np.isnan(col)
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
 # squares stay in one place (they don't follow him): median face position and size over the overlay span
-FX, FY, FW = np.median(arr[59:157, 0]), np.median(arr[59:157, 1]), np.median(arr[59:157, 2])
-# photo changes land exactly where the reference video changes photos (each change has its own sound in the track):
-# reference frames 86..184 (2.87-6.13 s), shifted by REF_OFFSET (27 frames) onto this video
-REF_CUTS = [86, 91, 95, 99, 104, 108, 113, 118, 125, 132, 139, 146, 153, 160, 166, 174, 184]
-cuts = [c - int(round(REF_OFFSET * FPS)) for c in REF_CUTS]
+FX, FY, FW = np.median(arr[61:198, 0]), np.median(arr[61:198, 1]), np.median(arr[61:198, 2])
+# photo changes land on the click sounds of the reference track (high-band transients in ref.wav, video time):
+# steady clicks 2.04-5.95 s, then the fast roll 6.28-6.54 s (a new photo every frame), photos end with the roll
+CLICKS = [2.043, 2.171, 2.313, 2.470, 2.621, 2.783, 2.932, 3.068, 3.326, 3.550, 3.796, 4.029, 4.267, 4.499, 4.708, 4.955,
+          5.300, 5.628, 5.953, 6.284, 6.327, 6.362, 6.403, 6.444, 6.475, 6.502, 6.542, 6.583]
+cuts = []
+for t in CLICKS:
+    c = int(round(t * FPS))
+    if cuts and c <= cuts[-1]: c = cuts[-1] + 1
+    cuts.append(c)
 order = list(photos)
 while len(order) < len(cuts) - 1:
     extra = photos[:]; random.shuffle(extra)
