@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
-START, END_VIDEO, CARD = 55, 333, 65            # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
+START, END_VIDEO, CARD = 55, 398, 0             # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
 REF_AUDIO, REF_OFFSET = "ref.wav", 0.9          # reference sound, shifted so his blow (8.1 s) lands on its blow (9.0 s)
 n = len(photos); span = 228 - START
 durs = [span // n + (1 if k < span % n else 0) for k in range(n)]
@@ -25,9 +25,7 @@ cache = {}
 def card_photo(path, ang, size):
     key = (path, size)
     if key not in cache:
-        im = Image.open(path).convert("RGB").resize((size, size), Image.LANCZOS).convert("RGBA")
-        sh = Image.new("RGBA", (size + 80, size + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((40, 48, 40 + size, 48 + size), fill=(0, 0, 0, 110))
-        sh = sh.filter(ImageFilter.GaussianBlur(14)); sh.alpha_composite(im, (40, 40)); cache[key] = sh
+        cache[key] = Image.open(path).convert("RGB").resize((size, size), Image.LANCZOS).convert("RGBA")   # the photo only: no frame, no shadow
     return cache[key].rotate(ang, resample=Image.BICUBIC, expand=True)
 def ig_glyph(d, cx, cy, s, col):
     r = s // 2; d.rounded_rectangle((cx - r, cy - r, cx + r, cy + r), radius=int(s * 0.28), outline=col, width=max(3, s // 14))
@@ -48,7 +46,7 @@ for i in range(END_VIDEO):
             cx, cy, fw, fh = arr[i]; size = int(fw * W * 2.15)
             ph = card_photo(p, ang, size); x = int(cx * W - ph.width / 2); y = int(cy * H - ph.height / 2 - 0.02 * H)
             img.alpha_composite(ph, (x, y))
-    watermark(img); last = img.convert("RGB"); enc.stdin.write(last.tobytes())
+    last = img.convert("RGB"); enc.stdin.write(last.tobytes())
 bg = last.filter(ImageFilter.GaussianBlur(28)); bg = Image.blend(bg, Image.new("RGB", (W, H), (22, 18, 14)), 0.72)
 for j in range(CARD):
     c = bg.copy(); d = ImageDraw.Draw(c, "RGBA"); a = int(255 * min(1, j / 8))
