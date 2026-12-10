@@ -5,8 +5,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
-START, END_VIDEO, CARD = 36, 405, 60            # overlays from 1.2 s, video until 13.5 s, card 2 s
-durs = [10] * 5 + [9] * (len(photos) - 5)
+START, END_VIDEO, CARD = 55, 333, 65            # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
+REF_AUDIO, REF_OFFSET = "ref.wav", 0.9          # reference sound, shifted so his blow (8.1 s) lands on its blow (9.0 s)
+n = len(photos); span = 228 - START
+durs = [span // n + (1 if k < span % n else 0) for k in range(n)]
 font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
 font_s = ImageFont.truetype("../fonts/Inter.ttf", 24); font_s.set_variation_by_axes([14, 500])
 random.seed(7)
@@ -54,7 +56,7 @@ for j in range(CARD):
     enc.stdin.write(c.tobytes())
 enc.stdin.close(); enc.wait()
 total = (END_VIDEO + CARD) / FPS
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video.mp4", "-i", "base.mp4", "-map", "0:v", "-map", "1:a",
-                "-af", f"apad,atrim=0:{total},afade=t=out:st={END_VIDEO / FPS:.3f}:d={CARD / FPS:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video.mp4", "-ss", str(REF_OFFSET), "-i", REF_AUDIO, "-map", "0:v", "-map", "1:a",
+                "-af", f"apad,atrim=0:{total},afade=t=out:st={total - 0.5:.3f}:d=0.5", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                 "-t", f"{total:.3f}", "-movflags", "+faststart", "birthday.mp4"], check=True)
 print("done", total)
