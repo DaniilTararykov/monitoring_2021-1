@@ -34,13 +34,18 @@ def ig_glyph(d, cx, cy, s, col):
 def watermark(img):
     d = ImageDraw.Draw(img, "RGBA"); ig_glyph(d, W - 236, 180, 30, (255, 255, 255, 170))
     d.text((W - 210, 180), "@hausofdanik", font=font_s, fill=(255, 255, 255, 170), anchor="lm")
+import sys; sys.path.insert(0, "."); import candle_flame as flame
+rc = cv2.VideoCapture("base.mp4")
+for _ in range(241): ok, rf = rc.read()
+flame.set_ref(cv2.cvtColor(rf, cv2.COLOR_BGR2RGB))          # flame-free frame used to erase the short real flame
 cap = cv2.VideoCapture("base.mp4")
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "video.mp4"], stdin=subprocess.PIPE)
 last = None
 for i in range(END_VIDEO):
     ok, fr = cap.read()
-    img = Image.fromarray(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    rgb = flame.apply(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).astype(np.float32), i)     # candle flame, blow-out, smoke
+    img = Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).convert("RGBA")
     for a, b, p, ang in sched:
         if a <= i < b:
             cx, cy, fw, fh = arr[i]; size = int(fw * W * 2.15)
