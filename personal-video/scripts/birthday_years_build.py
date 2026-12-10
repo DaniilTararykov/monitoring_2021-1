@@ -34,7 +34,7 @@ def ig_glyph(d, cx, cy, s, col):
 def watermark(img):
     d = ImageDraw.Draw(img, "RGBA"); ig_glyph(d, W - 236, 180, 30, (255, 255, 255, 170))
     d.text((W - 210, 180), "@hausofdanik", font=font_s, fill=(255, 255, 255, 170), anchor="lm")
-import sys; sys.path.insert(0, "."); import candle_flame as flame
+import candle_flame as flame
 rc = cv2.VideoCapture("base.mp4")
 for _ in range(241): ok, rf = rc.read()
 flame.set_ref(cv2.cvtColor(rf, cv2.COLOR_BGR2RGB))          # flame-free frame used to erase the short real flame
@@ -48,7 +48,7 @@ for i in range(END_VIDEO):
     img = Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).convert("RGBA")
     for a, b, p, ang in sched:
         if a <= i < b:
-            cx, cy, fw, fh = arr[i]; size = int(fw * W * 2.15)
+            cx, cy, fw, fh = arr[i]; size = int(fw * W * 1.7)
             ph = card_photo(p, ang, size); x = int(cx * W - ph.width / 2); y = int(cy * H - ph.height / 2 - 0.02 * H)
             img.alpha_composite(ph, (x, y))
     last = img.convert("RGB"); enc.stdin.write(last.tobytes())

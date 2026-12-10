@@ -62,22 +62,32 @@ def apply(img, i):
         if i >= BLOW:
             p = (i - BLOW) / (OUT - BLOW)                              # blown: leans, shrinks, darkens, flickers
             lean = 6 + 30 * p + 6 * nb[k]; h *= (1 - 0.65 * p) * (1 + 0.25 * nh[k + 7]); w *= 1 - 0.3 * p; warm = p; f = 1 - p ** 1.3
+        # motion lag: the flame trails the candle's movement (lean against velocity, stretch when moving up)
+        px, py = TIP.get(i - 1, (tx, ty)); vx, vy = tx - px, ty - py
+        lean += float(np.clip(-1.3 * vx, -14, 14)); h *= float(np.clip(1 - 0.012 * vy, 0.85, 1.2))
         spr, (ox, oy) = flame_sprite(h, w, lean, warm)
         x0, y0 = int(round(tx - ox)), int(round(ty - 4 - oy))
         hh, ww = spr.shape[:2]
         if 0 <= x0 and x0 + ww < W and 0 <= y0 and y0 + hh < H:
-            a = spr[..., 3:4] / 255 * f
+            yy = np.arange(hh, dtype=np.float32)[:, None]
+            base = np.clip((oy - yy) / (0.24 * h), 0.25, 1.0)        # dim, see-through base so the wick shows
+            a = (spr[..., 3] / 255 * base * f)[..., None]
+            blue = (np.clip(1 - (oy - yy) / (0.18 * h), 0, 1) * 0.35 * (1 - warm))[..., None]
+            col = spr[..., :3] * (1 - blue) + np.array([120, 140, 230], np.float32) * blue
+            grain = rng.normal(0, 5, (hh, ww, 1)).astype(np.float32) * a
             reg = img[y0:y0 + hh, x0:x0 + ww]
-            img[y0:y0 + hh, x0:x0 + ww] = reg * (1 - a) + spr[..., :3] * a
-        # warm glow on the scene around the flame
-        gl = 0.30 * f * (1 + 0.12 * nh[k])
-        R = 170; gx0, gy0 = int(tx - R), int(ty - 26 - R)
+            comp = reg * (1 - a) + (col + grain) * a
+            bloom = cv2.GaussianBlur(col * a, (0, 0), 4.5) * 0.55     # soft lens bloom, screen-blended
+            img[y0:y0 + hh, x0:x0 + ww] = 255 - (255 - comp) * (1 - np.clip(bloom / 255, 0, 1))
+        # faint warm light on the scene around the flame
+        gl = 0.10 * f * (1 + 0.12 * nh[k])
+        R = 90; gx0, gy0 = int(tx + lean * 0.5 - R), int(ty - 22 - R)
         yy, xx = np.mgrid[0:2 * R, 0:2 * R]
-        g = np.exp(-((xx - R) ** 2 + (yy - R) ** 2) / (2 * (R * 0.38) ** 2)) * gl
+        g = np.exp(-((xx - R) ** 2 + (yy - R) ** 2) / (2 * (R * 0.32) ** 2)) * gl
         sx0, sy0 = max(0, gx0), max(0, gy0); sx1, sy1 = min(W, gx0 + 2 * R), min(H, gy0 + 2 * R)
         gg = g[sy0 - gy0:sy1 - gy0, sx0 - gx0:sx1 - gx0][..., None]
         reg = img[sy0:sy1, sx0:sx1]
-        img[sy0:sy1, sx0:sx1] = reg + (np.array([255, 160, 70]) - reg * 0.35) * gg * 0.9
+        img[sy0:sy1, sx0:sx1] = reg + (np.array([255, 170, 90]) - reg * 0.35) * gg
     # ember and smoke after the blow
     if i >= OUT - 1:
         e = i - (OUT - 1)
