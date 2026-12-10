@@ -51,21 +51,36 @@ def apply(img, i):
     """img: HxWx3 float32 RGB (0..255). returns img"""
     if i < ON or i not in TIP: return img
     tx, ty = TIP[i]
-    if 223 <= i <= 238 and REF is not None:   # (221-222: the lighter flame stays untouched, as filmed)   # erase the real flame: pixels much brighter than the same spot in a flame-free frame (240)
+    # hand-over from the real flame to ours: the real one fades out while ours fades in over 223-227 (no hard cut)
+    r = float(np.clip((i - ON + 1) / 4, 0, 1))
+    if 223 <= i <= 238 and REF is not None:   # (221-222: the lighter flame stays untouched, as filmed)
         rx, ry = TIP[240]; dx, dy = int(round(tx - rx)), int(round(ty - ry))
-        x0, y0 = int(tx) - 32, int(ty) - 72; x1, y1 = int(tx) + 62, int(ty) + 18
-        cur = img[y0:y1, x0:x1]; ref = REF[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
-        if ref.shape == cur.shape:
-            diff = cur.mean(2) - ref.mean(2)
-            m = (diff > 32).astype(np.float32)
-            m = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5)[..., None]
+        x0, y0 = int(tx) - 40, int(ty) - 80; x1, y1 = int(tx) + 64, int(ty) + 22
+        cur = img[y0:y1, x0:x1]
+        # refine the alignment of the clean frame on the chains/sweater (ignoring the bright flame pixels)
+        best = None
+        for ddy in range(-6, 7):
+            for ddx in range(-6, 7):
+                ref = REF[y0 - dy - ddy:y1 - dy - ddy, x0 - dx - ddx:x1 - dx - ddx]
+                if ref.shape != cur.shape: continue
+                keep = cur.mean(2) < 170
+                e = np.abs(cur.mean(2) - ref.mean(2))[keep].mean()
+                if best is None or e < best[0]: best = (e, ref)
+        if best is not None:
+            ref = best[1].copy()
+            m = (cur.mean(2) - ref.mean(2) > 25).astype(np.float32)
+            m = cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9), np.uint8)), (0, 0), 4.0)
+            m = np.clip(m * 1.3, 0, 1)
+            ring = (m > 0.02) & (m < 0.3)
+            if ring.sum() > 20:                                    # match brightness/colour of the patch to its surroundings
+                ref += (cur[ring].mean(0) - ref[ring].mean(0)) * 0.8
+            m = (m * r)[..., None]
             img[y0:y1, x0:x1] = cur * (1 - m) + ref * m
     tx, ty = wick(i)                          # our flame, ember and smoke sit exactly on the real wick
     if i < OUT:
         k = i - ON; f = 1.0
         h = 46 * (1 + 0.07 * nh[k]); w = 7.2 * (1 + 0.05 * ns[k]); lean = 2.5 * nb[k]; warm = 0.0
-        if k == 0: h *= 1.1; lean -= 8                             # 223: the real flame flares up and to the left
-        if k == 1: lean -= 3
+        if k < 4: h *= (1.32, 1.2, 1.1, 1.04)[k]; w *= (1.45, 1.3, 1.15, 1.05)[k]; lean -= (8, 4, 2, 0)[k]   # catching: bigger, then settles
         if i >= BLOW:
             p = (i - BLOW) / (OUT - BLOW)                              # blown: leans, shrinks, darkens, flickers
             lean = 6 + 30 * p + 6 * nb[k]; h *= (1 - 0.65 * p) * (1 + 0.25 * nh[k + 7]); w *= 1 - 0.3 * p; warm = p; f = 1 - p ** 1.3
