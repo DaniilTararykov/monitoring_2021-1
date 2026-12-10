@@ -18,10 +18,11 @@ for k in range(4):
     col = arr[:, k]; idx = np.arange(len(col)); good = ~np.isnan(col)
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
 # squares stay in one place (they don't follow him): median face position and size over the overlay span
-FX, FY, FW = np.median(arr[START:220, 0]), np.median(arr[START:220, 1]), np.median(arr[START:220, 2])
-# cuts land on every hit of the reference sound, fast rolls included (onsets detected in ref.wav, see hits.json;
-# a photo stays at least 2 frames); photos run once in order (older -> younger), then repeat shuffled, never twice in a row
-cuts = [c for c in json.load(open("hits.json")) if START - 4 <= c and 220 - c >= 2] + [220]
+FX, FY, FW = np.median(arr[59:157, 0]), np.median(arr[59:157, 1]), np.median(arr[59:157, 2])
+# photo changes land exactly where the reference video changes photos (each change has its own sound in the track):
+# reference frames 86..184 (2.87-6.13 s), shifted by REF_OFFSET (27 frames) onto this video
+REF_CUTS = [86, 91, 95, 99, 104, 108, 113, 118, 125, 132, 139, 146, 153, 160, 166, 174, 184]
+cuts = [c - int(round(REF_OFFSET * FPS)) for c in REF_CUTS]
 order = list(photos)
 while len(order) < len(cuts) - 1:
     extra = photos[:]; random.shuffle(extra)

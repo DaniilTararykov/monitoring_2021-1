@@ -54,28 +54,25 @@ def apply(img, i):
     # hand-over from the real flame to ours: the real one fades out while ours fades in over 223-227 (no hard cut)
     r = float(np.clip((i - ON + 1) / 4, 0, 1))
     if 223 <= i <= 238 and REF is not None:   # (221-222: the lighter flame stays untouched, as filmed)
+        # find the real flame: compare with the flame-free frame aligned on the CANDLE (so the candle cancels out),
+        # then fill those pixels from the current frame's own surroundings (inpaint) - no pasted patch, no second candle
         rx, ry = TIP[240]; dx, dy = int(round(tx - rx)), int(round(ty - ry))
         x0, y0 = int(tx) - 40, int(ty) - 80; x1, y1 = int(tx) + 64, int(ty) + 22
-        cur = img[y0:y1, x0:x1]
-        # refine the alignment of the clean frame on the chains/sweater (ignoring the bright flame pixels)
-        best = None
-        for ddy in range(-6, 7):
-            for ddx in range(-6, 7):
-                ref = REF[y0 - dy - ddy:y1 - dy - ddy, x0 - dx - ddx:x1 - dx - ddx]
-                if ref.shape != cur.shape: continue
-                keep = cur.mean(2) < 170
-                e = np.abs(cur.mean(2) - ref.mean(2))[keep].mean()
-                if best is None or e < best[0]: best = (e, ref)
-        if best is not None:
-            ref = best[1].copy()
-            m = (cur.mean(2) - ref.mean(2) > 25).astype(np.float32)
-            m = cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9), np.uint8)), (0, 0), 4.0)
-            m = np.clip(m * 1.3, 0, 1)
-            ring = (m > 0.02) & (m < 0.3)
-            if ring.sum() > 20:                                    # match brightness/colour of the patch to its surroundings
-                ref += (cur[ring].mean(0) - ref[ring].mean(0)) * 0.8
-            m = (m * r)[..., None]
-            img[y0:y1, x0:x1] = cur * (1 - m) + ref * m
+        cur = img[y0:y1, x0:x1]; ref = REF[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
+        if ref.shape == cur.shape:
+            lum = cur.mean(2)
+            core = ((lum - ref.mean(2) > 40) & (lum > 205)).astype(np.uint8)       # the flame itself: much brighter than the clean frame
+            n, lab, st, cen = cv2.connectedComponentsWithStats(core)
+            wx, wy = tx + 6 - x0, ty - 8 - y0                                     # real wick inside the window
+            keep = [j for j in range(1, n) if st[j][4] >= 8 and np.hypot(cen[j][0] - wx, cen[j][1] - wy) < 40]
+            m = np.isin(lab, keep).astype(np.uint8)
+            m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))  # + its glow halo
+            # fill with the clean frame aligned on the candle (the flame sat on the candle top), matched in brightness
+            ring = (cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0) & (m == 0)
+            fill = ref.copy()
+            if ring.sum() > 10: fill += (cur[ring].mean(0) - ref[ring].mean(0)) * 0.7
+            mm = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2.0) * r)[..., None]
+            img[y0:y1, x0:x1] = cur * (1 - mm) + fill * mm
     tx, ty = wick(i)                          # our flame, ember and smoke sit exactly on the real wick
     if i < OUT:
         k = i - ON; f = 1.0
