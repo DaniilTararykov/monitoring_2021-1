@@ -17,6 +17,8 @@ arr = np.array([[np.nan if v is None else v for v in t[1:]] for t in tr], float)
 for k in range(4):
     col = arr[:, k]; idx = np.arange(len(col)); good = ~np.isnan(col)
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
+# squares stay in one place (they don't follow him): median face position and size over the overlay span
+FX, FY, FW = np.median(arr[START:228, 0]), np.median(arr[START:228, 1]), np.median(arr[START:228, 2])
 sched = []; f = START
 for p, d in zip(photos, durs):
     sched.append((f, f + d, p, random.choice([-1, 1]) * random.uniform(3, 9))); f += d
@@ -48,7 +50,7 @@ for i in range(END_VIDEO):
     img = Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8)).convert("RGBA")
     for a, b, p, ang in sched:
         if a <= i < b:
-            cx, cy, fw, fh = arr[i]; size = int(fw * W * 1.7)
+            cx, cy, fw = FX, FY, FW; size = int(fw * W * 1.7)
             ph = card_photo(p, ang, size); x = int(cx * W - ph.width / 2); y = int(cy * H - ph.height / 2 - 0.02 * H)
             img.alpha_composite(ph, (x, y))
     last = img.convert("RGB"); enc.stdin.write(last.tobytes())
