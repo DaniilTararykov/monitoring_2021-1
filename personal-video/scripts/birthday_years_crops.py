@@ -1,0 +1,17 @@
+import json
+from PIL import Image
+F=json.load(open('faces.json'))
+seq=[('z_now1.jpg',0),('z_now3.jpg',0),('z_now2.jpg',0),('scanC-1.jpg',0),('scanC-2.jpg',0),('scanB-5.jpg',0),('scanB-4.jpg',0),
+     ('fotoprinol-02.jpg',0),('p2017.jpg',0),('fotoprinol-07.jpg',(0.52,0.31,0.06)),('fotoprinol-05.jpg',(0.60,0.39,0.09)),
+     ('scanA-7.jpg',(0.455,0.23,0.075)),('scanA-8.jpg',(0.545,0.33,0.05)),('scanA-4.jpg','lowest'),('scanA-6.jpg','leftmost'),('scanA-3.jpg',0),
+     ('s7976.jpg',0),('scanA-1.jpg',(0.17,0.66,0.12)),('scanA-2.jpg',(0.49,0.425,0.14))]
+for i,(f,sel) in enumerate(seq):
+    im=Image.open('hq/'+f).convert('RGB'); W,H=im.size
+    if isinstance(sel,tuple): cx,cy,fw=sel
+    else:
+        b=F[f]
+        x0,y0,x1,y1 = max(b,key=lambda q:q[1]) if sel=='lowest' else min(b,key=lambda q:q[0]) if sel=='leftmost' else b[0]
+        cx,cy,fw=(x0+x1)/2,(y0+y1)/2,(x1-x0)
+    side=min(fw*W*2.7, W, H); cxp, cyp = cx*W, cy*H + 0.10*side
+    l=max(0,min(W-side,cxp-side/2)); t=max(0,min(H-side,cyp-side/2))
+    im.crop((int(l),int(t),int(l+side),int(t+side))).resize((620,620),Image.LANCZOS).save(f'crops/{i:02d}_{f}',quality=93)

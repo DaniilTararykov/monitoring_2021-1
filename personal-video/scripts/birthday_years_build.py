@@ -1,0 +1,60 @@
+# "Back through the years" birthday edit: childhood photos pop over the face while he lights the candle,
+# then the real moment (blowing it out), then a dark end card with the Instagram handle.
+import json, glob, subprocess, numpy as np, cv2, random
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+W, H, FPS = 1080, 1920, 30
+tr = json.load(open("track.json"))
+photos = sorted(glob.glob("crops/*.jpg"))
+START, END_VIDEO, CARD = 36, 405, 60            # overlays from 1.2 s, video until 13.5 s, card 2 s
+durs = [12, 12, 11] + [10] * (len(photos) - 3)
+font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
+font_s = ImageFont.truetype("../fonts/Inter.ttf", 24); font_s.set_variation_by_axes([14, 500])
+random.seed(7)
+# face track, smoothed and filled
+arr = np.array([[np.nan if v is None else v for v in t[1:]] for t in tr], float)
+for k in range(4):
+    col = arr[:, k]; idx = np.arange(len(col)); good = ~np.isnan(col)
+    col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
+sched = []; f = START
+for p, d in zip(photos, durs):
+    sched.append((f, f + d, p, random.choice([-1, 1]) * random.uniform(3, 9))); f += d
+print("overlays end at", f / FPS)
+cache = {}
+def card_photo(path, ang, size):
+    key = (path, size)
+    if key not in cache:
+        im = Image.open(path).convert("RGB").resize((size, size), Image.LANCZOS).convert("RGBA")
+        sh = Image.new("RGBA", (size + 80, size + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((40, 48, 40 + size, 48 + size), fill=(0, 0, 0, 110))
+        sh = sh.filter(ImageFilter.GaussianBlur(14)); sh.alpha_composite(im, (40, 40)); cache[key] = sh
+    return cache[key].rotate(ang, resample=Image.BICUBIC, expand=True)
+def ig_glyph(d, cx, cy, s, col):
+    r = s // 2; d.rounded_rectangle((cx - r, cy - r, cx + r, cy + r), radius=int(s * 0.28), outline=col, width=max(3, s // 14))
+    d.ellipse((cx - s * 0.23, cy - s * 0.23, cx + s * 0.23, cy + s * 0.23), outline=col, width=max(3, s // 14))
+    d.ellipse((cx + s * 0.25 - 4, cy - s * 0.30 - 4, cx + s * 0.25 + 4, cy - s * 0.30 + 4), fill=col)
+def watermark(img):
+    d = ImageDraw.Draw(img, "RGBA"); ig_glyph(d, W - 236, 180, 30, (255, 255, 255, 170))
+    d.text((W - 210, 180), "@hausofdanik", font=font_s, fill=(255, 255, 255, 170), anchor="lm")
+cap = cv2.VideoCapture("base.mp4")
+enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                        "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "video.mp4"], stdin=subprocess.PIPE)
+last = None
+for i in range(END_VIDEO):
+    ok, fr = cap.read()
+    img = Image.fromarray(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    for a, b, p, ang in sched:
+        if a <= i < b:
+            cx, cy, fw, fh = arr[i]; size = int(fw * W * 2.15)
+            ph = card_photo(p, ang, size); x = int(cx * W - ph.width / 2); y = int(cy * H - ph.height / 2 - 0.02 * H)
+            img.alpha_composite(ph, (x, y))
+    watermark(img); last = img.convert("RGB"); enc.stdin.write(last.tobytes())
+bg = last.filter(ImageFilter.GaussianBlur(28)); bg = Image.blend(bg, Image.new("RGB", (W, H), (22, 18, 14)), 0.72)
+for j in range(CARD):
+    c = bg.copy(); d = ImageDraw.Draw(c, "RGBA"); a = int(255 * min(1, j / 8))
+    ig_glyph(d, W // 2, H // 2 - 40, 84, (255, 255, 255, a)); d.text((W // 2, H // 2 + 50), "@hausofdanik", font=font, fill=(255, 255, 255, a), anchor="mm")
+    enc.stdin.write(c.tobytes())
+enc.stdin.close(); enc.wait()
+total = (END_VIDEO + CARD) / FPS
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "video.mp4", "-i", "base.mp4", "-map", "0:v", "-map", "1:a",
+                "-af", f"apad,atrim=0:{total},afade=t=out:st={END_VIDEO / FPS:.3f}:d={CARD / FPS:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+                "-t", f"{total:.3f}", "-movflags", "+faststart", "birthday.mp4"], check=True)
+print("done", total)
