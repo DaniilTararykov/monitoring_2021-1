@@ -7,7 +7,7 @@ tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
 START, END_VIDEO, CARD = 55, 398, 0             # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
 REF_AUDIO, REF_OFFSET = "ref.wav", 0.9          # reference sound, shifted so his blow (8.1 s) lands on its blow (9.0 s)
-n = len(photos); span = 228 - START
+n = len(photos); span = 220 - START
 durs = [span // n + (1 if k < span % n else 0) for k in range(n)]
 font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
 font_s = ImageFont.truetype("../fonts/Inter.ttf", 24); font_s.set_variation_by_axes([14, 500])
@@ -18,12 +18,12 @@ for k in range(4):
     col = arr[:, k]; idx = np.arange(len(col)); good = ~np.isnan(col)
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
 # squares stay in one place (they don't follow him): median face position and size over the overlay span
-FX, FY, FW = np.median(arr[START:228, 0]), np.median(arr[START:228, 1]), np.median(arr[START:228, 2])
+FX, FY, FW = np.median(arr[START:220, 0]), np.median(arr[START:220, 1]), np.median(arr[START:220, 2])
 # cuts on the beat of the reference sound (129 BPM, beats at 2.21 s + k*0.465 s in video time), every half beat;
 # photos run once in order (older -> younger), then repeat in a shuffled order with no photo twice in a row
 BEAT0, BEAT = 2.21, 60 / 129.2
-cuts = [t for t in np.arange(BEAT0 - 2 * BEAT, 228 / FPS, BEAT / 2) if t >= START / FPS - 0.12]
-cuts = [c for c in (int(round(t * FPS)) for t in cuts) if 228 - c >= 4] + [228]   # no 1-frame flash at the end
+cuts = [t for t in np.arange(BEAT0 - 2 * BEAT, 220 / FPS, BEAT / 2) if t >= START / FPS - 0.12]
+cuts = [c for c in (int(round(t * FPS)) for t in cuts) if 220 - c >= 4] + [220]   # no 1-frame flash at the end
 order = list(photos)
 while len(order) < len(cuts) - 1:
     extra = photos[:]; random.shuffle(extra)
