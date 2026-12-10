@@ -6,7 +6,7 @@ W, H, FPS = 1080, 1920, 30
 tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
 START, END_VIDEO, CARD = 36, 405, 60            # overlays from 1.2 s, video until 13.5 s, card 2 s
-durs = [12, 12, 11] + [10] * (len(photos) - 3)
+durs = [10] * 5 + [9] * (len(photos) - 5)
 font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
 font_s = ImageFont.truetype("../fonts/Inter.ttf", 24); font_s.set_variation_by_axes([14, 500])
 random.seed(7)
