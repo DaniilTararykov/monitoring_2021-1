@@ -7,7 +7,12 @@ arrx = np.array([tips[k][0] for k in ks], float); arry = np.array([tips[k][1] fo
 k3 = np.ones(3) / 3
 arrx = np.convolve(np.pad(arrx, 1, mode="edge"), k3, "valid"); arry = np.convolve(np.pad(arry, 1, mode="edge"), k3, "valid")
 TIP = {k: (arrx[j], arry[j]) for j, k in enumerate(ks)}
-ON, BLOW, OUT = 221, 249, 256          # lit, starts blowing, flame gone
+ON, BLOW, OUT = 223, 249, 256          # lit (the real flame catches at 223), starts blowing, flame gone
+# the tracked point sits ~6 px left of and ~8 px below the real wick (measured on the white candle top, frames 234-262);
+# 247-250 add the lag of the fast upward move (motion blur)
+WICK_DY = {247: -3, 248: -7, 249: -7, 250: -5, 251: -1}
+def wick(i):
+    tx, ty = TIP[i]; return tx + 6, ty - 8 + WICK_DY.get(i, 0)
 rng = np.random.default_rng(3)
 def smooth_noise(n, s):
     x = rng.normal(0, 1, n + 40); x = np.convolve(x, np.ones(s) / s, "same"); return x[20:20 + n] / (x.std() + 1e-6)
@@ -46,7 +51,7 @@ def apply(img, i):
     """img: HxWx3 float32 RGB (0..255). returns img"""
     if i < ON or i not in TIP: return img
     tx, ty = TIP[i]
-    if 219 <= i <= 238 and REF is not None:   # erase the real flame: pixels much brighter than the same spot in a flame-free frame (240)
+    if 223 <= i <= 238 and REF is not None:   # (221-222: the lighter flame stays untouched, as filmed)   # erase the real flame: pixels much brighter than the same spot in a flame-free frame (240)
         rx, ry = TIP[240]; dx, dy = int(round(tx - rx)), int(round(ty - ry))
         x0, y0 = int(tx) - 32, int(ty) - 72; x1, y1 = int(tx) + 62, int(ty) + 18
         cur = img[y0:y1, x0:x1]; ref = REF[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
@@ -55,18 +60,20 @@ def apply(img, i):
             m = (diff > 32).astype(np.float32)
             m = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5)[..., None]
             img[y0:y1, x0:x1] = cur * (1 - m) + ref * m
+    tx, ty = wick(i)                          # our flame, ember and smoke sit exactly on the real wick
     if i < OUT:
         k = i - ON; f = 1.0
         h = 46 * (1 + 0.07 * nh[k]); w = 7.2 * (1 + 0.05 * ns[k]); lean = 2.5 * nb[k]; warm = 0.0
-        if k < 4: f = (k + 1) / 4; h *= 0.55 + 0.45 * f              # catches from the lighter
+        if k == 0: h *= 1.1; lean -= 8                             # 223: the real flame flares up and to the left
+        if k == 1: lean -= 3
         if i >= BLOW:
             p = (i - BLOW) / (OUT - BLOW)                              # blown: leans, shrinks, darkens, flickers
             lean = 6 + 30 * p + 6 * nb[k]; h *= (1 - 0.65 * p) * (1 + 0.25 * nh[k + 7]); w *= 1 - 0.3 * p; warm = p; f = 1 - p ** 1.3
         # motion lag: the flame trails the candle's movement (lean against velocity, stretch when moving up)
-        px, py = TIP.get(i - 1, (tx, ty)); vx, vy = tx - px, ty - py
+        px, py = wick(i - 1) if i - 1 in TIP else (tx, ty); vx, vy = tx - px, ty - py
         lean += float(np.clip(-1.3 * vx, -14, 14)); h *= float(np.clip(1 - 0.012 * vy, 0.85, 1.2))
         spr, (ox, oy) = flame_sprite(h, w, lean, warm)
-        x0, y0 = int(round(tx - ox)), int(round(ty - 4 - oy))
+        x0, y0 = int(round(tx - ox)), int(round(ty - 1 - oy))
         hh, ww = spr.shape[:2]
         if 0 <= x0 and x0 + ww < W and 0 <= y0 and y0 + hh < H:
             yy = np.arange(hh, dtype=np.float32)[:, None]
