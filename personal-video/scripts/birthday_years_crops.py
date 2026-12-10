@@ -2,7 +2,7 @@ import json
 from PIL import Image
 F=json.load(open('faces.json'))
 seq=[('n1_party.jpg',0),('n3_beach.jpg',0),('n4_boat.jpg',0),('n5_grad.jpg',0),
-     ('scanC-1.jpg',0),('scanB-5.jpg',0),('fotoprinol-02.jpg',0),('p2017.jpg',0),('fotoprinol-07.jpg',(0.52,0.31,0.06)),
+     ('scanB-5.jpg',0),('fotoprinol-02.jpg',0),('p2017.jpg',0),('fotoprinol-07.jpg',(0.52,0.31,0.06)),
      ('fotoprinol-05.jpg',(0.60,0.39,0.09)),('scanA-7.jpg',(0.455,0.23,0.075)),('scanA-8.jpg',(0.545,0.33,0.05)),('scanA-4.jpg','lowest'),
      ('scanA-6.jpg','leftmost'),('scanA-3.jpg',0,2.0,0.06,-0.04),('s7976.jpg',0,2.1,0,0.08),('scanA-2.jpg',(0.49,0.425,0.14))]
 for i,item in enumerate(seq):
