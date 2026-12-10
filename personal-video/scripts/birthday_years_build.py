@@ -6,7 +6,7 @@ W, H, FPS = 1080, 1920, 30
 tr = json.load(open("track.json"))
 photos = sorted(glob.glob("crops/*.jpg"))
 START, END_VIDEO, CARD = 55, 398, 0             # overlays from 1.85 s, video until 12 s, card 1.33 s (cut to the trend sound)
-REF_AUDIO, REF_OFFSET = "music.wav", 0.0     # reference sound, then the ending of his song instead of the end-card sound (song_extend.py)
+REF_AUDIO, REF_OFFSET = "music.wav", 0.0     # reference sound, then the continuation of his song instead of the end-card sound (song_extend.py)
 n = len(photos); span = 220 - START
 durs = [span // n + (1 if k < span % n else 0) for k in range(n)]
 font = ImageFont.truetype("../fonts/Inter.ttf", 30); font.set_variation_by_axes([14, 500])
