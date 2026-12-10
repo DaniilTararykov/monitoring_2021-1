@@ -19,11 +19,9 @@ for k in range(4):
     col[~good] = np.interp(idx[~good], idx[good], col[good]); arr[:, k] = np.convolve(np.pad(col, 4, mode="edge"), np.ones(9) / 9, "valid")
 # squares stay in one place (they don't follow him): median face position and size over the overlay span
 FX, FY, FW = np.median(arr[START:220, 0]), np.median(arr[START:220, 1]), np.median(arr[START:220, 2])
-# cuts on the beat of the reference sound (129 BPM, beats at 2.21 s + k*0.465 s in video time), every half beat;
-# photos run once in order (older -> younger), then repeat in a shuffled order with no photo twice in a row
-BEAT0, BEAT = 2.21, 60 / 129.2
-cuts = [t for t in np.arange(BEAT0 - 2 * BEAT, 220 / FPS, BEAT / 2) if t >= START / FPS - 0.12]
-cuts = [c for c in (int(round(t * FPS)) for t in cuts) if 220 - c >= 4] + [220]   # no 1-frame flash at the end
+# cuts land on every hit of the reference sound, fast rolls included (onsets detected in ref.wav, see hits.json;
+# a photo stays at least 2 frames); photos run once in order (older -> younger), then repeat shuffled, never twice in a row
+cuts = [c for c in json.load(open("hits.json")) if START - 4 <= c and 220 - c >= 2] + [220]
 order = list(photos)
 while len(order) < len(cuts) - 1:
     extra = photos[:]; random.shuffle(extra)
