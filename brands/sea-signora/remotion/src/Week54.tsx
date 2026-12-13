@@ -17,6 +17,11 @@ const D: (S & {id: string})[] = [
   {id: 'W54-07p-tartare', photo: 'n_tartmacro', at: 'bottom', top: 1330, kicker: 'from the new menu', h: 'Fish tartare', lines: ['with tosazu']},
   {id: 'W54-08p-table', photo: 'n_tartplate', at: 'bottom', top: 1290, h: 'A table for tonight?', lines: ['we are open from 19:00'], chip: 'book a table', chipTop: 1460},
   {id: 'W54-09p-panettone', photo: 'n_news2', at: 'bottom', top: 1360, kicker: 'panettone season', h: 'Panettone', lines: ['with cream and cherries']},
+  // Panettone series «three steps» (client folder, 13.12): intro photo + three real clips, text in the dark free zones
+  {id: 'W54-P1p-three-steps', photo: 'n_pan3192', at: 'top', top: 255, kicker: 'panettone season', h: 'Panettone, in three steps', lines: ['a slice, the cream, a cherry']},
+  {id: 'W54-P2v-slice', shots: [['n_pan_slice', 9.5]], at: 'top', top: 255, kicker: 'step one', h: 'A slice', lines: ['from the stand'], dark: 0.88},
+  {id: 'W54-P3v-cream', shots: [['n_pan_cream', 9.5]], at: 'bottom', top: 1370, kicker: 'step two', h: 'The cream', lines: ['pour it slowly'], dark: 0.95},
+  {id: 'W54-P4v-cherry', shots: [['n_pan_cherry', 9.5]], at: 'bottom', top: 1370, kicker: 'step three', h: 'A cherry', lines: ['and a sip of espresso'], dark: 0.95},
   // Thu 17 — events
   {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 12 guests, à la carte', gap: 22}, '13 to 40 guests, a dedicated area', '41 to 150, the whole restaurant', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], dark: 0.95},
   {id: 'W54-11p-cheers', photo: 'n_news1', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
