@@ -18,7 +18,7 @@ const D: (S & {id: string})[] = [
   {id: 'W54-08p-table', photo: 'n_tartplate', at: 'bottom', top: 1290, h: 'A table for tonight?', lines: ['we are open from 19:00'], chip: 'book a table', chipTop: 1460},
   {id: 'W54-09p-panettone', photo: 'n_news2', at: 'bottom', top: 1360, kicker: 'panettone season', h: 'Panettone', lines: ['with cream and cherries']},
   // Thu 17 — events
-  {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 12 guests, à la carte', gap: 22}, '13 to 40 guests, a dedicated area', '41 to 150, the whole restaurant', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], chip: 'plan your event', chipTop: 1450, dark: 0.95},
+  {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 12 guests, à la carte', gap: 22}, '13 to 40 guests, a dedicated area', '41 to 150, the whole restaurant', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], dark: 0.95},
   {id: 'W54-11p-cheers', photo: 'n_news1', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
   // Fri 18
   {id: 'W54-12p-truffle', photo: 'n_truf1', at: 'bottom', top: 1340, kicker: 'truffle season', h: 'Ask for the truffle', lines: ['dishes of the day']},
