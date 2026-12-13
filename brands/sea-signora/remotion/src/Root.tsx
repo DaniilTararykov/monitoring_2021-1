@@ -72,6 +72,7 @@ import {W50} from './Week50';
 import {W51} from './Week51';
 import {W52} from './Week52';
 import {W53, ADDRESS} from './Week53';
+import {W54} from './Week54';
 import {WRAPPED} from './Wrapped';
 import {CHIPS} from './ColourChip';
 import {WRAPPED_DISHES} from './WrappedDishes';
@@ -105,6 +106,7 @@ export const RemotionRoot: React.FC = () => (
     {W51.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {W52.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {W53.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
+    {W54.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {ADDRESS.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {CLIENT_CLIPS.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {WEEK_FRESH2.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={1} fps={30} width={1080} height={1920} />)}
