@@ -8,29 +8,26 @@ const D: (S & {id: string})[] = [
   // Mon 14
   {id: 'W54-01p-new-menu', photo: 'n_hamamacro', at: 'bottom', top: 1330, kicker: 'new menu', h: 'The new menu', lines: ['is on the table', {t: 'tonight from 19:00', small: true, gap: 14}]},
   {id: 'W54-02v-catch', shots: [['n_catch', 10]], at: 'bottom', top: 1330, kicker: 'catch of the day', h: 'Fresh from the sea', lines: ['sea bream, sea bass, turbot'], dark: 0.95},
-  {id: 'W54-03p-open', photo: 'n_int2', at: 'bottom', top: 1260, h: 'Open tonight', lines: [{t: 'monday – friday', small: true, gap: 24}, '19:00 – 00:00', {t: 'via fiori chiari 32, brera', small: true, gap: 18}]},
+  {id: 'W54-03p-open', photo: 'n_tray82', at: 'bottom', top: 1290, h: 'Open tonight', lines: [{t: 'monday – friday', small: true, gap: 24}, '19:00 – 00:00', {t: 'via fiori chiari 32, brera', small: true, gap: 18}]},
   // Tue 15
   {id: 'W54-04p-amberjack', photo: 'n_hamaplate', at: 'bottom', top: 1330, kicker: 'new on the menu', h: 'Amberjack', lines: ['persimmon and aguachile']},
   {id: 'W54-05v-bar', shots: [['n_bar', 9.6]], at: 'top', top: 252, h: 'Cocktails at the bar', dark: 0.9},
-  {id: 'W54-06p-bar-stools', photo: 'n_int16', at: 'bottom', top: 1340, h: 'Start at the bar', lines: ['then stay for dinner']},
+  {id: 'W54-06p-octopus', photo: 'n_octo', at: 'bottom', top: 1330, kicker: 'from the new menu', h: 'Grilled octopus', lines: ['pumpkin cream, hazelnut sauce']},
   // Wed 16
   {id: 'W54-07p-tartare', photo: 'n_tartmacro', at: 'bottom', top: 1330, kicker: 'from the new menu', h: 'Fish tartare', lines: ['with tosazu']},
   {id: 'W54-08p-table', photo: 'n_tartplate', at: 'bottom', top: 1290, h: 'A table for tonight?', lines: ['we are open from 19:00'], chip: 'book a table', chipTop: 1460},
   {id: 'W54-09p-panettone', photo: 'n_news2', at: 'bottom', top: 1360, kicker: 'panettone season', h: 'Panettone', lines: ['with cream and cherries']},
   // Thu 17 — events
-  {id: 'W54-10p-team', photo: 'n_int12', at: 'top', top: 255, kicker: 'holiday events', h: 'Dinner with your team', lines: ['up to 12 guests, à la carte'], dark: 0.92},
-  {id: 'W54-11p-group', photo: 'n_int11', at: 'bottom', top: 1330, h: 'Groups of 13 to 40', lines: ['a dedicated area', 'set menu, three options to choose']},
-  {id: 'W54-12p-whole', photo: 'n_int3', at: 'top', top: 255, h: 'Up to 150 guests', lines: ['the whole restaurant, every detail yours', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], chip: 'plan your event', chipTop: 1440, dark: 0.92},
+  {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 12 guests, à la carte', gap: 22}, '13 to 40 guests, a dedicated area', '41 to 150, the whole restaurant', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], chip: 'plan your event', chipTop: 1450, dark: 0.95},
+  {id: 'W54-11p-cheers', photo: 'n_news1', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
   // Fri 18
-  {id: 'W54-13p-cheers', photo: 'n_news1', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
-  {id: 'W54-14p-truffle', photo: 'n_truf1', at: 'bottom', top: 1340, kicker: 'truffle season', h: 'Ask for the truffle', lines: ['dishes of the day']},
-  {id: 'W54-15v-friday', shots: [['n_room', 9.3]], at: 'top', top: 255, h: 'Friday in Brera', lines: ['dinner from 19:00 to midnight'], chip: 'save your seat', chipTop: 1450},
+  {id: 'W54-12p-truffle', photo: 'n_truf1', at: 'bottom', top: 1340, kicker: 'truffle season', h: 'Ask for the truffle', lines: ['dishes of the day']},
+  {id: 'W54-13p-cocktails', photo: 'n_tray83', at: 'bottom', top: 1440, h: 'Friday night, cocktails', lines: ['from 19:00 to midnight']},
   // Sat 19
-  {id: 'W54-16p-lunch', photo: 'n_int9', at: 'bottom', top: 1300, h: 'Saturday lunch', lines: ['from 12:30 to 15:30', {t: 'dinner 19:00 – 00:00', small: true, gap: 14}]},
-  {id: 'W54-17p-wine', photo: 'n_int14', at: 'top', top: 255, kicker: 'the wine wall', h: 'A bottle for every table', lines: ['ask us for a pairing'], dark: 0.9},
-  {id: 'W54-18p-nuggets', photo: 'n_int13', at: 'bottom', top: 1380, kicker: 'new on the menu', h: '6 nuggets', lines: ['with 30 g of caviar', 'and sour cream']},
+  {id: 'W54-14p-lunch', photo: 'n_bowl15', at: 'bottom', top: 1330, h: 'Saturday lunch', lines: ['from 12:30 to 15:30', {t: 'dinner 19:00 – 00:00', small: true, gap: 14}]},
+  {id: 'W54-15p-saturday-night', photo: 'n_news5', at: 'bottom', top: 1340, h: 'Saturday night', lines: ['dinner until midnight']},
   // Sun 20
-  {id: 'W54-19p-sunday', photo: 'n_int5', at: 'bottom', top: 1330, h: 'Sunday, slowly', lines: ['lunch from 12:30', 'dinner until midnight']},
-  {id: 'W54-20p-find-us', photo: 'n_int10', at: 'bottom', top: 1250, kicker: 'find us', h: 'Via Fiori Chiari 32', lines: ['brera, milano', {t: '+39 373 874 7802', gap: 18}]},
+  {id: 'W54-16p-sunday', photo: 'n_p24', at: 'top', top: 255, box: [70, 70], h: 'Sunday, slowly', lines: ['lunch from 12:30', 'dinner until midnight'], chip: 'save your seat', chipTop: 560},
+  {id: 'W54-17p-find-us', photo: 'n_news6', at: 'bottom', top: 1290, kicker: 'find us', h: 'Via Fiori Chiari 32', lines: ['brera, milano', {t: '+39 373 874 7802', gap: 18}]},
 ];
 export const W54 = D.map(({id, ...p}) => ({id, sec: p.shots ? p.shots.reduce((a, s) => a + s[1], 0) : 1, view: () => <Story {...p} />}));
