@@ -64,3 +64,4 @@ const UserCap: React.FC<{h: string; hs?: number}> = ({h, hs = 56}) => (
 export const REEL_U_SEC = 16.633;
 export const ReelUA: React.FC = () => <UserCap h="A pinch of sea" />;
 export const ReelUB: React.FC = () => <UserCap h="Little crabs, big cheers" hs={46} />;
+export const ReelUC: React.FC = () => <UserCap h="Aperitivo with crabs" hs={52} />;
