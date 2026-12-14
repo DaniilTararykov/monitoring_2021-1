@@ -20,7 +20,22 @@ PICK = ["7067", "7120", "7203", "7208", "7209", "7218", "7238", "7242", "7244", 
         "7520", "7524", "7526", "7544", "7549", "7652", "7663", "7664", "7666", "7674", "7676", "7693", "7695", "7708",
         "7721", "Size", "CA00", "A3B2", "ACE5", "1943", "7905", "7944", "7946", "7949", "8039"]
 order = json.load(open(f"{ROOT}/order.json"))["photos"]          # all photos sorted by capture time
-pool = [s for s in order if any(s.startswith("IMG_" + p) or s.startswith(p) for p in PICK)]
+import os as _os
+used = lambda s: any(s.startswith("IMG_" + p) or s.startswith(p) for p in PICK)
+if _os.environ.get("ALT"):                                       # second version: the photos NOT in the first pick,
+    pool, kept = [], []                                          # skipping near-duplicates of the last 3 kept ones
+    for s in order:
+        if used(s): continue
+        th = np.asarray(Image.open(f"{ROOT}/jpg/{s}.jpg").convert("L").resize((32, 32))).astype(float)
+        if any(np.abs(th - k).mean() < 30 for k in kept[-3:]): continue
+        pool.append(s); kept.append(th)
+    need = len(segs) - len(pool)
+    if need > 0:                                                 # top up with first-version photos, in time order
+        extra = [s for s in order if used(s)]
+        extra = [extra[int(k)] for k in np.linspace(0, len(extra) - 1, need)]
+        pool = [s for s in order if s in set(pool) | set(extra)]
+else:
+    pool = [s for s in order if used(s)]
 def orient(s):
     w, h = Image.open(f"{ROOT}/jpg/{s}.jpg").size; return "P" if h > w else "L"
 ORDER = [(s, orient(s)) for s in pool]

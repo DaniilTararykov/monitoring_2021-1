@@ -7,6 +7,8 @@ W, H, FPS, END, HOLD = 1440, 1080, 30, 16.0, 5
 CUTS = [0.0, 2.2, 3.55, 4.85, 6.2, 7.55, 9.1, 10.6, 11.85, 13.3, 14.7, END]
 SHOTS = [("IMG_7206", 1.0), ("IMG_7205", 2.0), ("IMG_7241", 3.0), ("IMG_7271", 0.8), ("IMG_7288", 0.3), ("IMG_7298", 1.0),
          ("IMG_7307", 12.0), ("IMG_8052", 1.0), ("IMG_7366", 2.0), ("IMG_7757", 2.0), ("IMG_7903", 4.0)]
+if len(sys.argv) > 4:
+    import json; SHOTS = [tuple(x) for x in json.load(open(sys.argv[4]))]
 cache = {}
 def frames(s):
     if s not in cache:
