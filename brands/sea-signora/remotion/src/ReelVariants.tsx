@@ -42,9 +42,9 @@ export const ReelC: React.FC = () => (
 );
 
 // v4 (client 14.12): new takes (entrance, order, cocktails served from other takes), earrings as small talk after the plate.
-export const REEL_D_SEC = 22.4;
+export const REEL_D_SEC = 24.1;
 export const ReelD: React.FC = () => (
-  <Frame src="reel_base6">
+  <Frame src="reel_base7">
     <div style={{...K, marginBottom: 16}}>sea, signora × sėmpre si</div>
     <div style={{...H, fontSize: 84}}>Aperitivo</div>
   </Frame>
