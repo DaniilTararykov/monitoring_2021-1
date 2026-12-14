@@ -23,8 +23,11 @@ const D: (S & {id: string})[] = [
   {id: 'W54-P3v-cream', shots: [['n_pan_cream', 9.5]], at: 'bottom', top: 1370, kicker: 'step two', h: 'The cream', lines: ['pour it slowly'], dark: 0.95},
   {id: 'W54-P4v-cherry', shots: [['n_pan_cherry', 9.5]], at: 'bottom', top: 1370, kicker: 'step three', h: 'A cherry', lines: ['and a sip of espresso'], dark: 0.95},
   // Thu 17 — events
-  {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 12 guests, à la carte', gap: 22}, '13 to 40 guests, a dedicated area', '41 to 150, the whole restaurant', {t: 'marketing@seasignorarest.com', small: true, gap: 22}, {t: '+39 373 874 7802', small: true, gap: 4}], dark: 0.95},
+  {id: 'W54-10v-events', shots: [['n_room', 9.3]], at: 'top', top: 255, kicker: 'holiday events', h: 'Celebrate with us', lines: [{t: 'up to 9 guests, à la carte', gap: 22}, '10 to 60 guests, a dedicated area', 'up to 150, the whole restaurant', {t: 'events contact: carmen rodriguez', small: true, gap: 22}, {t: 'cvrodriguez@seasignorarest.com', small: true, gap: 4}, {t: '+39 344 656 9446', small: true, gap: 4}], dark: 0.95},
   {id: 'W54-11p-cheers', photo: 'n_news1', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
+  {id: 'W54-11p-cheers-k89', photo: 'n_k89', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
+  {id: 'W54-11p-cheers-k99', photo: 'n_k99', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
+  {id: 'W54-11p-cheers-k100', photo: 'n_k100', at: 'top', top: 255, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
   // Fri 18
   {id: 'W54-12p-truffle', photo: 'n_truf1', at: 'bottom', top: 1340, kicker: 'truffle season', h: 'Ask for the truffle', lines: ['dishes of the day']},
   {id: 'W54-13p-cocktails', photo: 'n_tray83', at: 'bottom', top: 1440, h: 'Friday night, cocktails', lines: ['from 19:00 to midnight']},
