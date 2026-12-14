@@ -49,3 +49,18 @@ export const ReelD: React.FC = () => (
     <div style={{...H, fontSize: 84}}>Aperitivo</div>
   </Frame>
 );
+
+// Client's own cut (14.12): colour-matched shots, one caption throughout, top-right so it clears the face in the earring shot.
+const UserCap: React.FC<{h: string; hs?: number}> = ({h, hs = 56}) => (
+  <AbsoluteFill style={{background: colors.night}}>
+    <OffthreadVideo src={staticFile('videos/w53/reel_user_graded.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 560, background: 'linear-gradient(to bottom, rgba(11,11,11,0.5), rgba(11,11,11,0))'}} />
+    <div style={{position: 'absolute', right: 60, top: 252, width: 560, textAlign: 'right', textShadow: '0 2px 22px rgba(0,0,0,0.6)'}}>
+      <div style={{...K, fontSize: 22, marginBottom: 10, letterSpacing: 4}}>sea, signora × sėmpre si</div>
+      <div style={{...H, fontSize: hs, lineHeight: 1.02}}>{h}</div>
+    </div>
+  </AbsoluteFill>
+);
+export const REEL_U_SEC = 16.633;
+export const ReelUA: React.FC = () => <UserCap h="A pinch of sea" />;
+export const ReelUB: React.FC = () => <UserCap h="Little crabs, big cheers" hs={46} />;
