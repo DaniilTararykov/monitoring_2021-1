@@ -34,10 +34,13 @@ const TOP = 300;
 const HEIGHT = 330;
 const FADE = 10;
 const MAX_HOLD = 4.5;
-// The original frame: 1080×1620, pinned under the logo row.
-const WIDE = { top: 150, height: 1620 };
-// The portrait: the original frame pushed in on the face.
-const CLOSE_SCALE = 1.42;
+// The original frame is landscape (3:2): the wide shot shows all of it as a
+// band across the page, with the accent above it and the captions below.
+const WIDE = { top: 620, height: 720 };
+// The portrait: the same frame pushed in to fill the 9:16 page, the face
+// moved to the page's upper middle.
+const CLOSE_SCALE = 2.75;
+const CLOSE_FACE = { x: 540, y: 1060 };
 
 // A hand-drawn oval around a word, drawn on as the beat lands.
 const Oval: React.FC = () => {
@@ -153,7 +156,9 @@ export const Stats: React.FC<{ data: VoicesData; mediaBase: string }> = ({
     );
   // Wide while a beat is up, close portrait otherwise.
   const wide = props.some((p, i) => t >= p.at && t < beatEnd(i));
-  const [fx, fy] = student.face;
+  // The face inside the band (source px scaled to the band's width).
+  const k = WIDE.height / 1080;
+  const [fx, fy] = [student.face[0] * k, student.face[1] * k];
 
   return (
     <AbsoluteFill
@@ -173,6 +178,10 @@ export const Stats: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           height: WIDE.height,
           transformOrigin: `${fx}px ${fy}px`,
           scale: wide ? 1 : CLOSE_SCALE,
+          translate: wide
+            ? "0px 0px"
+            : `${CLOSE_FACE.x - fx}px ${CLOSE_FACE.y - (WIDE.top + fy)}px`,
+          boxShadow: wide ? "0 24px 60px rgba(27, 94, 52, 0.18)" : "none",
         }}
       >
         <AbsoluteFill>

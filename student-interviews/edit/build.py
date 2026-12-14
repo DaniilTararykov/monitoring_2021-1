@@ -22,7 +22,7 @@ STUDENTS = {
     "EV": {"face": [470, 975], "file": "IMG_9014", "name": "Евдокия", "age": "21", "from": "Королёв", "uni": "IULM", "program": "Corporate Communication & PR", "city": "Милан", "level": "Бакалавриат"},
     # Video reviews sent in by students; no age or home town given.
     "AN": {"face": [680, 980], "file": "IMG_2711", "name": "Анна", "age": "", "from": "", "uni": "UNIBO", "program": "Intelligent Embedded Control Systems", "city": "Чезена", "level": "Магистратура"},
-    "AR": {"face": [456, 911], "file": "IMG_3909w", "name": "Арина", "age": "", "from": "", "uni": "", "program": "", "city": "", "level": "Магистратура"},
+    "AR": {"face": [760, 600], "file": "IMG_3909w", "name": "Арина", "age": "", "from": "", "uni": "", "program": "", "city": "", "level": "Магистратура"},
     "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
