@@ -74,7 +74,7 @@ import {W52} from './Week52';
 import {W53, ADDRESS} from './Week53';
 import {W54} from './Week54';
 import {ReelCollab, REEL_SEC} from './ReelCollab';
-import {ReelA, REEL_A_SEC, ReelB, REEL_B_SEC, ReelC, REEL_C_SEC, ReelD, REEL_D_SEC, ReelUA, ReelUB, ReelUC, ReelUBeat, REEL_UBEAT_SEC, REEL_U_SEC} from './ReelVariants';
+import {ReelA, REEL_A_SEC, ReelB, REEL_B_SEC, ReelC, REEL_C_SEC, ReelD, REEL_D_SEC, ReelUA, ReelUB, ReelUC, ReelUBeat, ReelUBeatV, REEL_UBEAT_SEC, REEL_U_SEC} from './ReelVariants';
 import {WRAPPED} from './Wrapped';
 import {CHIPS} from './ColourChip';
 import {WRAPPED_DISHES} from './WrappedDishes';
@@ -109,6 +109,7 @@ export const RemotionRoot: React.FC = () => (
     {W52.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {W53.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     <Composition id="REEL-user-A" component={ReelUA} durationInFrames={Math.round(REEL_U_SEC * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="REEL-user-beatv" component={ReelUBeatV} durationInFrames={Math.round(REEL_UBEAT_SEC * 30)} fps={30} width={1080} height={1920} />
     <Composition id="REEL-user-beat" component={ReelUBeat} durationInFrames={Math.round(REEL_UBEAT_SEC * 30)} fps={30} width={1080} height={1920} />
     <Composition id="REEL-user-C" component={ReelUC} durationInFrames={Math.round(REEL_U_SEC * 30)} fps={30} width={1080} height={1920} />
     <Composition id="REEL-user-B" component={ReelUB} durationInFrames={Math.round(REEL_U_SEC * 30)} fps={30} width={1080} height={1920} />

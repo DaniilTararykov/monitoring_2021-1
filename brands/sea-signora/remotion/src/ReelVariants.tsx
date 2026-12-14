@@ -67,3 +67,4 @@ export const ReelUB: React.FC = () => <UserCap h="Little crabs, big cheers" hs={
 export const ReelUC: React.FC = () => <UserCap h="Aperitivo with crabs" hs={44} />;
 export const ReelUBeat: React.FC = () => <UserCap h="Aperitivo with crabs" hs={44} src="reel_user_beat" />;
 export const REEL_UBEAT_SEC = 16.6;
+export const ReelUBeatV: React.FC = () => <UserCap h="Aperitivo with crabs" hs={44} src="reel_user_beatv" />;
