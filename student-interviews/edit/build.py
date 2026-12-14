@@ -8,7 +8,7 @@ PAD_IN, PAD_OUT = 0.06, 0.14  # breathing room around kept words inside an answe
 HEAD, TAIL = 0.30, 0.60  # more room where an answer starts and ends, so no one is cut off
 
 # "face": approximate face centre in the 1080×1920 proxy (camera origin, avatars).
-FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX"}
+FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR"}
 STUDENTS = {
     "AI": {"face": [475, 1000], "file": "IMG_8993", "name": "Айка", "age": "23", "from": "Кыргызстан", "uni": "IULM", "program": "Fashion Communication & Luxury Strategies", "city": "Милан", "level": "Магистратура"},
     "EM": {"face": [475, 960], "file": "IMG_8994", "name": "Эмиль", "age": "23", "from": "Москва", "uni": "Università Cattolica", "program": "Global Business Management", "city": "Пьяченца", "level": "Магистратура"},
@@ -22,6 +22,7 @@ STUDENTS = {
     "EV": {"face": [470, 975], "file": "IMG_9014", "name": "Евдокия", "age": "21", "from": "Королёв", "uni": "IULM", "program": "Corporate Communication & PR", "city": "Милан", "level": "Бакалавриат"},
     # Video reviews sent in by students; no age or home town given.
     "AN": {"face": [680, 980], "file": "IMG_2711", "name": "Анна", "age": "", "from": "", "uni": "UNIBO", "program": "Intelligent Embedded Control Systems", "city": "Чезена", "level": "Магистратура"},
+    "AR": {"face": [440, 1080], "file": "IMG_3909", "name": "Арина", "age": "", "from": "", "uni": "", "program": "", "city": "", "level": "Магистратура"},
     "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
@@ -41,6 +42,10 @@ WORD_FIX = {
     "объемное,": "объёмное,", "Российском": "российском",
 }
 WORD_AT = {
+    ("IMG_3909", 16.74): "Capitaliano", ("IMG_3909", 33.12): "три", ("IMG_3909", 33.96): "четыре",
+    ("IMG_3909", 29.94): "моём", ("IMG_3909", 39.48): "чётким", ("IMG_3909", 54.74): "всё",
+    ("IMG_3909", 49.54): "всё", ("IMG_3909", 57.92): "все", ("IMG_3909", 59.34): "всё", ("IMG_3909", 59.62): "ещё",
+    ("IMG_3909", 7.28): "", ("IMG_3909", 7.52): "лингвистике,",
     # Video reviews
     ("IMG_2711", 50.78): "интервью,", ("IMG_2711", 56.46): "подготовиться.", ("IMG_2711", 68.76): "будущем.",
     ("IMG_2711", 78.06): "Capitaliano.", ("IMG_2711", 78.20): "",

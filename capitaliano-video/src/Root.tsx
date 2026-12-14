@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { BEATS } from "./beats";
 import { Capitaliano, calculateCapitalianoMetadata } from "./Capitaliano";
 import { Review } from "./Voices/Review";
+import { Stats } from "./Voices/Stats";
 import { Magazine } from "./Voices/Magazine";
 import { Paper } from "./Voices/Paper";
 import { Voices } from "./Voices/Voices";
@@ -36,7 +37,9 @@ export const RemotionRoot: React.FC = () => {
                 ? Review
                 : data.format === "magazine"
                   ? Magazine
-                  : Voices
+                  : data.format === "stats"
+                    ? Stats
+                    : Voices
           }
           durationInFrames={data.durationInFrames}
           fps={30}

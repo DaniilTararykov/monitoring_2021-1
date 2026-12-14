@@ -78,7 +78,10 @@ const Page: React.FC<{ page: TikTokPage; durationInFrames: number }> = ({
 export const VoiceCaptions: React.FC<{
   captions: (Caption & { pageBreakAfter?: boolean })[];
   hidden: [number, number][];
-}> = ({ captions, hidden }) => {
+  // Pin the plate's top edge here instead of centring it in the caption row,
+  // for close-ups where the row would reach the chin.
+  top?: number;
+}> = ({ captions, hidden, top }) => {
   const { fps } = useVideoConfig();
   const pages = useMemo(
     () =>
@@ -124,13 +127,13 @@ export const VoiceCaptions: React.FC<{
             <div
               style={{
                 position: "absolute",
-                top: 1290,
+                top: top ?? 1290,
                 height: 210,
                 left: 120,
                 right: 193,
                 display: "flex",
                 justifyContent: "center",
-                alignItems: "center",
+                alignItems: top ? "flex-start" : "center",
               }}
             >
               <Page page={page} durationInFrames={end - from} />

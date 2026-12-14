@@ -40,6 +40,10 @@ for (const weight of ["400", "500", "700"]) {
 export const CURSIVE = "Caveat";
 loadSubsets(CURSIVE, "caveat", "700");
 
+// Display serif for big numbers and single words, as in the brand's carousels.
+export const SERIF = "Playfair Display";
+loadSubsets(SERIF, "playfair-display", "800");
+
 // 9:16 frame skeleton, laid out inside the Instagram Reels safe zone:
 // 250px top, 420px bottom, 70px left, 55px right (193px right below y=1110).
 export const FRAME = {
