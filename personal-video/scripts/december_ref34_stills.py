@@ -22,7 +22,15 @@ PICK = ["7067", "7120", "7203", "7208", "7209", "7218", "7238", "7242", "7244", 
 order = json.load(open(f"{ROOT}/order.json"))["photos"]          # all photos sorted by capture time
 import os as _os
 used = lambda s: any(s.startswith("IMG_" + p) or s.startswith(p) for p in PICK)
-if _os.environ.get("ALT"):                                       # second version: the photos NOT in the first pick,
+if _os.environ.get("ALT") == "2":                                # third version: all photos, deduped, other picks
+    pool, kept = [], []
+    for s in order:
+        th = np.asarray(Image.open(f"{ROOT}/jpg/{s}.jpg").convert("L").resize((32, 32))).astype(float)
+        if any(np.abs(th - k).mean() < 26 for k in kept[-3:]): continue
+        pool.append(s); kept.append(th)
+    n = len(segs); step = len(pool) / n
+    pool = [pool[min(len(pool) - 1, int((k + 0.5) * step))] for k in range(n)] if len(pool) > n else pool
+elif _os.environ.get("ALT"):                                       # second version: the photos NOT in the first pick,
     pool, kept = [], []                                          # skipping near-duplicates of the last 3 kept ones
     for s in order:
         if used(s): continue

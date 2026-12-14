@@ -12,9 +12,9 @@ if len(sys.argv) > 4:
 cache = {}
 def frames(s):
     if s not in cache:
-        stem, st = SHOTS[s]; dur = CUTS[s + 1] - CUTS[s] + 1.2
+        stem, st = SHOTS[s][:2]; cy = SHOTS[s][2] if len(SHOTS[s]) > 2 else 0.5; dur = CUTS[s + 1] - CUTS[s] + 1.2
         p = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(st), "-i", f"{MOV}/{stem}.mov", "-t", str(dur), "-vf",
-                            f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}",
+                            f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})*{cy},fps={FPS}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True)
         a = np.frombuffer(p.stdout, np.uint8); n = len(a) // (W * H * 3); cache[s] = a[:n * W * H * 3].reshape(n, H, W, 3)
         for k in list(cache):

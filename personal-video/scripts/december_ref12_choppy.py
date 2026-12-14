@@ -7,9 +7,9 @@ import subprocess, sys, json, numpy as np
 from PIL import Image
 SRC = sys.argv[1]; which = sys.argv[2]; out = sys.argv[3]; audio = sys.argv[4]
 
-def frames(clip, start, dur, cx, w, h, fps):
+def frames(clip, start, dur, cx, w, h, fps, cy=0.5):
     """real-time frames of a 4:3 crop (horizontal centre cx 0..1) from a landscape clip"""
-    vf = f"crop='min(iw,ih*4/3)':'min(ih,iw*3/4)':(iw-ow)*{cx}:(ih-oh)/2,scale={w}:{h}:flags=lanczos,fps={fps}"   # landscape or portrait source
+    vf = f"crop='min(iw,ih*4/3)':'min(ih,iw*3/4)':(iw-ow)*{cx}:(ih-oh)*{cy},scale={w}:{h}:flags=lanczos,fps={fps}"   # landscape or portrait source
     p = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", f"{SRC}/{clip}.mov", "-t", str(dur + 0.5),
                         "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True)
     a = np.frombuffer(p.stdout, np.uint8); n = len(a) // (w * h * 3)
@@ -42,9 +42,10 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                         "-af", f"afade=t=out:st={END - 0.04:.3f}:d=0.04", "-c:v", "libx264", "-preset", "slow", "-crf", "15",
                         "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                         "-c:a", "aac", "-b:a", "256k", "-t", str(END), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-for s, (clip, st, cx) in enumerate(SHOTS):
+for s, shot in enumerate(SHOTS):
+    clip, st, cx = shot[:3]; cy = shot[3] if len(shot) > 3 else 0.5
     a, b = int(round(CUTS[s] * FPS)), int(round(CUTS[s + 1] * FPS))
-    fr = frames(clip, st, (b - a) / FPS, cx, FW, FH, FPS)
+    fr = frames(clip, st, (b - a) / FPS, cx, FW, FH, FPS, cy)
     for i in range(a, b):
         t = i / FPS
         rt = RT and RT[0] <= t < RT[1]
