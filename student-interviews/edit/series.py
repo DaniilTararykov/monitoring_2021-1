@@ -432,3 +432,16 @@ VIDEOS["W1"] = {"format": "stats", "kicker": "отзыв студентки", "t
         ("контролем", "word", "под контролем"),
         ("спасибо", "word", "спасибо")]},
 ]}
+
+# Arina's review as a split screen: her landscape take on top, the sentence
+# she is saying set large below it, under a handwritten topic ("topic" props).
+VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split", "items": [
+    {S: "AR", "ranges": [(0.50, 73.30)], "props": [
+        ("всем", "topic", "знакомство"),
+        ("ещё", "topic", "год назад"),
+        ("ребята", "topic", "куратор Артём"),
+        ("сейчас", "topic", "выбор программ"),
+        ("остальные", "topic", "поддержка"),
+        ("первых", "topic", "адаптация"),
+        ("спасибо", "topic", "спасибо")]},
+]}
