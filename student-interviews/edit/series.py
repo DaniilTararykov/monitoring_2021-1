@@ -435,7 +435,15 @@ VIDEOS["W1"] = {"format": "stats", "kicker": "отзыв студентки", "t
 
 # Arina's review as a split screen: her landscape take on top, the sentence
 # she is saying set large below it, under a handwritten topic ("topic" props).
-VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split", "items": [
+VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split",
+                "cta": "Напишите «ШАНСЫ» в комментариях — бесплатно оценим ваши шансы на поступление",
+                "extra": {
+                    "rubric": "Поступление в Италию 🇮🇹",
+                    "headline": "Как Арина поступила в магистратуру в Италии",
+                    "facts": ["🎓 Магистратура", "📚 Лингвистика", "✉️ 3–4 оффера", "👤 Куратор Артём"],
+                    "banner": "Напишите «ШАНСЫ» в комментариях — бесплатно оценим ваши шансы на поступление",
+                    "bannerLast": 15},
+                "items": [
     {S: "AR", "ranges": [(0.50, 73.30)], "props": [
         ("всем", "topic", "знакомство"),
         ("ещё", "topic", "год назад"),

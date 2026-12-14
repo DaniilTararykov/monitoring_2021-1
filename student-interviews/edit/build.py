@@ -340,7 +340,7 @@ def build(vid, spec, tdir, photos):
         segments, removed = cut_pauses(segments, captions, items_out, props_out, spec["cuts"])
         t -= removed
     return {"id": vid, "format": spec["format"], "title": spec["title"], "kicker": spec.get("kicker"), "question": None,
-            "music": spec.get("music"), "props": props_out,
+            "music": spec.get("music"), "props": props_out, "extra": spec.get("extra"),
             "durationSec": round(t, 3), "durationInFrames": int(round(t * FPS)),
             "students": students, "order": order,
             "segments": segments, "items": items_out, "captions": captions}

@@ -89,6 +89,14 @@ export type VoicesData = {
   // Paper edit only: the music bed and the props that pop in on cue words.
   music?: string | null;
   props?: Prop[];
+  // Split edit: rubric pill, headline, case facts and a closing CTA banner.
+  extra?: {
+    rubric?: string;
+    headline?: string;
+    facts?: string[];
+    banner?: string;
+    bannerLast?: number;
+  } | null;
   durationSec: number;
   durationInFrames: number;
   students: Record<string, StudentInfo>;
