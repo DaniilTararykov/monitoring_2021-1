@@ -27,7 +27,7 @@ const D: (S & {id: string})[] = [
   {id: 'W54-11p-cheers', photo: 'n_k89', at: 'bottom', top: 1360, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
   {id: 'W54-11p-cheers-b', photo: 'n_k99', at: 'bottom', top: 1385, kicker: 'sea, signora × sėmpre si', h: 'Raise a glass', lines: ['ephyra & levante, until 23 december']},
   // Fri 18
-  {id: 'W54-12p-truffle', photo: 'n_truf1', at: 'bottom', top: 1340, kicker: 'truffle season', h: 'Ask for the truffle', lines: ['dishes of the day']},
+  {id: 'W54-12p-truffle', photo: 'n_truf1', at: 'bottom', top: 1360, h: 'Enjoy truffle season', lines: ['at Sea, Signora']},
   {id: 'W54-13p-cocktails', photo: 'n_tray83', at: 'bottom', top: 1440, h: 'Friday night, cocktails', lines: ['from 19:00 to midnight']},
   // Sat 19
   {id: 'W54-14p-lunch', photo: 'n_bowl15', at: 'bottom', top: 1330, h: 'Saturday lunch', lines: ['from 12:30 to 15:30', {t: 'dinner 19:00 – 00:00', small: true, gap: 14}]},
