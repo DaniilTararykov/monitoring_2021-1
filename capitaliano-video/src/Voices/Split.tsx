@@ -1,7 +1,9 @@
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   Sequence,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -12,7 +14,6 @@ import {
   TIGHT_TRACKING,
 } from "../Capitaliano/brand";
 import { EndCard } from "./Cards";
-import { Header } from "./Overlays";
 import { Sfx } from "./Paper";
 import { Track, Wipe, WIPE_HALF_SEC } from "./Track";
 import type { Prop, VoicesData } from "./types";
@@ -27,8 +28,10 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 
-const BAND = { top: 340, height: 720 };
-const TEXT_TOP = 1150;
+// The take in a framed card: 3:2 window, white mat, offset green outline.
+const CARD = { left: 70, top: 350, width: 940, pad: 14 };
+const VIDEO_H = Math.round(((CARD.width - 2 * CARD.pad) * 2) / 3);
+const TEXT_TOP = CARD.top + VIDEO_H + 2 * CARD.pad + 130;
 const MAX_CHARS = 70;
 const FADE = 8;
 
@@ -151,27 +154,93 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
         backgroundPosition: "18px 18px",
       }}
     >
+      {/* Pastel shapes peeking from behind the card, as on the carousels */}
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: BAND.top,
-          width: 1080,
-          height: BAND.height,
-          overflow: "hidden",
-          boxShadow: "0 24px 60px rgba(27, 94, 52, 0.18)",
+          left: 720,
+          top: 190,
+          width: 440,
+          height: 380,
+          borderRadius: "42% 58% 63% 37% / 41% 44% 56% 59%",
+          backgroundColor: "rgba(232, 164, 168, 0.45)",
+          rotate: "-12deg",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: -130,
+          top: CARD.top + VIDEO_H - 120,
+          width: 420,
+          height: 360,
+          borderRadius: "58% 42% 37% 63% / 54% 59% 41% 46%",
+          backgroundColor: "rgba(168, 213, 176, 0.55)",
+          rotate: "18deg",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: CARD.left + 22,
+          top: CARD.top + 22,
+          width: CARD.width,
+          height: VIDEO_H + 2 * CARD.pad,
+          borderRadius: 40,
+          border: `3px solid ${COLORS.green}`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: CARD.left,
+          top: CARD.top,
+          width: CARD.width,
+          padding: CARD.pad,
+          borderRadius: 40,
+          backgroundColor: COLORS.white,
+          boxShadow:
+            "0 4px 8px rgba(0, 0, 0, 0.06), 0 30px 60px rgba(27, 94, 52, 0.2)",
         }}
       >
-        <AbsoluteFill>
-          <Track
-            segments={data.segments}
-            students={data.students}
-            mediaBase={mediaBase}
-            soft
-          />
-        </AbsoluteFill>
+        <div
+          style={{
+            position: "relative",
+            height: VIDEO_H,
+            borderRadius: 28,
+            overflow: "hidden",
+          }}
+        >
+          <AbsoluteFill>
+            <Track
+              segments={data.segments}
+              students={data.students}
+              mediaBase={mediaBase}
+              soft
+            />
+          </AbsoluteFill>
+          <div
+            style={{
+              position: "absolute",
+              left: 22,
+              bottom: 22,
+              padding: "8px 20px",
+              borderRadius: 999,
+              backgroundColor: "rgba(255, 252, 249, 0.92)",
+              color: COLORS.darkGreen,
+              fontFamily: INTER_TIGHT,
+              fontWeight: 700,
+              fontSize: 28,
+            }}
+          >
+            {student.name} · {student.level.toLowerCase()}
+          </div>
+        </div>
       </div>
-      <Header fadeIn />
+      <Img
+        src={staticFile("logo.png")}
+        style={{ position: "absolute", top: 262, left: 70, height: 62 }}
+      />
 
       {props.map((p, i) => {
         const until = Math.min(props[i + 1]?.at ?? clipEnd, clipEnd);
