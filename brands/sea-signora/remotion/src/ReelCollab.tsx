@@ -6,11 +6,11 @@ import {loadBrandFonts} from './fonts';
 loadBrandFonts();
 
 // Reel: Sea, Signora × sėmpre si. Hard cuts only (base3.mp4 is cut and stabilised outside), concept «Meet. Sip. Share.»
-const H: React.CSSProperties = {fontFamily: fonts.display, fontSize: 118, lineHeight: 1, letterSpacing: 2, textTransform: 'uppercase', color: colors.ivory};
-const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSize: 32, lineHeight: 1.45, letterSpacing: 2, textTransform: 'uppercase', color: colors.ivory};
-const K: React.CSSProperties = {...M, fontSize: 26, letterSpacing: 6, color: colors.orange};
+export const H: React.CSSProperties = {fontFamily: fonts.display, fontSize: 118, lineHeight: 1, letterSpacing: 2, textTransform: 'uppercase', color: colors.ivory};
+export const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSize: 32, lineHeight: 1.45, letterSpacing: 2, textTransform: 'uppercase', color: colors.ivory};
+export const K: React.CSSProperties = {...M, fontSize: 26, letterSpacing: 6, color: colors.orange};
 
-const Cap: React.FC<{from: number; to: number; top?: number; kicker?: string; h?: string; hs?: number; lines?: string[]}> = ({from, to, top = 270, kicker, h, hs = 118, lines = []}) => {
+export const Cap: React.FC<{from: number; to: number; top?: number; kicker?: string; h?: string; hs?: number; lines?: string[]}> = ({from, to, top = 270, kicker, h, hs = 118, lines = []}) => {
   const f = useCurrentFrame();
   if (f < from || f > to) return null;
   const o = Math.min(interpolate(f, [from, from + 5], [0, 1], {extrapolateRight: 'clamp'}), interpolate(f, [to - 5, to], [1, 0], {extrapolateLeft: 'clamp'}));
@@ -22,7 +22,7 @@ const Cap: React.FC<{from: number; to: number; top?: number; kicker?: string; h?
     </div>
   );
 };
-const s = (x: number) => Math.round(x * 30);
+export const s = (x: number) => Math.round(x * 30);
 export const REEL_SEC = 22.95;
 export const ReelCollab: React.FC = () => (
   <AbsoluteFill style={{background: colors.night}}>
