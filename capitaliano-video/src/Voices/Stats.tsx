@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import {
   AbsoluteFill,
   Easing,
@@ -20,11 +19,10 @@ import { Track, Wipe, WIPE_HALF_SEC } from "./Track";
 import type { Prop, VoicesData } from "./types";
 import { VoiceCaptions } from "./VoiceCaptions";
 
-// "Numbers and words": the take plays full frame, and each beat of the story
-// lands over the wall above the speaker's head as a big serif number or word
-// with a two-line note beside it, as in the brand's carousels. A word gets a
-// hand-drawn green oval; *text* in a note gets a red wavy underline.
-// Prop labels: "BIG|line one|line two".
+// "Numbers and words": the take runs as a close portrait, and on each beat of
+// the story it cuts to the full original frame, with one accent over the wall
+// above the speaker's head: a big serif number with its unit, or a word in a
+// hand-drawn green oval. Prop labels: "BIG" or "BIG|unit".
 
 const clamp = {
   extrapolateLeft: "clamp",
@@ -32,10 +30,14 @@ const clamp = {
 } as const;
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
-const TOP = 330;
-const HEIGHT = 260;
+const TOP = 300;
+const HEIGHT = 330;
 const FADE = 10;
-const MAX_HOLD = 6;
+const MAX_HOLD = 4.5;
+// The original frame: 1080×1620, pinned under the logo row.
+const WIDE = { top: 150, height: 1620 };
+// The portrait: the original frame pushed in on the face.
+const CLOSE_SCALE = 1.42;
 
 // A hand-drawn oval around a word, drawn on as the beat lands.
 const Oval: React.FC = () => {
@@ -69,66 +71,9 @@ const Oval: React.FC = () => {
   );
 };
 
-// A note line; *word* in it gets a red wavy underline.
-const Note: React.FC<{ text: string; strong?: boolean }> = ({
-  text,
-  strong,
-}) => {
-  const frame = useCurrentFrame();
-  const parts = text.split(/(\*[^*]+\*)/);
-  const draw = interpolate(frame, [10, 26], [0, 1], clamp);
-  return (
-    <div
-      style={{
-        fontFamily: INTER_TIGHT,
-        letterSpacing: TIGHT_TRACKING,
-        fontWeight: strong ? 700 : 500,
-        fontSize: strong ? 52 : 42,
-        lineHeight: 1.12,
-        color: strong ? COLORS.darkGreen : COLORS.darkGray,
-        whiteSpace: "nowrap",
-      }}
-    >
-      {parts.map((p, i) =>
-        p.startsWith("*") ? (
-          <span key={i} style={{ position: "relative", color: COLORS.red }}>
-            {p.slice(1, -1)}
-            <svg
-              viewBox="0 0 120 10"
-              preserveAspectRatio="none"
-              style={{
-                position: "absolute",
-                left: 0,
-                bottom: -10,
-                width: "100%",
-                height: 12,
-                overflow: "visible",
-              }}
-            >
-              <path
-                d="M2 5 Q 9 0, 16 5 T 30 5 T 44 5 T 58 5 T 72 5 T 86 5 T 100 5 T 118 5"
-                fill="none"
-                stroke={COLORS.red}
-                strokeWidth={2.6}
-                strokeLinecap="round"
-                pathLength={1}
-                strokeDasharray={1}
-                strokeDashoffset={1 - draw}
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-          </span>
-        ) : (
-          <Fragment key={i}>{p}</Fragment>
-        ),
-      )}
-    </div>
-  );
-};
-
 const Beat: React.FC<{ prop: Prop; total: number }> = ({ prop, total }) => {
   const frame = useCurrentFrame();
-  const [big, line1, line2] = prop.label.split("|");
+  const [big, unit] = prop.label.split("|");
   const num = prop.kind === "num";
   const opacity = interpolate(
     frame,
@@ -137,7 +82,6 @@ const Beat: React.FC<{ prop: Prop; total: number }> = ({ prop, total }) => {
     clamp,
   );
   const rise = interpolate(frame, [0, 14], [24, 0], { ...clamp, easing: ease });
-  const bigSize = num ? 220 : big.length > 9 ? 92 : 116;
   return (
     <div
       style={{
@@ -149,8 +93,7 @@ const Beat: React.FC<{ prop: Prop; total: number }> = ({ prop, total }) => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: num ? 30 : 0,
-        flexDirection: num ? "row" : "column",
+        gap: 28,
         opacity,
         translate: `0px ${rise}px`,
       }}
@@ -160,28 +103,31 @@ const Beat: React.FC<{ prop: Prop; total: number }> = ({ prop, total }) => {
           position: "relative",
           fontFamily: SERIF,
           fontWeight: 800,
-          fontSize: bigSize,
+          fontSize: num ? 230 : big.length > 9 ? 104 : 128,
           lineHeight: 1,
           color: num ? COLORS.green : COLORS.darkGreen,
           whiteSpace: "nowrap",
-          padding: num ? 0 : "6px 26px 14px",
+          padding: num ? 0 : "8px 30px 16px",
         }}
       >
         {big}
         {num ? null : <Oval />}
       </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: num ? "flex-start" : "center",
-          gap: 4,
-          marginTop: num ? 0 : 14,
-        }}
-      >
-        <Note text={line1} strong={num} />
-        {line2 ? <Note text={line2} /> : null}
-      </div>
+      {unit ? (
+        <div
+          style={{
+            fontFamily: INTER_TIGHT,
+            letterSpacing: TIGHT_TRACKING,
+            fontWeight: 700,
+            fontSize: 64,
+            lineHeight: 1,
+            color: COLORS.darkGreen,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {unit}
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -190,33 +136,58 @@ export const Stats: React.FC<{ data: VoicesData; mediaBase: string }> = ({
   data,
   mediaBase,
 }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const t = frame / fps;
   const sec = (s: number) => Math.round(s * fps);
   const props = data.props ?? [];
   const student = data.students[data.order[0]];
   const found = data.items.find((it) => it.kind === "end");
   const end = found && found.kind !== "clip" ? found : undefined;
   const hidden = end ? [[end.start, end.end] as [number, number]] : [];
+  const beatEnd = (i: number) =>
+    Math.min(
+      props[i].at + MAX_HOLD,
+      props[i + 1]?.at ?? Infinity,
+      props[i].until,
+    );
+  // Wide while a beat is up, close portrait otherwise.
+  const wide = props.some((p, i) => t >= p.at && t < beatEnd(i));
+  const [fx, fy] = student.face;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.cream }}>
-      <AbsoluteFill>
-        <Track
-          segments={data.segments}
-          students={data.students}
-          mediaBase={mediaBase}
-          soft
-        />
-      </AbsoluteFill>
+    <AbsoluteFill
+      style={{
+        backgroundColor: COLORS.cream,
+        backgroundImage: `radial-gradient(${COLORS.dot} 2.5px, transparent 2.5px)`,
+        backgroundSize: "36px 36px",
+        backgroundPosition: "18px 18px",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: WIDE.top,
+          width: 1080,
+          height: WIDE.height,
+          transformOrigin: `${fx}px ${fy}px`,
+          scale: wide ? 1 : CLOSE_SCALE,
+        }}
+      >
+        <AbsoluteFill>
+          <Track
+            segments={data.segments}
+            students={data.students}
+            mediaBase={mediaBase}
+            soft
+          />
+        </AbsoluteFill>
+      </div>
       <Header fadeIn />
 
       {props.map((p, i) => {
-        const until = Math.min(
-          p.at + MAX_HOLD,
-          props[i + 1]?.at ?? Infinity,
-          p.until,
-        );
-        const total = Math.max(1, sec(until) - sec(p.at));
+        const total = Math.max(1, sec(beatEnd(i)) - sec(p.at));
         return (
           <Sequence
             key={`beat-${i}`}
