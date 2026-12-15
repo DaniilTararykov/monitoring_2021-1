@@ -456,3 +456,6 @@ VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split",
         ("первых", "topic", "адаптация"),
         ("спасибо", "topic", "спасибо")]},
 ]}
+
+# W2 without the running "ШАНСЫ" line along the bottom.
+VIDEOS["W3"] = {**VIDEOS["W2"], "extra": {k: v for k, v in VIDEOS["W2"]["extra"].items() if k != "ticker"}}
