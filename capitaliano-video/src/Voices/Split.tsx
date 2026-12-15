@@ -304,7 +304,7 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
               fontSize: 28,
             }}
           >
-            {student.name} · {student.level.toLowerCase()}
+            {student.name}
           </div>
         </div>
       </div>
@@ -358,8 +358,7 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             right: 70,
             display: "flex",
             flexWrap: "nowrap",
-            justifyContent: "space-between",
-            gap: 8,
+            gap: 12,
           }}
         >
           {extra.facts.map((f) => (
@@ -430,12 +429,7 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             <EndCard
               text={end.text}
               photo={end.photo ? `${mediaBase}/${end.photo}` : undefined}
-              caption={[
-                student.name,
-                student.uni || student.level.toLowerCase(),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+              caption={student.name}
             />
           </Sequence>
           <Sequence
