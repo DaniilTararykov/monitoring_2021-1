@@ -436,11 +436,11 @@ VIDEOS["W1"] = {"format": "stats", "kicker": "отзыв студентки", "t
 # Arina's review as a split screen: her landscape take on top, the sentence
 # she is saying set large below it, under a handwritten topic ("topic" props).
 VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split",
-                "cta": "Напишите «ШАНСЫ» в комментариях — бесплатно оценим ваши шансы на поступление",
+                "cta": "Сопровождаем на всех этапах поступления в Италию",
                 # W1's pauses plus repeats: the "потому что, сейчас... вспоминаю"
-                # aside, a "то есть", a second "всё под контролем" and a
-                # doubled "потому что".
-                "cuts": VIDEOS["W1"]["cuts"] + [(21.80, 27.56), (46.45, 46.66), (49.40, 50.30), (56.10, 56.92)],
+                # aside, a second "всё под контролем" (with the pause after it)
+                # and a doubled "потому что". Every edge sits in silence.
+                "cuts": [c for c in VIDEOS["W1"]["cuts"] if c != (50.48, 50.82)] + [(21.80, 27.56), (49.70, 50.90), (56.10, 56.92)],
                 "extra": {
                     "rubric": "Поступление в Италию 🇮🇹",
                     "headline": "Как Арина поступила в магистратуру в Италии",

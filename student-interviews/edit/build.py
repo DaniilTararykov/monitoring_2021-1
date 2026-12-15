@@ -44,8 +44,8 @@ WORD_FIX = {
 WORD_AT = {
     ("IMG_3909w", 16.74): "Capitaliano", ("IMG_3909w", 33.12): "три", ("IMG_3909w", 33.96): "четыре",
     ("IMG_3909w", 29.94): "моём", ("IMG_3909w", 39.48): "чётким", ("IMG_3909w", 54.74): "всё",
-    ("IMG_3909w", 49.54): "всё", ("IMG_3909w", 57.92): "все", ("IMG_3909w", 59.34): "всё", ("IMG_3909w", 59.62): "ещё",
-    ("IMG_3909w", 7.28): "", ("IMG_3909w", 48.78): "профессионалы.", ("IMG_3909w", 46.68): "Я", ("IMG_3909w", 27.60): "Я", ("IMG_3909w", 7.52): "лингвистике,",
+    ("IMG_3909w", 49.44): "", ("IMG_3909w", 49.54): "", ("IMG_3909w", 49.66): "", ("IMG_3909w", 49.84): "", ("IMG_3909w", 57.92): "все", ("IMG_3909w", 59.34): "всё", ("IMG_3909w", 59.62): "ещё",
+    ("IMG_3909w", 7.28): "", ("IMG_3909w", 48.78): "профессионалы.", ("IMG_3909w", 27.60): "Я", ("IMG_3909w", 7.52): "лингвистике,",
     # Video reviews
     ("IMG_2711", 50.78): "интервью,", ("IMG_2711", 56.46): "подготовиться.", ("IMG_2711", 68.76): "будущем.",
     ("IMG_2711", 78.06): "Capitaliano.", ("IMG_2711", 78.20): "",
@@ -222,9 +222,9 @@ def cut_pauses(segments, captions, items_out, props_out, cuts):
                 d += x - start
         return x - d
 
-    # Words spoken inside a cut go with it.
-    inside = lambda x: any(start <= x < start + length for start, length in removed)
-    captions[:] = [c for c in captions if not inside(c["startMs"] / 1000 + 0.02)]
+    # Words spoken entirely inside a cut go with it.
+    inside = lambda a, b: any(start - 0.02 <= a and b <= start + length + 0.05 for start, length in removed)
+    captions[:] = [c for c in captions if not inside(c["startMs"] / 1000, c["endMs"] / 1000)]
     for c in captions:
         c["startMs"] = round(remap(c["startMs"] / 1000) * 1000)
         c["endMs"] = max(c["startMs"] + 40, round(remap(c["endMs"] / 1000) * 1000))
