@@ -94,8 +94,8 @@ export type VoicesData = {
     rubric?: string;
     headline?: string;
     facts?: string[];
-    banner?: string;
-    bannerLast?: number;
+    // A running line along the bottom for the whole take.
+    ticker?: string;
   } | null;
   durationSec: number;
   durationInFrames: number;

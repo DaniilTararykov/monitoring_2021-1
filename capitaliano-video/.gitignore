@@ -21,3 +21,6 @@ public/interviews
 # allows use in videos, not redistribution as-is).
 public/music
 public/sfx/gx
+
+# Licensed brand font supplied by the team; keep it out of the public repo.
+public/fonts/disruptors-script.otf

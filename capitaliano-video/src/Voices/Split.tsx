@@ -8,8 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
+  ACCENT,
   COLORS,
-  CURSIVE,
   INTER_TIGHT,
   TIGHT_TRACKING,
 } from "../Capitaliano/brand";
@@ -113,11 +113,12 @@ const Topic: React.FC<{ text: string; total: number }> = ({ text, total }) => {
     <div
       style={{
         position: "absolute",
-        top: TEXT_TOP - 78,
+        top: TEXT_TOP - 104,
         left: 80,
-        fontFamily: CURSIVE,
-        fontWeight: 700,
-        fontSize: 56,
+        fontFamily: ACCENT,
+        fontWeight: 400,
+        fontSize: 104,
+        lineHeight: 1,
         color: COLORS.red,
         rotate: "-2deg",
         opacity: interpolate(
@@ -133,30 +134,78 @@ const Topic: React.FC<{ text: string; total: number }> = ({ text, total }) => {
   );
 };
 
-// The closing call to action, sliding up over the bottom of the take.
-const Banner: React.FC<{ text: string }> = ({ text }) => {
+// A pastel shape that drifts and turns a little, never still.
+const Floating: React.FC<{
+  src: string;
+  x: number;
+  y: number;
+  size: number;
+  rotate: number;
+  phase: number;
+}> = ({ src, x, y, size, rotate, phase }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps + phase;
+  return (
+    <Img
+      src={staticFile(src)}
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        width: size,
+        opacity: 0.7,
+        translate: `${Math.sin(t * 0.5) * 16}px ${Math.cos(t * 0.4) * 20}px`,
+        rotate: `${rotate + Math.sin(t * 0.3) * 6}deg`,
+      }}
+    />
+  );
+};
+
+// The ask as a running line along the bottom of the page.
+const TICKER_TOP = 1505;
+const Ticker: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  // Four identical copies; the strip slides left by one copy (a quarter of
+  // its width) every PERIOD frames and wraps, so the loop is seamless.
+  const PERIOD = 540;
+  const shift = -25 * ((frame % PERIOD) / PERIOD);
   return (
     <div
       style={{
         position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        padding: "22px 30px",
+        top: TICKER_TOP,
+        left: -20,
+        right: -20,
+        height: 64,
+        overflow: "hidden",
         backgroundColor: COLORS.green,
-        color: COLORS.white,
-        fontFamily: INTER_TIGHT,
-        letterSpacing: TIGHT_TRACKING,
-        fontWeight: 700,
-        fontSize: 36,
-        lineHeight: 1.15,
-        textAlign: "center",
-        textWrap: "balance",
-        translate: `0px ${interpolate(frame, [0, 12], [100, 0], clamp)}%`,
+        rotate: "-1.5deg",
+        boxShadow: "0 10px 24px rgba(27, 94, 52, 0.25)",
       }}
     >
-      💡 {text}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          height: 64,
+          display: "flex",
+          alignItems: "center",
+          whiteSpace: "nowrap",
+          translate: `${shift}% 0px`,
+          fontFamily: INTER_TIGHT,
+          fontWeight: 700,
+          fontSize: 34,
+          color: COLORS.white,
+        }}
+      >
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} style={{ paddingRight: 70, flexShrink: 0 }}>
+            💡 {text}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };
@@ -184,30 +233,22 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
         backgroundPosition: "18px 18px",
       }}
     >
-      {/* Pastel shapes peeking from behind the card, as on the carousels */}
-      <div
-        style={{
-          position: "absolute",
-          left: 720,
-          top: 190,
-          width: 440,
-          height: 380,
-          borderRadius: "42% 58% 63% 37% / 41% 44% 56% 59%",
-          backgroundColor: "rgba(232, 164, 168, 0.45)",
-          rotate: "-12deg",
-        }}
+      {/* The carousels' pastel pentagons, drifting slowly behind the card */}
+      <Floating
+        src="shapes/pentagon-pink.png"
+        x={730}
+        y={170}
+        size={420}
+        rotate={-12}
+        phase={0}
       />
-      <div
-        style={{
-          position: "absolute",
-          left: -130,
-          top: CARD.top + VIDEO_H - 120,
-          width: 420,
-          height: 360,
-          borderRadius: "58% 42% 37% 63% / 54% 59% 41% 46%",
-          backgroundColor: "rgba(168, 213, 176, 0.55)",
-          rotate: "18deg",
-        }}
+      <Floating
+        src="shapes/pentagon-mint.png"
+        x={-150}
+        y={CARD.top + VIDEO_H - 150}
+        size={400}
+        rotate={16}
+        phase={2.1}
       />
       <div
         style={{
@@ -265,14 +306,6 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           >
             {student.name} · {student.level.toLowerCase()}
           </div>
-          {extra.banner ? (
-            <Sequence
-              from={sec(clipEnd - (extra.bannerLast ?? 15))}
-              layout="none"
-            >
-              <Banner text={extra.banner} />
-            </Sequence>
-          ) : null}
         </div>
       </div>
       <Img
@@ -384,6 +417,12 @@ export const Split: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           </Sequence>
         );
       })}
+
+      {extra.ticker ? (
+        <Sequence durationInFrames={sec(clipEnd)} layout="none">
+          <Ticker text={extra.ticker} />
+        </Sequence>
+      ) : null}
 
       {end ? (
         <>

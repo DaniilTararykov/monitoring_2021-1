@@ -40,6 +40,10 @@ for (const weight of ["400", "500", "700"]) {
 export const CURSIVE = "Caveat";
 loadSubsets(CURSIVE, "caveat", "700");
 
+// The team's accent script (supplied as an OTF, kept out of Git).
+export const ACCENT = "Disruptors Script";
+loadFont({ family: ACCENT, url: staticFile("fonts/disruptors-script.otf") });
+
 // Display serif for big numbers and single words, as in the brand's carousels.
 export const SERIF = "Playfair Display";
 loadSubsets(SERIF, "playfair-display", "800");
