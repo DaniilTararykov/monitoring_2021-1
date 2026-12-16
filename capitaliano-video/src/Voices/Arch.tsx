@@ -32,7 +32,8 @@ const clamp = {
 const ARCH = { left: 195, top: 530, width: 690, height: 920 };
 const MAT = 14;
 const archRadius = (w: number) => `${w / 2}px ${w / 2}px 36px 36px`;
-const PLATE_TOP = ARCH.top + ARCH.height - 52;
+// Under the arch, clear of her face and the frame.
+const PLATE_TOP = ARCH.top + ARCH.height + 44;
 const TICKER_TOP = 1525;
 const FADE = 8;
 
