@@ -81,7 +81,8 @@ export type VoicesData = {
     | "review"
     | "magazine"
     | "stats"
-    | "split";
+    | "split"
+    | "arch";
   title: string;
   // Overrides the title card's kicker for the format.
   kicker?: string | null;

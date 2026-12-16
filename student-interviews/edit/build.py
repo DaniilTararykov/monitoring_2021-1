@@ -8,7 +8,7 @@ PAD_IN, PAD_OUT = 0.06, 0.14  # breathing room around kept words inside an answe
 HEAD, TAIL = 0.30, 0.60  # more room where an answer starts and ends, so no one is cut off
 
 # "face": approximate face centre in the 1080×1920 proxy (camera origin, avatars).
-FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR"}
+FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR", "PL"}
 STUDENTS = {
     "AI": {"face": [475, 1000], "file": "IMG_8993", "name": "Айка", "age": "23", "from": "Кыргызстан", "uni": "IULM", "program": "Fashion Communication & Luxury Strategies", "city": "Милан", "level": "Магистратура"},
     "EM": {"face": [475, 960], "file": "IMG_8994", "name": "Эмиль", "age": "23", "from": "Москва", "uni": "Università Cattolica", "program": "Global Business Management", "city": "Пьяченца", "level": "Магистратура"},
@@ -23,6 +23,7 @@ STUDENTS = {
     # Video reviews sent in by students; no age or home town given.
     "AN": {"face": [680, 980], "file": "IMG_2711", "name": "Анна", "age": "", "from": "", "uni": "UNIBO", "program": "Intelligent Embedded Control Systems", "city": "Чезена", "level": "Магистратура"},
     "AR": {"face": [760, 600], "file": "IMG_3909w", "name": "Арина", "age": "", "from": "", "uni": "", "program": "", "city": "", "level": "Магистратура"},
+    "PL": {"face": [490, 500], "file": "IMG_5099w", "name": "Полина", "age": "", "from": "", "uni": "Bocconi", "program": "", "city": "Милан", "level": "Магистратура"},
     "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
@@ -42,6 +43,38 @@ WORD_FIX = {
     "объемное,": "объёмное,", "Российском": "российском",
 }
 WORD_AT = {
+    ("IMG_5099w", 7.00): "Bocconi",
+    ("IMG_5099w", 13.08): "Capitaliano,",
+    ("IMG_5099w", 25.22): "",
+    ("IMG_5099w", 26.42): "",
+    ("IMG_5099w", 26.52): "",
+    ("IMG_5099w", 26.80): "",
+    ("IMG_5099w", 32.56): "Артёму,",
+    ("IMG_5099w", 37.80): "24/7",
+    ("IMG_5099w", 38.22): "",
+    ("IMG_5099w", 38.72): "",
+    ("IMG_5099w", 79.46): "Capitaliano,",
+    ("IMG_5099w", 89.66): "лучшие.",
+    ("IMG_5099w", 95.20): "UniMi",
+    ("IMG_5099w", 96.06): "Bocconi.",
+    ("IMG_5099w", 96.98): "UniMi",
+    ("IMG_5099w", 99.02): "Bocconi",
+    ("IMG_5099w", 100.30): "бизнес-школа",
+    ("IMG_5099w", 100.62): "",
+    ("IMG_5099w", 105.36): "Bocconi,",
+    ("IMG_5099w", 109.26): "бизнес-школа",
+    ("IMG_5099w", 109.70): "",
+    ("IMG_5099w", 121.92): "какой-то",
+    ("IMG_5099w", 122.18): "",
+    ("IMG_5099w", 124.58): "",
+    ("IMG_5099w", 125.48): "Но главное",
+    ("IMG_5099w", 138.80): "Capitaliano",
+    ("IMG_5099w", 143.30): "дольче",
+    ("IMG_5099w", 143.60): "вите",
+    ("IMG_5099w", 6.04): "университете",
+    ("IMG_5099w", 22.10): "стипендией,",
+    ("IMG_5099w", 122.36): "степени.",
+    ("IMG_5099w", 115.58): "всё",
     ("IMG_3909w", 16.74): "Capitaliano", ("IMG_3909w", 33.12): "три", ("IMG_3909w", 33.96): "четыре",
     ("IMG_3909w", 29.94): "моём", ("IMG_3909w", 39.48): "чётким", ("IMG_3909w", 54.74): "всё",
     ("IMG_3909w", 49.44): "", ("IMG_3909w", 49.54): "", ("IMG_3909w", 49.66): "", ("IMG_3909w", 49.84): "", ("IMG_3909w", 57.92): "все", ("IMG_3909w", 59.34): "всё", ("IMG_3909w", 59.62): "ещё",

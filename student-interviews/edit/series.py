@@ -459,3 +459,34 @@ VIDEOS["W2"] = {**VIDEOS["W1"], "format": "split",
 
 # W2 without the running "ШАНСЫ" line along the bottom.
 VIDEOS["W3"] = {**VIDEOS["W2"], "extra": {k: v for k, v in VIDEOS["W2"]["extra"].items() if k != "ticker"}}
+
+# Polina's review (Bocconi, Milan): her portrait take in an arched window, one
+# tidy caption line on a plate across the arch's foot, a handwritten topic by
+# the arch and a Milano postmark. Cuts are pauses only, plus a "Что я хочу
+# сказать?" aside, a false start "одна из" and a breath before "Но главное";
+# every edge sits in silence.
+VIDEOS["X1"] = {"format": "arch", "title": "Полина: отзыв о Capitaliano",
+                "cta": "Сопровождаем на всех этапах поступления в Италию", "endPhoto": "PL-portrait.jpg",
+                "cuts": [(0.0, 0.75), (5.6, 5.8), (9.2, 9.45), (13.3, 13.7), (15.0, 15.3), (22.15, 22.35), (25.4, 27.48),
+                         (32.2, 32.4), (36.35, 36.6), (43.2, 43.55), (48.95, 50.05), (53.5, 54.35),
+                         (65.65, 66.3), (68.4, 68.65), (74.0, 74.25), (75.0, 75.2), (78.05, 78.3),
+                         (90.55, 90.85), (97.0, 97.2), (111.64, 112.86), (123.0, 125.8), (136.7, 137.0)],
+                "extra": {
+                    "rubric": "Поступление в Италию 🇮🇹",
+                    "headline": "Как Полина поступила в Bocconi",
+                    "facts": ["📍 Милан", "🎓 Магистратура", "👤 Ментор Яна"],
+                    "ticker": "Напишите «ШАНСЫ» в комментариях — бесплатно оценим ваши шансы на поступление"},
+                "items": [
+    {S: "PL", "ranges": [(0.0, 150.70)], "props": [
+        ("всем", "topic", "знакомство"),
+        ("благодаря", "topic", "сопровождение"),
+        ("огромное", "topic", "команда"),
+        ("было", "topic", "сложности"),
+        ("пожелать", "topic", "совет"),
+        ("рассматривали", "topic", "выбор вуза"),
+        ("но главное", "topic", "верить в себя"),
+        ("поэтому", "topic", "спасибо")]},
+]}
+
+# X1 without the running "ШАНСЫ" line.
+VIDEOS["X2"] = {**VIDEOS["X1"], "extra": {k: v for k, v in VIDEOS["X1"]["extra"].items() if k != "ticker"}}

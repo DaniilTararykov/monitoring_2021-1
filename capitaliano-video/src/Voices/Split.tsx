@@ -135,7 +135,7 @@ const Topic: React.FC<{ text: string; total: number }> = ({ text, total }) => {
 };
 
 // A pastel shape that drifts and turns a little, never still.
-const Floating: React.FC<{
+export const Floating: React.FC<{
   src: string;
   x: number;
   y: number;
@@ -164,7 +164,10 @@ const Floating: React.FC<{
 
 // The ask as a running line along the bottom of the page.
 const TICKER_TOP = 1505;
-const Ticker: React.FC<{ text: string }> = ({ text }) => {
+export const Ticker: React.FC<{ text: string; top?: number }> = ({
+  text,
+  top = TICKER_TOP,
+}) => {
   const frame = useCurrentFrame();
   // Four identical copies; the strip slides left by one copy (a quarter of
   // its width) every PERIOD frames and wraps, so the loop is seamless.
@@ -174,7 +177,7 @@ const Ticker: React.FC<{ text: string }> = ({ text }) => {
     <div
       style={{
         position: "absolute",
-        top: TICKER_TOP,
+        top,
         left: -20,
         right: -20,
         height: 64,

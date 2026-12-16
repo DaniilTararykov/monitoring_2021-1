@@ -12,6 +12,8 @@ import V1 from "./V1.json";
 import W1 from "./W1.json";
 import W2 from "./W2.json";
 import W3 from "./W3.json";
+import X1 from "./X1.json";
+import X2 from "./X2.json";
 import type { VoicesData } from "../types";
 
 export const VOICES_DATA: VoicesData[] = [
@@ -28,4 +30,6 @@ export const VOICES_DATA: VoicesData[] = [
   W1 as VoicesData,
   W2 as VoicesData,
   W3 as VoicesData,
+  X1 as VoicesData,
+  X2 as VoicesData,
 ];
