@@ -474,7 +474,8 @@ VIDEOS["X1"] = {"format": "arch", "title": "Полина: отзыв о Capitali
                 "extra": {
                     "rubric": "Поступление в Италию 🇮🇹",
                     "headline": "Как Полина поступила в Bocconi",
-                    "facts": ["📍 Милан", "🎓 Магистратура", "👤 Ментор Яна"],
+                    "program": "📚 Global Law for Organizations, Business Enterprises and Institutions",
+                    "facts": ["🎓 Магистратура", "🗣 На английском", "👤 Ментор Яна"],
                     "ticker": "Напишите «ШАНСЫ» в комментариях — бесплатно оценим ваши шансы на поступление"},
                 "items": [
     {S: "PL", "ranges": [(0.0, 150.70)], "props": [

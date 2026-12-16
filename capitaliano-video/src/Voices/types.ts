@@ -94,6 +94,8 @@ export type VoicesData = {
   extra?: {
     rubric?: string;
     headline?: string;
+    // A line under the headline naming the programme.
+    program?: string;
     facts?: string[];
     // A running line along the bottom for the whole take.
     ticker?: string;

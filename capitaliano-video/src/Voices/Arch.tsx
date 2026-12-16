@@ -29,7 +29,7 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 
-const ARCH = { left: 180, top: 480, width: 720, height: 960 };
+const ARCH = { left: 195, top: 530, width: 690, height: 920 };
 const MAT = 14;
 const archRadius = (w: number) => `${w / 2}px ${w / 2}px 36px 36px`;
 const PLATE_TOP = ARCH.top + ARCH.height - 52;
@@ -364,7 +364,7 @@ export const Arch: React.FC<{ data: VoicesData; mediaBase: string }> = ({
         <div
           style={{
             position: "absolute",
-            top: 350,
+            top: 340,
             left: 70,
             right: 70,
             fontFamily: INTER_TIGHT,
@@ -378,11 +378,30 @@ export const Arch: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           {extra.headline}
         </div>
       ) : null}
+      {extra.program ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 400,
+            left: 70,
+            right: 70,
+            fontFamily: INTER_TIGHT,
+            letterSpacing: TIGHT_TRACKING,
+            fontWeight: 700,
+            fontSize: 26,
+            lineHeight: 1.2,
+            whiteSpace: "nowrap",
+            color: COLORS.green,
+          }}
+        >
+          {extra.program}
+        </div>
+      ) : null}
       {extra.facts ? (
         <div
           style={{
             position: "absolute",
-            top: 412,
+            top: extra.program ? 446 : 412,
             left: 70,
             display: "flex",
             gap: 12,
