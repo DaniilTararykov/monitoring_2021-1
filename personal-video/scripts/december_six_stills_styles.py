@@ -118,6 +118,63 @@ elif STYLE == "white":
         canvas = np.empty((H, W, 3), np.uint8); canvas[:] = BG; put(canvas, F(name, w, h), (X0 + X1) / 2, (Y0 + Y1) / 2)
         for _ in range(b - a): enc.stdin.write(canvas.tobytes())
 
+elif STYLE == "prints":
+    # own look: deep festive red, whole photos as white-bordered prints; on every beat a new print slaps down in the
+    # centre (2-frame overshoot), the last two stay behind it, shifted and tilted; a camera flash on every 4th beat;
+    # 10 fps "boil" like stop motion; the selfie closes it alone.
+    W, H, FPS = 1080, 1920, 30
+    import librosa
+    y, sr = librosa.load(AUD, sr=22050)
+    T0 = 0.07; END = 12.79 - T0
+    beats = [b - T0 for b in librosa.beat.beat_track(y=y, sr=sr, units="time")[1] if T0 - 0.01 <= b < 12.79]
+    hits = beats[::2] if len(beats) > 20 else beats
+    ORDER = ["glitter", "selfie", "red", "lamps", "water", "tree"]
+    seq = [ORDER[i % 6] for i in range(len(hits) - 1)] + ["selfie"]
+    if seq[-2] == "selfie": seq[-2] = "tree"
+    rng = np.random.default_rng(4)
+    pose = [(rng.uniform(-70, 70), rng.uniform(-90, 90), rng.uniform(-7, 7)) for _ in seq]
+    BG = np.array([58, 18, 16], np.float32)
+    bg = np.clip(BG[None, None] + rng.normal(0, 5, (H, W, 1)), 0, 255).astype(np.uint8)
+    yy, xx = np.mgrid[0:H, 0:W]; vig = 1 - 0.45 * (((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2) * 2.2
+    bg = (bg * vig[..., None]).astype(np.uint8)
+    def printed(name, scale):
+        ph = F(name, int(840 * scale), int(1180 * scale)); b = max(14, int(22 * scale))
+        im = Image.new("RGBA", (ph.shape[1] + 2 * b, ph.shape[0] + 2 * b), (246, 243, 236, 255))
+        im.paste(Image.fromarray(ph), (b, b)); return im
+    pc = {}
+    def layer(name, ang, scale):
+        k = (name, round(ang, 1), round(scale, 3))
+        if k not in pc:
+            if len(pc) > 200: pc.clear()
+            pc[k] = printed(name, scale).rotate(ang, Image.BICUBIC, expand=True)
+        return pc[k]
+    AUD_SS = T0
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-ss", str(T0), "-t", str(END), "-i", AUD, "-map", "0:v", "-map", "1:a",
+                            "-af", f"afade=t=out:st={END - 0.04:.3f}:d=0.04", "-c:v", "libx264", "-preset", "slow",
+                            "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-t", str(END),
+                            "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+    G = [rng.normal(0, 7, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(4)]
+    for f in range(int(round(END * FPS))):
+        t = f / FPS; i = max(j for j, h in enumerate(hits) if h <= t + 1e-6)
+        age = f - int(round(hits[i] * FPS)); boil = (f // 3) % 2
+        fr = Image.fromarray(bg).convert("RGBA")
+        final = i == len(hits) - 1
+        for j in ([i] if final else range(max(0, i - 2), i + 1)):
+            dx, dy, ang = pose[j] if j < i else (0, 0, pose[j][2] * 0.35)
+            if j < i: dx, dy = dx * (i - j), dy * (i - j)
+            sc = (1.08 if age == 0 else 1.03 if age == 1 else 1.0) if j == i else 0.94
+            if final: sc *= 1.06
+            L = layer(seq[j], ang + (0.4 if boil else -0.4), sc)
+            x, y = int(W / 2 + dx - L.width / 2 + (2 if boil else -2)), int(H / 2 + dy - L.height / 2)
+            sh = Image.new("RGBA", L.size, (0, 0, 0, 0)); sh.putalpha(L.getchannel("A").point(lambda v: v * 0.5))
+            fr.alpha_composite(sh.filter(__import__("PIL.ImageFilter", fromlist=["x"]).GaussianBlur(12)), (max(x + 10, 0), max(y + 18, 0))) if x + 10 >= 0 and y + 18 >= 0 else None
+            fr.alpha_composite(L, (max(x, 0), max(y, 0)), (max(0, -x), max(0, -y)))
+        a = np.asarray(fr.convert("RGB")).astype(np.float32)
+        if i % 4 == 0 and age < 2: a = a * 0.4 + 255 * 0.6 if age == 0 else a * 0.75 + 255 * 0.25
+        a += np.repeat(np.repeat(G[f % 4], 2, 0), 2, 1)
+        enc.stdin.write(np.clip(a, 0, 255).astype(np.uint8).tobytes())
+
 else:  # swap
     import cv2
     W, H, FPS, END, HOLD = 1440, 1080, 30, 16.0, 5
