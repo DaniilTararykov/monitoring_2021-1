@@ -9,7 +9,7 @@ Every photo is shown whole, in its own proportions (fitted inside the window / t
 
   python december_six_stills_styles.py <img_dir> <style> <audio_src.mp4> <out.mp4> [layout.json]
 """
-import json, math, subprocess, sys
+import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -104,7 +104,7 @@ elif STYLE == "yellowlive":
     # flows, the paintings "breathe" (slow liquid warp), the selfie drifts like a hand-held shot.
     import cv2
     W, H, FPS, HOLD, END = 1080, 1920, 30, 6, 9.32
-    BG = (252, 226, 114); RT = (7.3, 7.97)
+    BG = (249, 246, 251) if os.environ.get("WHITE") else (252, 226, 114); RT = (7.3, 7.97)
     CUTS = [0, 1.4, 2.4, 3.2, 5.0, 6.0, 6.8, 7.2, END]
     SHOTS = ["selfie", "glitter", "lamps", "water", "red", "tree", "lamps", "selfie"]
     BURST = ["red", "water", "glitter", "tree", "lamps", "selfie"]
@@ -123,7 +123,7 @@ elif STYLE == "yellowlive":
     def lights(img, thr):
         lum = img.mean(2); m = (lum > thr).astype(np.uint8)
         n, lab = cv2.connectedComponents(m); return n, lab
-    LAB = {"tree": lights(BASE["tree"], 215), "lamps": lights(BASE["lamps"], 225)}
+    LAB = {"lamps": lights(BASE["lamps"], 225)}
     PH = {k: rng.uniform(0, 6.28, LAB[k][0] + 1) for k in LAB}
     FQ = {k: rng.uniform(5, 13, LAB[k][0] + 1) for k in LAB}
     def alive(name, t):
@@ -134,7 +134,8 @@ elif STYLE == "yellowlive":
             return out * (1 + 0.025 * math.sin(t * 2.1))
         if name == "glitter":                                 # liquid flow (no sparkle dots: client asked)
             n = noise_field(h, w, t, 7, 7, 1.3) * 6; return warp(img, n[..., 0], n[..., 1])
-        if name in ("tree", "lamps"):                         # twinkle / flicker with glow
+        if name == "tree": return img                         # tree stays as shot (client asked: no twinkle)
+        if name in ("tree", "lamps"):                         # flicker with glow
             n, lab = LAB[name]; amp = np.ones(n + 1, np.float32)
             amp[1:] = 0.55 + 0.45 * np.sin(t * FQ[name][1:] + PH[name][1:]) if name == "tree" else \
                 0.85 + 0.15 * np.sin(t * FQ[name][1:] * 2.3 + PH[name][1:]) * np.sin(t * 3.1 + PH[name][1:])
