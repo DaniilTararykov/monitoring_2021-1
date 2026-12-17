@@ -352,7 +352,9 @@ export const FacesStrip: React.FC<{
   active: string | null;
   students: Record<string, StudentInfo>;
   mediaBase: string;
-}> = ({ order, active, students, mediaBase }) => {
+  // Without faces each student is a plain dot: progress, but no photos.
+  dots?: boolean;
+}> = ({ order, active, students, mediaBase, dots }) => {
   const index = active ? order.indexOf(active) : -1;
   return (
     <div
@@ -370,6 +372,22 @@ export const FacesStrip: React.FC<{
     >
       {order.map((sid) => {
         const on = sid === active;
+        if (dots) {
+          return (
+            <div
+              key={sid}
+              style={{
+                width: on ? 26 : 16,
+                height: on ? 26 : 16,
+                borderRadius: "50%",
+                backgroundColor: on ? COLORS.green : COLORS.white,
+                border: on ? `4px solid ${COLORS.white}` : "none",
+                boxShadow: "0 3px 10px rgba(0, 0, 0, 0.25)",
+                flexShrink: 0,
+              }}
+            />
+          );
+        }
         return (
           <div
             key={sid}

@@ -94,6 +94,7 @@ export const Voices: React.FC<VoicesProps> = ({ data, mediaBase }) => {
                   active={it.student}
                   students={data.students}
                   mediaBase={mediaBase}
+                  dots={data.format === "reviews"}
                 />
               ) : null}
               {it.bubble ? (
