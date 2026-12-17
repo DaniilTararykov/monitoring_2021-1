@@ -98,6 +98,76 @@ if STYLE == "yellow":
         put(canvas, F(name, int(W * g), int(H * 0.62 * g / 0.85)), W / 2, H / 2)
         enc.stdin.write(canvas.tobytes())
 
+elif STYLE == "yellowlive":
+    # the yellow look exactly as before (centred window growing in 5 fps steps, same cuts, burst, whole photos),
+    # but every photo is alive inside its frame: tree lights twinkle, bulbs flicker and glow, glitter sparkles and
+    # flows, the paintings "breathe" (slow liquid warp), the selfie drifts like a hand-held shot.
+    import cv2
+    W, H, FPS, HOLD, END = 1080, 1920, 30, 6, 9.32
+    BG = (252, 226, 114); RT = (7.3, 7.97)
+    CUTS = [0, 1.4, 2.4, 3.2, 5.0, 6.0, 6.8, 7.2, END]
+    SHOTS = ["selfie", "glitter", "lamps", "water", "red", "tree", "lamps", "selfie"]
+    BURST = ["red", "water", "glitter", "tree", "lamps", "selfie"]
+    MW, MH = 918, 1190
+    rng = np.random.default_rng(12)
+    BASE = {n: fit(n, MW, MH).astype(np.float32) for n in ["selfie", "glitter", "lamps", "water", "red", "tree"]}
+    def noise_field(h, w, t, seed, cells=6, speed=0.5):
+        """smooth 2-channel noise in time: blend of random grids at integer keyframes"""
+        k = t * speed; a = int(np.floor(k)); f = k - a; f = f * f * (3 - 2 * f)
+        g = lambda i: np.random.default_rng(seed * 1000 + i).normal(0, 1, (cells, cells, 2)).astype(np.float32)
+        grid = g(a) * (1 - f) + g(a + 1) * f
+        return cv2.resize(grid, (w, h), interpolation=cv2.INTER_CUBIC)
+    def warp(img, dx, dy):
+        h, w = img.shape[:2]; xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        return cv2.remap(img, xs + dx, ys + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    def lights(img, thr):
+        lum = img.mean(2); m = (lum > thr).astype(np.uint8)
+        n, lab = cv2.connectedComponents(m); return n, lab
+    LAB = {"tree": lights(BASE["tree"], 215), "lamps": lights(BASE["lamps"], 225)}
+    PH = {k: rng.uniform(0, 6.28, LAB[k][0] + 1) for k in LAB}
+    FQ = {k: rng.uniform(5, 13, LAB[k][0] + 1) for k in LAB}
+    def alive(name, t):
+        img = BASE[name]; h, w = img.shape[:2]
+        if name in ("water", "red"):                          # breathing painting
+            n = noise_field(h, w, t, 3 if name == "water" else 5, 5, 0.9) * (7 if name == "water" else 5)
+            out = warp(img, n[..., 0], n[..., 1])
+            return out * (1 + 0.025 * math.sin(t * 2.1))
+        if name == "glitter":                                 # liquid flow + sparkle
+            n = noise_field(h, w, t, 7, 7, 1.3) * 6; out = warp(img, n[..., 0], n[..., 1])
+            sp = np.random.default_rng(int(t * 30)).random((h // 3, w // 3)).astype(np.float32)
+            sp = cv2.resize((sp > 0.985).astype(np.float32), (w, h), interpolation=cv2.INTER_NEAREST)
+            sp = cv2.GaussianBlur(sp, (0, 0), 1.6) * 3
+            return out * (1 + 0.15 * sp[..., None]) + 120 * sp[..., None]
+        if name in ("tree", "lamps"):                         # twinkle / flicker with glow
+            n, lab = LAB[name]; amp = np.ones(n + 1, np.float32)
+            amp[1:] = 0.55 + 0.45 * np.sin(t * FQ[name][1:] + PH[name][1:]) if name == "tree" else \
+                0.85 + 0.15 * np.sin(t * FQ[name][1:] * 2.3 + PH[name][1:]) * np.sin(t * 3.1 + PH[name][1:])
+            m = amp[lab]; m[lab == 0] = 0
+            glow = cv2.GaussianBlur((lab > 0).astype(np.float32) * m, (0, 0), 9 if name == "tree" else 28)
+            out = img.copy(); on = lab > 0
+            out[on] = img[on] * (0.35 + 0.65 * m[on][:, None])
+            g = 1.0 if name == "tree" else (1 + 0.06 * math.sin(t * 9) * math.sin(t * 4.3))
+            return out * g + glow[..., None] * np.array([255, 225, 170]) * (0.9 if name == "tree" else 1.4)
+        # selfie: hand-held drift (tiny rotation / shift, 3 % overscan)
+        a = 0.7 * math.sin(t * 1.7) + 0.3 * math.sin(t * 4.1); sx = 6 * math.sin(t * 1.3); sy = 5 * math.sin(t * 2.2 + 1)
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), a, 1.035); M[:, 2] += (sx, sy)
+        return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    enc = encoder(W, H, FPS, END)
+    for i in range(int(round(END * FPS))):
+        t = i / FPS; rt = RT[0] <= t < RT[1]
+        tq = t if rt else (i // HOLD) * HOLD / FPS
+        s = max(k for k, c in enumerate(CUTS[:-1]) if tq >= c - 1e-6)
+        name = BURST[(i // 2) % len(BURST)] if rt else SHOTS[s]
+        g = 0.29 + 0.56 * min(1.0, tq / 2.8)
+        bw, bh = int(W * g), int(H * 0.62 * g / 0.85)
+        img = np.clip(alive(name, t), 0, 255).astype(np.uint8)
+        sc = min(bw / img.shape[1], bh / img.shape[0])
+        img = cv2.resize(img, (max(2, int(img.shape[1] * sc)) // 2 * 2, max(2, int(img.shape[0] * sc)) // 2 * 2),
+                         interpolation=cv2.INTER_AREA)
+        canvas = np.empty((H, W, 3), np.uint8); canvas[:] = BG
+        put(canvas, img, W / 2, H / 2)
+        enc.stdin.write(canvas.tobytes())
+
 elif STYLE in ("yellowmove", "yellowzoom"):
     # yellow look with motion: the window still grows 29% -> 85% over 2.8 s, but now smoothly at 30 fps; every photo
     # slides in (alternating sides, 0.3 s ease-out with a small turn), then floats: drifts up, sways +-1.5 deg,
