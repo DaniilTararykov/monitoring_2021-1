@@ -293,6 +293,7 @@ def build(vid, spec, tdir, photos):
         words, dur = load_words(tdir, st["file"])
         item_start = t
         item_caps = []
+        seen = set()
         lead = it.get("bubbleLead", 0.0)
         ranges = it["ranges"]
         for ri, rng in enumerate(ranges):
@@ -304,7 +305,7 @@ def build(vid, spec, tdir, photos):
             # A range keeps every word that starts inside it.
             kept = ([w for w in words if w["e"] > a0 + 0.05 and w["s"] < b0 - 0.1] if exact
                     else [w for w in words if a0 - 0.05 <= w["s"] < b0])
-            a, b = kept[0]["s"], kept[-1]["e"]
+            a, b = (kept[0]["s"], kept[-1]["e"]) if kept else (a0, b0)
             src_from = max(0.0, a - (HEAD if first else PAD_IN))
             src_to = min(dur, b + (TAIL if last else PAD_OUT))
             # Never pull in a neighbouring word that the edit leaves out.
@@ -332,9 +333,13 @@ def build(vid, spec, tdir, photos):
             if mute_until is not None:
                 seg["muteUntil"] = round(mute_until, 3)
             segments.append(seg)
-            if item_caps and kept[0]["w"].strip()[:1].isupper() and item_caps[-1]["text"].endswith(","):
+            if item_caps and kept and kept[0]["w"].strip()[:1].isupper() and item_caps[-1]["text"].endswith(","):
                 item_caps[-1]["text"] = item_caps[-1]["text"][:-1] + "."
             for w in kept:
+                # A word that spans a cut between exact ranges shows once.
+                if exact and (w["s"], w["e"]) in seen:
+                    continue
+                seen.add((w["s"], w["e"]))
                 text = word_text(st["file"], w)
                 if not text:
                     continue

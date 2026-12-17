@@ -136,7 +136,13 @@ export const Voices: React.FC<VoicesProps> = ({ data, mediaBase }) => {
         );
       })}
 
-      <VoiceCaptions captions={data.captions} hidden={hidden} />
+      <VoiceCaptions
+        captions={data.captions}
+        hidden={hidden}
+        cuts={data.segments
+          .filter((s) => s.cut === "switch")
+          .map((s) => s.at - WIPE_HALF_SEC)}
+      />
       {data.items.map((it, i) =>
         it.kind === "end" ? null : (
           <Sequence

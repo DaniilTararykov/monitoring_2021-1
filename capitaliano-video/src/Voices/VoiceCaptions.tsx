@@ -81,18 +81,32 @@ export const VoiceCaptions: React.FC<{
   // Pin the plate's top edge here instead of centring it in the caption row,
   // for close-ups where the row would reach the chin.
   top?: number;
-}> = ({ captions, hidden, top }) => {
+  // Timeline times (s) where the picture cuts: a caption page never runs
+  // across one, so a new shot always starts with its own words.
+  cuts?: number[];
+}> = ({ captions, hidden, top, cuts = [] }) => {
   const { fps } = useVideoConfig();
   const pages = useMemo(
     () =>
       createTikTokStyleCaptions({
-        captions: captions.map((c) => ({
-          ...c,
-          pageBreakAfter: c.pageBreakAfter || /[.?!…»]$/.test(c.text.trim()),
-        })),
+        captions: captions.map((c, i) => {
+          const next = captions[i + 1];
+          const cutBetween =
+            next !== undefined &&
+            cuts.some(
+              (t) => t * 1000 > c.startMs && t * 1000 <= next.startMs + 1,
+            );
+          return {
+            ...c,
+            pageBreakAfter:
+              c.pageBreakAfter ||
+              cutBetween ||
+              /[.?!…»]$/.test(c.text.trim()),
+          };
+        }),
         combineTokensWithinMilliseconds: SWITCH_CAPTIONS_EVERY_MS,
       }).pages,
-    [captions],
+    [captions, cuts],
   );
   return (
     <AbsoluteFill>
@@ -106,12 +120,16 @@ export const VoiceCaptions: React.FC<{
         const nextHidden = Math.min(
           ...hidden.map(([a]) => a).filter((a) => a > start),
         );
+        const nextCut = Math.min(
+          ...cuts.filter((t) => t > start + 0.05),
+        );
         const from = Math.round(start * fps);
         const end = Math.round(
           Math.min(
             next ? (next.startMs / 1000) * fps : Infinity,
             ((page.startMs + page.durationMs) / 1000 + 0.35) * fps,
             nextHidden * fps,
+            nextCut * fps,
           ),
         );
         if (end - from <= 0) {
