@@ -71,6 +71,7 @@ export const Voices: React.FC<VoicesProps> = ({ data, mediaBase }) => {
         segments={data.segments}
         students={data.students}
         mediaBase={mediaBase}
+        soft={data.format === "reviews"}
       />
 
       {data.items.map((it, i) => {
