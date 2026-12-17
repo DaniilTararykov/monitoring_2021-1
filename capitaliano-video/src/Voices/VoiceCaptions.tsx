@@ -21,6 +21,10 @@ const Page: React.FC<{ page: TikTokPage; durationInFrames: number }> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const now = page.startMs + (frame / fps) * 1000;
+  const fade = Math.max(
+    0.5,
+    Math.min(FADE_FRAMES, Math.floor(durationInFrames / 2) - 0.5),
+  );
   return (
     <div
       style={{
@@ -40,7 +44,8 @@ const Page: React.FC<{ page: TikTokPage; durationInFrames: number }> = ({
         letterSpacing: TIGHT_TRACKING,
         opacity: interpolate(
           frame,
-          [0, FADE_FRAMES, durationInFrames - FADE_FRAMES, durationInFrames],
+          // A short page (cut off by a switch) fades faster.
+          [0, fade, durationInFrames - fade, durationInFrames],
           [0, 1, 1, 0],
           { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
         ),

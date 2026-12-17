@@ -141,7 +141,7 @@ export const Voices: React.FC<VoicesProps> = ({ data, mediaBase }) => {
         hidden={hidden}
         cuts={data.segments
           .filter((s) => s.cut === "switch")
-          .map((s) => s.at - WIPE_HALF_SEC)}
+          .map((s) => s.at)}
       />
       {data.items.map((it, i) =>
         it.kind === "end" ? null : (
