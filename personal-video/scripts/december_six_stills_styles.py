@@ -9,7 +9,7 @@ Every photo is shown whole, in its own proportions (fitted inside the window / t
 
   python december_six_stills_styles.py <img_dir> <style> <audio_src.mp4> <out.mp4> [layout.json]
 """
-import json, subprocess, sys
+import json, math, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -97,6 +97,58 @@ if STYLE == "yellow":
         canvas = np.empty((H, W, 3), np.uint8); canvas[:] = BG
         put(canvas, F(name, int(W * g), int(H * 0.62 * g / 0.85)), W / 2, H / 2)
         enc.stdin.write(canvas.tobytes())
+
+elif STYLE in ("yellowmove", "yellowzoom"):
+    # yellow look with motion: the window still grows 29% -> 85% over 2.8 s, but now smoothly at 30 fps; every photo
+    # slides in (alternating sides, 0.3 s ease-out with a small turn), then floats: drifts up, sways +-1.5 deg,
+    # grows 4 %, and pulses on every beat of the track. yellowzoom also moves the picture inside the frame
+    # (slow push-in 0 -> 9 % with a pan), the frame itself keeps the photo's proportions.
+    from PIL import ImageFilter
+    import librosa
+    W, H, FPS, END = 1080, 1920, 30, 9.32
+    BG = (252, 226, 114); RT = (7.3, 7.97)
+    CUTS = [0, 1.4, 2.4, 3.2, 5.0, 6.0, 6.8, 7.2, END]
+    SHOTS = ["selfie", "glitter", "lamps", "water", "red", "tree", "lamps", "selfie"]
+    BURST = ["red", "water", "glitter", "tree", "lamps", "selfie"]
+    wav = OUT + ".wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", AUD, "-ac", "1", "-ar", "22050", wav], check=True)
+    yv, sr = librosa.load(wav, sr=22050); BEATS = librosa.beat.beat_track(y=yv, sr=sr, units="time")[1]
+    import os; os.remove(wav)
+    DIRS = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    rng = np.random.default_rng(9); ANG = [rng.uniform(-2.5, 2.5) for _ in SHOTS]
+    ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
+    def framed(name, bw, bh, z, pan):
+        im = SRC[PIC[name][0]]; iw, ih = im.size; sc = min(bw / iw, bh / ih)
+        w, h = max(2, int(iw * sc)), max(2, int(ih * sc))
+        if z > 1:                                            # push-in inside the frame, frame size unchanged
+            cw, ch = iw / z, ih / z; x = (iw - cw) * (0.5 + 0.5 * pan[0]); y = (ih - ch) * (0.5 + 0.5 * pan[1])
+            im = im.crop((int(x), int(y), int(x + cw), int(y + ch)))
+        return im.resize((w, h), Image.BICUBIC).convert("RGBA")
+    enc = encoder(W, H, FPS, END)
+    base = Image.new("RGBA", (W, H), BG + (255,))
+    for i in range(int(round(END * FPS))):
+        t = i / FPS; rt = RT[0] <= t < RT[1]
+        s = max(k for k, c in enumerate(CUTS[:-1]) if t >= c - 1e-6); u = t - CUTS[s]; dur = CUTS[s + 1] - CUTS[s]
+        g = 0.29 + 0.56 * ease(t / 2.8) if t < 2.8 else 0.85
+        pulse = max([0.0] + [0.045 * (1 - (t - b) / 0.18) for b in BEATS if 0 <= t - b < 0.18])
+        if rt:
+            k = (i // 2) % len(BURST); name = BURST[k]; dx = dy = 0; ang = rng.uniform(-4, 4); scl = 1.0 + pulse; z = 1.0; pan = (0, 0)
+        else:
+            name = SHOTS[s]; e = ease(u / 0.3); d = DIRS[s % 4]
+            dx, dy = d[0] * 320 * (1 - e), d[1] * 420 * (1 - e) - 34 * u
+            ang = ANG[s] + (1 - e) * 7 * (1 if s % 2 else -1) + 1.5 * math.sin(u * 2.3)
+            scl = (1 + 0.04 * u / dur) * (1 + pulse)
+            z = 1 + 0.09 * u / dur if STYLE == "yellowzoom" else 1.0
+            pan = ((-1) ** s * u / dur * 0.6, (-1) ** (s // 2) * u / dur * 0.4)
+        ph = framed(name, int(W * g * scl), int(H * 0.62 * g / 0.85 * scl), z, pan).rotate(ang, Image.BICUBIC, expand=True)
+        fr = base.copy()
+        sh = Image.new("RGBA", ph.size, (90, 60, 0, 0)); sh.putalpha(ph.getchannel("A").point(lambda v: v * 0.35))
+        sh = sh.filter(ImageFilter.GaussianBlur(14))
+        x, y = int(W / 2 + dx - ph.width / 2), int(H / 2 + dy - ph.height / 2)
+        for img, ox, oy in ((sh, 12, 22), (ph, 0, 0)):
+            X, Y = x + ox, y + oy; x0, y0 = max(X, 0), max(Y, 0); x1, y1 = min(X + img.width, W), min(Y + img.height, H)
+            if x1 > x0 and y1 > y0: fr.alpha_composite(img.crop((x0 - X, y0 - Y, x1 - X, y1 - Y)), (x0, y0))
+        enc.stdin.write(np.asarray(fr.convert("RGB")).tobytes())
 
 elif STYLE == "white":
     W, H, FPS = 1080, 1920, 30
