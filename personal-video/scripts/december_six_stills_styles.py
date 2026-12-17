@@ -132,12 +132,8 @@ elif STYLE == "yellowlive":
             n = noise_field(h, w, t, 3 if name == "water" else 5, 5, 0.9) * (7 if name == "water" else 5)
             out = warp(img, n[..., 0], n[..., 1])
             return out * (1 + 0.025 * math.sin(t * 2.1))
-        if name == "glitter":                                 # liquid flow + sparkle
-            n = noise_field(h, w, t, 7, 7, 1.3) * 6; out = warp(img, n[..., 0], n[..., 1])
-            sp = np.random.default_rng(int(t * 30)).random((h // 3, w // 3)).astype(np.float32)
-            sp = cv2.resize((sp > 0.985).astype(np.float32), (w, h), interpolation=cv2.INTER_NEAREST)
-            sp = cv2.GaussianBlur(sp, (0, 0), 1.6) * 3
-            return out * (1 + 0.15 * sp[..., None]) + 120 * sp[..., None]
+        if name == "glitter":                                 # liquid flow (no sparkle dots: client asked)
+            n = noise_field(h, w, t, 7, 7, 1.3) * 6; return warp(img, n[..., 0], n[..., 1])
         if name in ("tree", "lamps"):                         # twinkle / flicker with glow
             n, lab = LAB[name]; amp = np.ones(n + 1, np.float32)
             amp[1:] = 0.55 + 0.45 * np.sin(t * FQ[name][1:] + PH[name][1:]) if name == "tree" else \
