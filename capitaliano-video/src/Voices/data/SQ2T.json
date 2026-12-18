@@ -5,12 +5,42 @@
  "kicker": null,
  "question": null,
  "music": null,
- "props": [],
+ "props": [
+  {
+   "kind": "chip",
+   "label": "1|Чего вы хотите?",
+   "at": 2.4,
+   "until": 22.95,
+   "slot": 0
+  },
+  {
+   "kind": "chip",
+   "label": "2|Зачем вам эти деньги?",
+   "at": 3.18,
+   "until": 22.95,
+   "slot": 1
+  },
+  {
+   "kind": "chip",
+   "label": "3|Что дадите взамен?",
+   "at": 4.98,
+   "until": 22.95,
+   "slot": 2
+  },
+  {
+   "kind": "chip",
+   "label": "!Её ответ|быть амбассадором итальянской культуры и языка",
+   "at": 11.22,
+   "until": 22.95,
+   "slot": 3
+  }
+ ],
  "extra": {
   "rubric": "MAECI",
   "kicker": "Её совет",
   "headline": "Знать, зачем вам стипендия",
   "slide": "8/9",
+  "side": "Шпаргалка для мотивационного письма",
   "tall": true
  },
  "durationSec": 22.95,

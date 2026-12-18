@@ -108,6 +108,8 @@ export type VoicesData = {
     slide?: string;
     // Square clip in Instagram's 4:5 (1080×1350) instead of 1:1.
     tall?: boolean;
+    // Square clip: the title of the side column that "chip" props fill.
+    side?: string;
   } | null;
   durationSec: number;
   durationInFrames: number;

@@ -1,20 +1,32 @@
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  Sequence,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { COLORS, INTER_TIGHT, TIGHT_TRACKING } from "../Capitaliano/brand";
 import { lines, Plate } from "./Arch";
 import { Track } from "./Track";
-import type { VoicesData } from "./types";
+import type { Prop, VoicesData } from "./types";
 
-// A square video slide for a carousel, in the look of its still slides: the
-// pill, a green kicker, a headline, her take in a white frame and one caption
-// line under it. Nothing moves but the captions.
+// A video slide for a carousel, in the look of its still slides: the pill, a
+// green kicker, a headline, her take in a white frame and one caption line
+// under it. With "chip" props the frame narrows to her face and a side
+// column fills in card by card as she talks (a timeline, a checklist).
+// 1080 square, or 1350 for Instagram's 4:5.
 
-// The window fills the slide's height between the headline and the caption:
-// 1080 square or 1350 for Instagram's 4:5.
-const WIN = { left: 60, top: 290, width: 960 };
+const TOP = 290;
 const MAT = 10;
-const SCALE = WIN.width / 1080;
-// Source rows shown start just above her head; a taller window shows more of her.
-const srcTop = (height: number) => (height > 700 ? 130 : 265);
+const SCALE = 960 / 1080;
+const FACE_X = 540;
+const SIDE_W = 360;
+const GAP = 24;
+
+const clamp = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+} as const;
 
 const Blob: React.FC<{
   color: string;
@@ -38,21 +50,122 @@ const Blob: React.FC<{
   />
 );
 
+// One card of the side column: a big line (a date, a number) and a small one.
+// "!" before the big line paints it red.
+const Chip: React.FC<{ label: string; at: number }> = ({ label, at }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps - at;
+  const show = interpolate(t, [0, 0.3], [0, 1], clamp);
+  const [rawBig, small] = label.split("|");
+  const red = rawBig.startsWith("!");
+  const big = red ? rawBig.slice(1) : rawBig;
+  return (
+    <div
+      style={{
+        opacity: show,
+        translate: `${(1 - show) * 24}px 0`,
+        padding: "16px 20px",
+        borderRadius: 22,
+        backgroundColor: COLORS.white,
+        border: `3px solid ${red ? COLORS.red : "rgba(47, 141, 79, 0.35)"}`,
+        boxShadow: "0 8px 20px rgba(27, 94, 52, 0.12)",
+        fontFamily: INTER_TIGHT,
+        letterSpacing: TIGHT_TRACKING,
+      }}
+    >
+      <div
+        style={{
+          fontWeight: 700,
+          fontSize: 38,
+          lineHeight: 1.05,
+          color: red ? COLORS.red : COLORS.green,
+        }}
+      >
+        {big}
+      </div>
+      <div
+        style={{
+          fontWeight: 500,
+          fontSize: 26,
+          lineHeight: 1.2,
+          marginTop: 4,
+          color: "#3a3a3a",
+        }}
+      >
+        {small}
+      </div>
+    </div>
+  );
+};
+
+const Side: React.FC<{
+  title?: string;
+  chips: Prop[];
+  left: number;
+  top: number;
+  height: number;
+}> = ({ title, chips, left, top, height }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left,
+        top,
+        width: SIDE_W,
+        height,
+        display: "flex",
+        flexDirection: "column",
+        gap: 14,
+      }}
+    >
+      {title ? (
+        <div
+          style={{
+            fontFamily: INTER_TIGHT,
+            fontWeight: 700,
+            fontSize: 28,
+            lineHeight: 1.15,
+            color: COLORS.darkGreen,
+            marginBottom: 4,
+          }}
+        >
+          {title}
+        </div>
+      ) : null}
+      {chips
+        .filter((c) => t >= c.at)
+        .map((c, i) => (
+          <Chip key={i} label={c.label} at={c.at} />
+        ))}
+    </div>
+  );
+};
+
 export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
   data,
   mediaBase,
 }) => {
   const { fps, height: H } = useVideoConfig();
-  const winH = H - 464;
-  const SRC_TOP = srcTop(winH);
   const sec = (s: number) => Math.round(s * fps);
   const extra = data.extra ?? {};
   const captionLines = lines(data);
+  const chips = (data.props ?? []).filter((p) => p.kind === "chip");
+  const side = chips.length > 0;
+  const winH = H - 464;
+  const winW = side ? 960 - SIDE_W - GAP : 960;
+  // Source rows shown start just above her head; a taller window shows more.
+  const srcTop = winH > 700 ? 130 : 265;
+  // A narrow window keeps her face in the middle.
+  const srcLeft = side ? FACE_X * SCALE - winW / 2 : 0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.cream }}>
       <Blob color="#A3CCAE" x={830} y={-170} w={380} h={420} r={22} />
-      <Blob color="#EBAAAD" x={-140} y={860} w={380} h={320} r={12} />
+      <Blob color="#EBAAAD" x={-140} y={H - 220} w={380} h={320} r={12} />
 
       <div
         style={{
@@ -123,9 +236,9 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
       <div
         style={{
           position: "absolute",
-          left: WIN.left - MAT,
-          top: WIN.top - MAT,
-          width: WIN.width + 2 * MAT,
+          left: 60 - MAT,
+          top: TOP - MAT,
+          width: winW + 2 * MAT,
           height: winH + 2 * MAT,
           padding: MAT,
           boxSizing: "border-box",
@@ -138,7 +251,7 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
         <div
           style={{
             position: "relative",
-            width: WIN.width,
+            width: winW,
             height: winH,
             borderRadius: 32,
             overflow: "hidden",
@@ -147,9 +260,9 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           <div
             style={{
               position: "absolute",
-              left: 0,
-              top: -SRC_TOP * SCALE,
-              width: WIN.width,
+              left: -srcLeft,
+              top: -srcTop * SCALE,
+              width: 960,
               height: 1920 * SCALE,
             }}
           >
@@ -162,6 +275,16 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           </div>
         </div>
       </div>
+
+      {side ? (
+        <Side
+          title={extra.side}
+          chips={chips}
+          left={60 + winW + GAP}
+          top={TOP}
+          height={winH}
+        />
+      ) : null}
 
       {captionLines.map((words, i) => {
         const next = captionLines[i + 1];
@@ -177,7 +300,7 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             durationInFrames={Math.max(1, to - from)}
             layout="none"
           >
-            <Plate words={words} top={WIN.top + winH + 30} />
+            <Plate words={words} top={TOP + winH + 30} />
           </Sequence>
         );
       })}

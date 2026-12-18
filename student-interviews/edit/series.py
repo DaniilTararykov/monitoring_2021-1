@@ -518,11 +518,21 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
 
 # Two square video slides for the MAECI carousel, with lines the reel leaves out.
 VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
-                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Успела впритык", "slide": "7/9"},
-                 "items": [{S: "MD", "ranges": [(33.80, 48.40, "x")]}]}
+                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Успела впритык", "slide": "7/9",
+                           "side": "Её сроки"},
+                 "items": [{S: "MD", "ranges": [(33.80, 48.40, "x")], "props": [
+                     ("ждала", "chip", "6.08|подала на визу"),
+                     ("21", "chip", "21.09|выдали визу"),
+                     ("29", "chip", "29.09|прилетела в Италию"),
+                     ("уложилась", "chip", "!15.11|дедлайн для полной суммы ✓")]}]}
 VIDEOS["SQ2"] = {"format": "square", "title": "MAECI: мотивация",
-                 "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "8/9"},
-                 "items": [{S: "MC", "ranges": [(44.20, 67.15, "x")]}]}
+                 "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "8/9",
+                           "side": "Шпаргалка для мотивационного письма"},
+                 "items": [{S: "MC", "ranges": [(44.20, 67.15, "x")], "props": [
+                     ("хотите", "chip", "1|Чего вы хотите?"),
+                     ("чего", "chip", "2|Зачем вам эти деньги?"),
+                     ("готовы", "chip", "3|Что дадите взамен?"),
+                     ("амбассадором", "chip", "!Её ответ|быть амбассадором итальянской культуры и языка")]}]}
 # The same clips in Instagram's 4:5.
 VIDEOS["SQ1T"] = {**VIDEOS["SQ1"], "extra": {**VIDEOS["SQ1"]["extra"], "tall": True}}
 VIDEOS["SQ2T"] = {**VIDEOS["SQ2"], "extra": {**VIDEOS["SQ2"]["extra"], "tall": True}}

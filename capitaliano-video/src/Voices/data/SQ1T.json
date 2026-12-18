@@ -5,12 +5,42 @@
  "kicker": null,
  "question": null,
  "music": null,
- "props": [],
+ "props": [
+  {
+   "kind": "chip",
+   "label": "6.08|подала на визу",
+   "at": 0.64,
+   "until": 14.6,
+   "slot": 0
+  },
+  {
+   "kind": "chip",
+   "label": "21.09|выдали визу",
+   "at": 3.04,
+   "until": 14.6,
+   "slot": 1
+  },
+  {
+   "kind": "chip",
+   "label": "29.09|прилетела в Италию",
+   "at": 8.1,
+   "until": 14.6,
+   "slot": 2
+  },
+  {
+   "kind": "chip",
+   "label": "!15.11|дедлайн для полной суммы ✓",
+   "at": 11.58,
+   "until": 14.6,
+   "slot": 3
+  }
+ ],
  "extra": {
   "rubric": "MAECI",
   "kicker": "Её история",
   "headline": "Успела впритык",
   "slide": "7/9",
+  "side": "Её сроки",
   "tall": true
  },
  "durationSec": 14.6,
