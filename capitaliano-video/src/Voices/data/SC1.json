@@ -9,49 +9,56 @@
   {
    "kind": "step",
    "label": "Конкурс",
-   "at": 0.04,
-   "until": 10.4,
+   "at": 0.1,
+   "until": 10.5,
    "slot": 0
   },
   {
    "kind": "note",
    "label": "Одна из шести — наша студентка",
-   "at": 19.92,
-   "until": 20.9,
-   "slot": 0
+   "at": 9.52,
+   "until": 10.5,
+   "slot": 1
   },
   {
    "kind": "step",
    "label": "Ожидание",
-   "at": 20.98,
-   "until": 43.88,
+   "at": 10.58,
+   "until": 33.48,
    "slot": 0
   },
   {
    "kind": "note",
    "label": "DSU — региональная стипендия по доходу семьи",
-   "at": 25.04,
-   "until": 43.88,
+   "at": 14.64,
+   "until": 33.48,
    "slot": 1
   },
   {
    "kind": "step",
    "label": "Результат",
-   "at": 39.62,
-   "until": 43.88,
+   "at": 29.22,
+   "until": 33.48,
    "slot": 2
   },
   {
    "kind": "stamp",
    "label": "VINCITORE",
-   "at": 43.12,
-   "until": 43.88,
+   "at": 32.72,
+   "until": 33.48,
    "slot": 3
   },
   {
    "kind": "note",
    "label": "Артём — куратор Capitaliano",
-   "at": 57.35,
+   "at": 46.95,
+   "until": 50.53,
+   "slot": 0
+  },
+  {
+   "kind": "step",
+   "label": "Совет",
+   "at": 50.57,
    "until": 60.93,
    "slot": 0
   }
@@ -61,30 +68,14 @@
   "steps": [
    "Конкурс",
    "Ожидание",
-   "Результат"
+   "Результат",
+   "Совет"
   ],
   "who": "🎓 Ева, студентка Capitaliano"
  },
  "durationSec": 64.53,
  "durationInFrames": 1936,
  "students": {
-  "MC": {
-   "face": [
-    540,
-    680
-   ],
-   "file": "MAECI_C",
-   "name": "Студентка",
-   "age": "",
-   "from": "",
-   "uni": "",
-   "program": "",
-   "city": "Падуя",
-   "level": "Магистратура",
-   "female": true,
-   "avatar": "avatars/MC.jpg",
-   "photo": null
-  },
   "MA2": {
    "face": [
     540,
@@ -118,74 +109,91 @@
    "female": true,
    "avatar": "avatars/MB.jpg",
    "photo": null
+  },
+  "MC": {
+   "face": [
+    540,
+    680
+   ],
+   "file": "MAECI_C",
+   "name": "Студентка",
+   "age": "",
+   "from": "",
+   "uni": "",
+   "program": "",
+   "city": "Падуя",
+   "level": "Магистратура",
+   "female": true,
+   "avatar": "avatars/MC.jpg",
+   "photo": null
   }
  },
  "order": [
-  "MC",
   "MA2",
-  "MB"
+  "MB",
+  "MC"
  ],
  "segments": [
-  {
-   "src": "MAECI_C.mp4",
-   "from": 0.6,
-   "to": 4.42,
-   "at": 0.0,
-   "student": "MC",
-   "item": 0,
-   "cut": "start"
-  },
-  {
-   "src": "MAECI_C.mp4",
-   "from": 4.72,
-   "to": 11.3,
-   "at": 3.82,
-   "student": "MC",
-   "item": 0,
-   "cut": "jump"
-  },
   {
    "src": "MAECI_A.mp4",
    "from": 19.3,
    "to": 29.8,
-   "at": 10.4,
+   "at": 0.0,
    "student": "MA2",
-   "item": 1,
-   "cut": "switch"
+   "item": 0,
+   "cut": "start"
   },
   {
    "src": "MAECI_B.mp4",
    "from": 110.88,
    "to": 129.34,
-   "at": 20.9,
+   "at": 10.5,
    "student": "MB",
-   "item": 2,
+   "item": 1,
    "cut": "switch"
   },
   {
    "src": "MAECI_B.mp4",
    "from": 129.68,
    "to": 134.2,
-   "at": 39.36,
+   "at": 28.96,
    "student": "MB",
-   "item": 2,
+   "item": 1,
    "cut": "jump"
   },
   {
    "src": "MAECI_B.mp4",
    "from": 77.53,
    "to": 86.4,
-   "at": 43.88,
+   "at": 33.48,
    "student": "MB",
-   "item": 3,
+   "item": 2,
    "cut": "jump"
   },
   {
    "src": "MAECI_B.mp4",
    "from": 140.12,
    "to": 148.3,
-   "at": 52.75,
+   "at": 42.35,
    "student": "MB",
+   "item": 3,
+   "cut": "jump"
+  },
+  {
+   "src": "MAECI_C.mp4",
+   "from": 0.6,
+   "to": 4.42,
+   "at": 50.53,
+   "student": "MC",
+   "item": 4,
+   "cut": "switch"
+  },
+  {
+   "src": "MAECI_C.mp4",
+   "from": 4.72,
+   "to": 11.3,
+   "at": 54.35,
+   "student": "MC",
    "item": 4,
    "cut": "jump"
   }
@@ -193,32 +201,32 @@
  "items": [
   {
    "kind": "clip",
-   "student": "MC",
-   "start": 0.0,
-   "end": 10.4
-  },
-  {
-   "kind": "clip",
    "student": "MA2",
-   "start": 10.4,
-   "end": 20.9
+   "start": 0.0,
+   "end": 10.5
   },
   {
    "kind": "clip",
    "student": "MB",
-   "start": 20.9,
-   "end": 43.88
+   "start": 10.5,
+   "end": 33.48
   },
   {
    "kind": "clip",
    "student": "MB",
-   "start": 43.88,
-   "end": 52.75
+   "start": 33.48,
+   "end": 42.35
   },
   {
    "kind": "clip",
    "student": "MB",
-   "start": 52.75,
+   "start": 42.35,
+   "end": 50.53
+  },
+  {
+   "kind": "clip",
+   "student": "MC",
+   "start": 50.53,
    "end": 60.93
   },
   {
@@ -230,1288 +238,1288 @@
  ],
  "captions": [
   {
-   "text": " Мой",
-   "startMs": 40,
-   "endMs": 560,
-   "timestampMs": 300,
-   "confidence": 0.9
-  },
-  {
-   "text": " совет,",
-   "startMs": 560,
-   "endMs": 960,
-   "timestampMs": 760,
-   "confidence": 0.9
-  },
-  {
-   "text": " в",
-   "startMs": 1080,
-   "endMs": 1340,
-   "timestampMs": 1210,
-   "confidence": 0.9
-  },
-  {
-   "text": " принципе,",
-   "startMs": 1340,
-   "endMs": 1620,
-   "timestampMs": 1480,
-   "confidence": 0.9
-  },
-  {
-   "text": " всем,",
-   "startMs": 1780,
-   "endMs": 1980,
-   "timestampMs": 1880,
-   "confidence": 0.9
-  },
-  {
-   "text": " кто",
-   "startMs": 2160,
-   "endMs": 2240,
-   "timestampMs": 2200,
-   "confidence": 0.9
-  },
-  {
-   "text": " хочет",
-   "startMs": 2240,
-   "endMs": 2520,
-   "timestampMs": 2380,
-   "confidence": 0.9
-  },
-  {
-   "text": " подаваться",
-   "startMs": 2520,
-   "endMs": 2960,
-   "timestampMs": 2740,
-   "confidence": 0.9
-  },
-  {
-   "text": " на",
-   "startMs": 2960,
-   "endMs": 3100,
-   "timestampMs": 3030,
-   "confidence": 0.9
-  },
-  {
-   "text": " MAECI.",
-   "startMs": 3100,
-   "endMs": 3600,
-   "timestampMs": 3350,
-   "confidence": 0.9
-  },
-  {
-   "text": " Первое,",
-   "startMs": 3820,
-   "endMs": 4180,
-   "timestampMs": 4000,
-   "confidence": 0.9
-  },
-  {
-   "text": " ни",
-   "startMs": 4260,
-   "endMs": 4360,
-   "timestampMs": 4310,
-   "confidence": 0.9
-  },
-  {
-   "text": " в",
-   "startMs": 4360,
-   "endMs": 4440,
-   "timestampMs": 4400,
-   "confidence": 0.9
-  },
-  {
-   "text": " коем",
-   "startMs": 4440,
-   "endMs": 4580,
-   "timestampMs": 4510,
-   "confidence": 0.9
-  },
-  {
-   "text": " случае",
-   "startMs": 4580,
-   "endMs": 4840,
-   "timestampMs": 4710,
-   "confidence": 0.9
-  },
-  {
-   "text": " не",
-   "startMs": 4840,
-   "endMs": 4960,
-   "timestampMs": 4900,
-   "confidence": 0.9
-  },
-  {
-   "text": " рассчитывайте",
-   "startMs": 4960,
-   "endMs": 5520,
-   "timestampMs": 5240,
-   "confidence": 0.9
-  },
-  {
-   "text": " на",
-   "startMs": 5520,
-   "endMs": 5660,
-   "timestampMs": 5590,
-   "confidence": 0.9
-  },
-  {
-   "text": " то,",
-   "startMs": 5660,
-   "endMs": 5760,
-   "timestampMs": 5710,
-   "confidence": 0.9
-  },
-  {
-   "text": " что",
-   "startMs": 5780,
-   "endMs": 5920,
-   "timestampMs": 5850,
-   "confidence": 0.9
-  },
-  {
-   "text": " вы",
-   "startMs": 5920,
-   "endMs": 6020,
-   "timestampMs": 5970,
-   "confidence": 0.9
-  },
-  {
-   "text": " получите",
-   "startMs": 6020,
-   "endMs": 6480,
-   "timestampMs": 6250,
-   "confidence": 0.9
-  },
-  {
-   "text": " эту",
-   "startMs": 6480,
-   "endMs": 6760,
-   "timestampMs": 6620,
-   "confidence": 0.9
-  },
-  {
-   "text": " стипендию,",
-   "startMs": 6760,
-   "endMs": 7260,
-   "timestampMs": 7010,
-   "confidence": 0.9
-  },
-  {
-   "text": " потому",
-   "startMs": 7300,
-   "endMs": 7540,
-   "timestampMs": 7420,
-   "confidence": 0.9
-  },
-  {
-   "text": " что",
-   "startMs": 7540,
-   "endMs": 7780,
-   "timestampMs": 7660,
-   "confidence": 0.9
-  },
-  {
-   "text": " в",
-   "startMs": 7780,
-   "endMs": 7900,
-   "timestampMs": 7840,
-   "confidence": 0.9
-  },
-  {
-   "text": " моём",
-   "startMs": 7900,
-   "endMs": 8120,
-   "timestampMs": 8010,
-   "confidence": 0.9
-  },
-  {
-   "text": " случае",
-   "startMs": 8120,
-   "endMs": 8460,
-   "timestampMs": 8290,
-   "confidence": 0.9
-  },
-  {
-   "text": " это",
-   "startMs": 8460,
-   "endMs": 8680,
-   "timestampMs": 8570,
-   "confidence": 0.9
-  },
-  {
-   "text": " было",
-   "startMs": 8680,
-   "endMs": 8880,
-   "timestampMs": 8780,
-   "confidence": 0.9
-  },
-  {
-   "text": " слабоумие",
-   "startMs": 8880,
-   "endMs": 9480,
-   "timestampMs": 9180,
-   "confidence": 0.9
-  },
-  {
-   "text": " и",
-   "startMs": 9480,
-   "endMs": 9800,
-   "timestampMs": 9640,
-   "confidence": 0.9
-  },
-  {
-   "text": " отвага.",
-   "startMs": 9800,
-   "endMs": 10300,
-   "timestampMs": 10050,
-   "confidence": 0.9,
-   "pageBreakAfter": true
-  },
-  {
    "text": " MAECI",
-   "startMs": 10500,
-   "endMs": 11020,
-   "timestampMs": 10760,
+   "startMs": 100,
+   "endMs": 620,
+   "timestampMs": 360,
    "confidence": 0.9
   },
   {
    "text": " –",
-   "startMs": 11020,
-   "endMs": 11100,
-   "timestampMs": 11060,
+   "startMs": 620,
+   "endMs": 700,
+   "timestampMs": 660,
    "confidence": 0.9
   },
   {
    "text": " это",
-   "startMs": 11100,
-   "endMs": 11140,
-   "timestampMs": 11120,
+   "startMs": 700,
+   "endMs": 740,
+   "timestampMs": 720,
    "confidence": 0.9
   },
   {
    "text": " стипендия",
-   "startMs": 11140,
-   "endMs": 11580,
-   "timestampMs": 11360,
+   "startMs": 740,
+   "endMs": 1180,
+   "timestampMs": 960,
    "confidence": 0.9
   },
   {
    "text": " итальянского",
-   "startMs": 11580,
-   "endMs": 12080,
-   "timestampMs": 11830,
+   "startMs": 1180,
+   "endMs": 1680,
+   "timestampMs": 1430,
    "confidence": 0.9
   },
   {
    "text": " МИДа",
-   "startMs": 12080,
-   "endMs": 12280,
-   "timestampMs": 12180,
+   "startMs": 1680,
+   "endMs": 1880,
+   "timestampMs": 1780,
    "confidence": 0.9
   },
   {
    "text": " для",
-   "startMs": 12280,
-   "endMs": 12420,
-   "timestampMs": 12350,
+   "startMs": 1880,
+   "endMs": 2020,
+   "timestampMs": 1950,
    "confidence": 0.9
   },
   {
    "text": " иностранных",
-   "startMs": 12420,
-   "endMs": 12900,
-   "timestampMs": 12660,
+   "startMs": 2020,
+   "endMs": 2500,
+   "timestampMs": 2260,
    "confidence": 0.9
   },
   {
    "text": " студентов,",
-   "startMs": 12900,
-   "endMs": 13420,
-   "timestampMs": 13160,
+   "startMs": 2500,
+   "endMs": 3020,
+   "timestampMs": 2760,
    "confidence": 0.9
   },
   {
    "text": " она",
-   "startMs": 13560,
-   "endMs": 13620,
-   "timestampMs": 13590,
+   "startMs": 3160,
+   "endMs": 3220,
+   "timestampMs": 3190,
    "confidence": 0.9
   },
   {
    "text": " даётся",
-   "startMs": 13620,
-   "endMs": 14040,
-   "timestampMs": 13830,
+   "startMs": 3220,
+   "endMs": 3640,
+   "timestampMs": 3430,
    "confidence": 0.9
   },
   {
    "text": " тем,",
-   "startMs": 14040,
-   "endMs": 14380,
-   "timestampMs": 14210,
+   "startMs": 3640,
+   "endMs": 3980,
+   "timestampMs": 3810,
    "confidence": 0.9
   },
   {
    "text": " кто",
-   "startMs": 14500,
-   "endMs": 14680,
-   "timestampMs": 14590,
+   "startMs": 4100,
+   "endMs": 4280,
+   "timestampMs": 4190,
    "confidence": 0.9
   },
   {
    "text": " поступает",
-   "startMs": 14680,
-   "endMs": 15200,
-   "timestampMs": 14940,
+   "startMs": 4280,
+   "endMs": 4800,
+   "timestampMs": 4540,
    "confidence": 0.9
   },
   {
    "text": " на",
-   "startMs": 15200,
-   "endMs": 15300,
-   "timestampMs": 15250,
+   "startMs": 4800,
+   "endMs": 4900,
+   "timestampMs": 4850,
    "confidence": 0.9
   },
   {
    "text": " магистратуру,",
-   "startMs": 15300,
-   "endMs": 15920,
-   "timestampMs": 15610,
+   "startMs": 4900,
+   "endMs": 5520,
+   "timestampMs": 5210,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 16000,
-   "endMs": 16020,
-   "timestampMs": 16010,
+   "startMs": 5600,
+   "endMs": 5620,
+   "timestampMs": 5610,
    "confidence": 0.9
   },
   {
    "text": " докторантуру",
-   "startMs": 16020,
-   "endMs": 16760,
-   "timestampMs": 16390,
+   "startMs": 5620,
+   "endMs": 6360,
+   "timestampMs": 5990,
    "confidence": 0.9
   },
   {
    "text": " или",
-   "startMs": 16760,
-   "endMs": 17060,
-   "timestampMs": 16910,
+   "startMs": 6360,
+   "endMs": 6660,
+   "timestampMs": 6510,
    "confidence": 0.9
   },
   {
    "text": " на",
-   "startMs": 17060,
-   "endMs": 17180,
-   "timestampMs": 17120,
+   "startMs": 6660,
+   "endMs": 6780,
+   "timestampMs": 6720,
    "confidence": 0.9
   },
   {
    "text": " творческие",
-   "startMs": 17180,
-   "endMs": 17580,
-   "timestampMs": 17380,
+   "startMs": 6780,
+   "endMs": 7180,
+   "timestampMs": 6980,
    "confidence": 0.9
   },
   {
    "text": " специальности,",
-   "startMs": 17580,
-   "endMs": 18380,
-   "timestampMs": 17980,
+   "startMs": 7180,
+   "endMs": 7980,
+   "timestampMs": 7580,
    "confidence": 0.9
   },
   {
    "text": " и",
-   "startMs": 18560,
-   "endMs": 18960,
-   "timestampMs": 18760,
+   "startMs": 8160,
+   "endMs": 8560,
+   "timestampMs": 8360,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 18960,
-   "endMs": 19100,
-   "timestampMs": 19030,
+   "startMs": 8560,
+   "endMs": 8700,
+   "timestampMs": 8630,
    "confidence": 0.9
   },
   {
    "text": " этом",
-   "startMs": 19100,
-   "endMs": 19220,
-   "timestampMs": 19160,
+   "startMs": 8700,
+   "endMs": 8820,
+   "timestampMs": 8760,
    "confidence": 0.9
   },
   {
    "text": " году",
-   "startMs": 19220,
-   "endMs": 19440,
-   "timestampMs": 19330,
+   "startMs": 8820,
+   "endMs": 9040,
+   "timestampMs": 8930,
    "confidence": 0.9
   },
   {
    "text": " было",
-   "startMs": 19440,
-   "endMs": 19660,
-   "timestampMs": 19550,
+   "startMs": 9040,
+   "endMs": 9260,
+   "timestampMs": 9150,
    "confidence": 0.9
   },
   {
    "text": " всего",
-   "startMs": 19660,
-   "endMs": 19920,
-   "timestampMs": 19790,
+   "startMs": 9260,
+   "endMs": 9520,
+   "timestampMs": 9390,
    "confidence": 0.9
   },
   {
    "text": " 6",
-   "startMs": 19920,
-   "endMs": 20200,
-   "timestampMs": 20060,
+   "startMs": 9520,
+   "endMs": 9800,
+   "timestampMs": 9660,
    "confidence": 0.9
   },
   {
    "text": " победителей.",
-   "startMs": 20200,
-   "endMs": 20800,
-   "timestampMs": 20500,
+   "startMs": 9800,
+   "endMs": 10400,
+   "timestampMs": 10100,
    "confidence": 0.9,
    "pageBreakAfter": true
   },
   {
    "text": " Мне",
-   "startMs": 20980,
-   "endMs": 21240,
-   "timestampMs": 21110,
+   "startMs": 10580,
+   "endMs": 10840,
+   "timestampMs": 10710,
    "confidence": 0.9
   },
   {
    "text": " было",
-   "startMs": 21240,
-   "endMs": 21440,
-   "timestampMs": 21340,
+   "startMs": 10840,
+   "endMs": 11040,
+   "timestampMs": 10940,
    "confidence": 0.9
   },
   {
    "text": " сложно",
-   "startMs": 21440,
-   "endMs": 21760,
-   "timestampMs": 21600,
+   "startMs": 11040,
+   "endMs": 11360,
+   "timestampMs": 11200,
    "confidence": 0.9
   },
   {
    "text": " достать",
-   "startMs": 21760,
-   "endMs": 22040,
-   "timestampMs": 21900,
+   "startMs": 11360,
+   "endMs": 11640,
+   "timestampMs": 11500,
    "confidence": 0.9
   },
   {
    "text": " некоторые",
-   "startMs": 22040,
-   "endMs": 22400,
-   "timestampMs": 22220,
+   "startMs": 11640,
+   "endMs": 12000,
+   "timestampMs": 11820,
    "confidence": 0.9
   },
   {
    "text": " из",
-   "startMs": 22400,
-   "endMs": 22540,
-   "timestampMs": 22470,
+   "startMs": 12000,
+   "endMs": 12140,
+   "timestampMs": 12070,
    "confidence": 0.9
   },
   {
    "text": " документов,",
-   "startMs": 22540,
-   "endMs": 23140,
-   "timestampMs": 22840,
+   "startMs": 12140,
+   "endMs": 12740,
+   "timestampMs": 12440,
    "confidence": 0.9
   },
   {
    "text": " и",
-   "startMs": 23140,
-   "endMs": 23460,
-   "timestampMs": 23300,
+   "startMs": 12740,
+   "endMs": 13060,
+   "timestampMs": 12900,
    "confidence": 0.9
   },
   {
    "text": " поэтому",
-   "startMs": 23460,
-   "endMs": 23880,
-   "timestampMs": 23670,
+   "startMs": 13060,
+   "endMs": 13480,
+   "timestampMs": 13270,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 23880,
-   "endMs": 24080,
-   "timestampMs": 23980,
+   "startMs": 13480,
+   "endMs": 13680,
+   "timestampMs": 13580,
    "confidence": 0.9
   },
   {
    "text": " решила",
-   "startMs": 24080,
-   "endMs": 24360,
-   "timestampMs": 24220,
+   "startMs": 13680,
+   "endMs": 13960,
+   "timestampMs": 13820,
    "confidence": 0.9
   },
   {
    "text": " не",
-   "startMs": 24360,
-   "endMs": 24480,
-   "timestampMs": 24420,
+   "startMs": 13960,
+   "endMs": 14080,
+   "timestampMs": 14020,
    "confidence": 0.9
   },
   {
    "text": " подаваться",
-   "startMs": 24480,
-   "endMs": 24900,
-   "timestampMs": 24690,
+   "startMs": 14080,
+   "endMs": 14500,
+   "timestampMs": 14290,
    "confidence": 0.9
   },
   {
    "text": " на",
-   "startMs": 24900,
-   "endMs": 25040,
-   "timestampMs": 24970,
+   "startMs": 14500,
+   "endMs": 14640,
+   "timestampMs": 14570,
    "confidence": 0.9
   },
   {
    "text": " DSU",
-   "startMs": 25040,
-   "endMs": 25380,
-   "timestampMs": 25210,
+   "startMs": 14640,
+   "endMs": 14980,
+   "timestampMs": 14810,
    "confidence": 0.9
   },
   {
    "text": " и",
-   "startMs": 25380,
-   "endMs": 25480,
-   "timestampMs": 25430,
+   "startMs": 14980,
+   "endMs": 15080,
+   "timestampMs": 15030,
    "confidence": 0.9
   },
   {
    "text": " просто",
-   "startMs": 25480,
-   "endMs": 25720,
-   "timestampMs": 25600,
+   "startMs": 15080,
+   "endMs": 15320,
+   "timestampMs": 15200,
    "confidence": 0.9
   },
   {
    "text": " ждать",
-   "startMs": 25720,
-   "endMs": 26080,
-   "timestampMs": 25900,
+   "startMs": 15320,
+   "endMs": 15680,
+   "timestampMs": 15500,
    "confidence": 0.9
   },
   {
    "text": " стипендию",
-   "startMs": 26080,
-   "endMs": 26660,
-   "timestampMs": 26370,
+   "startMs": 15680,
+   "endMs": 16260,
+   "timestampMs": 15970,
    "confidence": 0.9
   },
   {
    "text": " MAECI.",
-   "startMs": 26660,
-   "endMs": 26900,
-   "timestampMs": 26780,
+   "startMs": 16260,
+   "endMs": 16500,
+   "timestampMs": 16380,
    "confidence": 0.9
   },
   {
    "text": " Но",
-   "startMs": 27240,
-   "endMs": 27320,
-   "timestampMs": 27280,
+   "startMs": 16840,
+   "endMs": 16920,
+   "timestampMs": 16880,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 27320,
-   "endMs": 27420,
-   "timestampMs": 27370,
+   "startMs": 16920,
+   "endMs": 17020,
+   "timestampMs": 16970,
    "confidence": 0.9
   },
   {
    "text": " ни",
-   "startMs": 27420,
-   "endMs": 27540,
-   "timestampMs": 27480,
+   "startMs": 17020,
+   "endMs": 17140,
+   "timestampMs": 17080,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 27540,
-   "endMs": 27620,
-   "timestampMs": 27580,
+   "startMs": 17140,
+   "endMs": 17220,
+   "timestampMs": 17180,
    "confidence": 0.9
   },
   {
    "text": " коем",
-   "startMs": 27620,
-   "endMs": 27780,
-   "timestampMs": 27700,
+   "startMs": 17220,
+   "endMs": 17380,
+   "timestampMs": 17300,
    "confidence": 0.9
   },
   {
    "text": " случае",
-   "startMs": 27780,
-   "endMs": 28040,
-   "timestampMs": 27910,
+   "startMs": 17380,
+   "endMs": 17640,
+   "timestampMs": 17510,
    "confidence": 0.9
   },
   {
    "text": " не",
-   "startMs": 28040,
-   "endMs": 28160,
-   "timestampMs": 28100,
+   "startMs": 17640,
+   "endMs": 17760,
+   "timestampMs": 17700,
    "confidence": 0.9
   },
   {
    "text": " рассчитывала",
-   "startMs": 28160,
-   "endMs": 28620,
-   "timestampMs": 28390,
+   "startMs": 17760,
+   "endMs": 18220,
+   "timestampMs": 17990,
    "confidence": 0.9
   },
   {
    "text": " на",
-   "startMs": 28620,
-   "endMs": 28740,
-   "timestampMs": 28680,
+   "startMs": 18220,
+   "endMs": 18340,
+   "timestampMs": 18280,
    "confidence": 0.9
   },
   {
    "text": " то,",
-   "startMs": 28740,
-   "endMs": 28840,
-   "timestampMs": 28790,
+   "startMs": 18340,
+   "endMs": 18440,
+   "timestampMs": 18390,
    "confidence": 0.9
   },
   {
    "text": " что",
-   "startMs": 28900,
-   "endMs": 29000,
-   "timestampMs": 28950,
+   "startMs": 18500,
+   "endMs": 18600,
+   "timestampMs": 18550,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 29000,
-   "endMs": 29100,
-   "timestampMs": 29050,
+   "startMs": 18600,
+   "endMs": 18700,
+   "timestampMs": 18650,
    "confidence": 0.9
   },
   {
    "text": " смогу",
-   "startMs": 29100,
-   "endMs": 29400,
-   "timestampMs": 29250,
+   "startMs": 18700,
+   "endMs": 19000,
+   "timestampMs": 18850,
    "confidence": 0.9
   },
   {
    "text": " её",
-   "startMs": 29400,
-   "endMs": 29540,
-   "timestampMs": 29470,
+   "startMs": 19000,
+   "endMs": 19140,
+   "timestampMs": 19070,
    "confidence": 0.9
   },
   {
    "text": " получить.",
-   "startMs": 29540,
-   "endMs": 29980,
-   "timestampMs": 29760,
+   "startMs": 19140,
+   "endMs": 19580,
+   "timestampMs": 19360,
    "confidence": 0.9
   },
   {
    "text": " В",
-   "startMs": 30420,
-   "endMs": 30660,
-   "timestampMs": 30540,
+   "startMs": 20020,
+   "endMs": 20260,
+   "timestampMs": 20140,
    "confidence": 0.9
   },
   {
    "text": " моём",
-   "startMs": 30660,
-   "endMs": 30880,
-   "timestampMs": 30770,
+   "startMs": 20260,
+   "endMs": 20480,
+   "timestampMs": 20370,
    "confidence": 0.9
   },
   {
    "text": " случае",
-   "startMs": 30880,
-   "endMs": 31220,
-   "timestampMs": 31050,
+   "startMs": 20480,
+   "endMs": 20820,
+   "timestampMs": 20650,
    "confidence": 0.9
   },
   {
    "text": " мне",
-   "startMs": 31220,
-   "endMs": 31420,
-   "timestampMs": 31320,
+   "startMs": 20820,
+   "endMs": 21020,
+   "timestampMs": 20920,
    "confidence": 0.9
   },
   {
    "text": " очень",
-   "startMs": 31420,
-   "endMs": 31760,
-   "timestampMs": 31590,
+   "startMs": 21020,
+   "endMs": 21360,
+   "timestampMs": 21190,
    "confidence": 0.9
   },
   {
    "text": " не",
-   "startMs": 31760,
-   "endMs": 31900,
-   "timestampMs": 31830,
+   "startMs": 21360,
+   "endMs": 21500,
+   "timestampMs": 21430,
    "confidence": 0.9
   },
   {
    "text": " хотелось",
-   "startMs": 31900,
-   "endMs": 32260,
-   "timestampMs": 32080,
+   "startMs": 21500,
+   "endMs": 21860,
+   "timestampMs": 21680,
    "confidence": 0.9
   },
   {
    "text": " платить",
-   "startMs": 32260,
-   "endMs": 32560,
-   "timestampMs": 32410,
+   "startMs": 21860,
+   "endMs": 22160,
+   "timestampMs": 22010,
    "confidence": 0.9
   },
   {
    "text": " за",
-   "startMs": 32560,
-   "endMs": 32680,
-   "timestampMs": 32620,
+   "startMs": 22160,
+   "endMs": 22280,
+   "timestampMs": 22220,
    "confidence": 0.9
   },
   {
    "text": " университет,",
-   "startMs": 32680,
-   "endMs": 33360,
-   "timestampMs": 33020,
+   "startMs": 22280,
+   "endMs": 22960,
+   "timestampMs": 22620,
    "confidence": 0.9
   },
   {
    "text": " и",
-   "startMs": 33460,
-   "endMs": 33620,
-   "timestampMs": 33540,
+   "startMs": 23060,
+   "endMs": 23220,
+   "timestampMs": 23140,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 33620,
-   "endMs": 33840,
-   "timestampMs": 33730,
+   "startMs": 23220,
+   "endMs": 23440,
+   "timestampMs": 23330,
    "confidence": 0.9
   },
   {
    "text": " уже",
-   "startMs": 33840,
-   "endMs": 34140,
-   "timestampMs": 33990,
+   "startMs": 23440,
+   "endMs": 23740,
+   "timestampMs": 23590,
    "confidence": 0.9
   },
   {
    "text": " смирилась",
-   "startMs": 34140,
-   "endMs": 35140,
-   "timestampMs": 34640,
+   "startMs": 23740,
+   "endMs": 24740,
+   "timestampMs": 24240,
    "confidence": 0.9
   },
   {
    "text": " с",
-   "startMs": 35140,
-   "endMs": 35320,
-   "timestampMs": 35230,
+   "startMs": 24740,
+   "endMs": 24920,
+   "timestampMs": 24830,
    "confidence": 0.9
   },
   {
    "text": " этим",
-   "startMs": 35320,
-   "endMs": 35580,
-   "timestampMs": 35450,
+   "startMs": 24920,
+   "endMs": 25180,
+   "timestampMs": 25050,
    "confidence": 0.9
   },
   {
    "text": " и",
-   "startMs": 35580,
-   "endMs": 35860,
-   "timestampMs": 35720,
+   "startMs": 25180,
+   "endMs": 25460,
+   "timestampMs": 25320,
    "confidence": 0.9
   },
   {
    "text": " была",
-   "startMs": 35860,
-   "endMs": 36080,
-   "timestampMs": 35970,
+   "startMs": 25460,
+   "endMs": 25680,
+   "timestampMs": 25570,
    "confidence": 0.9
   },
   {
    "text": " готова",
-   "startMs": 36080,
-   "endMs": 36480,
-   "timestampMs": 36280,
+   "startMs": 25680,
+   "endMs": 26080,
+   "timestampMs": 25880,
    "confidence": 0.9
   },
   {
    "text": " к",
-   "startMs": 36480,
-   "endMs": 36560,
-   "timestampMs": 36520,
+   "startMs": 26080,
+   "endMs": 26160,
+   "timestampMs": 26120,
    "confidence": 0.9
   },
   {
    "text": " тому,",
-   "startMs": 36560,
-   "endMs": 36740,
-   "timestampMs": 36650,
+   "startMs": 26160,
+   "endMs": 26340,
+   "timestampMs": 26250,
    "confidence": 0.9
   },
   {
    "text": " что",
-   "startMs": 36880,
-   "endMs": 36980,
-   "timestampMs": 36930,
+   "startMs": 26480,
+   "endMs": 26580,
+   "timestampMs": 26530,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 36980,
-   "endMs": 37080,
-   "timestampMs": 37030,
+   "startMs": 26580,
+   "endMs": 26680,
+   "timestampMs": 26630,
    "confidence": 0.9
   },
   {
    "text": " не",
-   "startMs": 37080,
-   "endMs": 37140,
-   "timestampMs": 37110,
+   "startMs": 26680,
+   "endMs": 26740,
+   "timestampMs": 26710,
    "confidence": 0.9
   },
   {
    "text": " получу",
-   "startMs": 37140,
-   "endMs": 37480,
-   "timestampMs": 37310,
+   "startMs": 26740,
+   "endMs": 27080,
+   "timestampMs": 26910,
    "confidence": 0.9
   },
   {
    "text": " MAECI",
-   "startMs": 37480,
-   "endMs": 37720,
-   "timestampMs": 37600,
+   "startMs": 27080,
+   "endMs": 27320,
+   "timestampMs": 27200,
    "confidence": 0.9
   },
   {
    "text": " или",
-   "startMs": 37920,
-   "endMs": 38060,
-   "timestampMs": 37990,
+   "startMs": 27520,
+   "endMs": 27660,
+   "timestampMs": 27590,
    "confidence": 0.9
   },
   {
    "text": " буду",
-   "startMs": 38060,
-   "endMs": 38280,
-   "timestampMs": 38170,
+   "startMs": 27660,
+   "endMs": 27880,
+   "timestampMs": 27770,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 38280,
-   "endMs": 38400,
-   "timestampMs": 38340,
+   "startMs": 27880,
+   "endMs": 28000,
+   "timestampMs": 27940,
    "confidence": 0.9
   },
   {
    "text": " резервных",
-   "startMs": 38400,
-   "endMs": 38820,
-   "timestampMs": 38610,
+   "startMs": 28000,
+   "endMs": 28420,
+   "timestampMs": 28210,
    "confidence": 0.9
   },
   {
    "text": " списках.",
-   "startMs": 38820,
-   "endMs": 39300,
-   "timestampMs": 39060,
+   "startMs": 28420,
+   "endMs": 28900,
+   "timestampMs": 28660,
    "confidence": 0.9
   },
   {
    "text": " Но",
-   "startMs": 39360,
-   "endMs": 39520,
-   "timestampMs": 39440,
+   "startMs": 28960,
+   "endMs": 29120,
+   "timestampMs": 29040,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 39520,
-   "endMs": 39620,
-   "timestampMs": 39570,
+   "startMs": 29120,
+   "endMs": 29220,
+   "timestampMs": 29170,
    "confidence": 0.9
   },
   {
    "text": " итоге",
-   "startMs": 39620,
-   "endMs": 39780,
-   "timestampMs": 39700,
+   "startMs": 29220,
+   "endMs": 29380,
+   "timestampMs": 29300,
    "confidence": 0.9
   },
   {
    "text": " оказалось,",
-   "startMs": 39780,
-   "endMs": 40280,
-   "timestampMs": 40030,
+   "startMs": 29380,
+   "endMs": 29880,
+   "timestampMs": 29630,
    "confidence": 0.9
   },
   {
    "text": " что",
-   "startMs": 40340,
-   "endMs": 40440,
-   "timestampMs": 40390,
+   "startMs": 29940,
+   "endMs": 30040,
+   "timestampMs": 29990,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 40440,
-   "endMs": 40640,
-   "timestampMs": 40540,
+   "startMs": 30040,
+   "endMs": 30240,
+   "timestampMs": 30140,
    "confidence": 0.9
   },
   {
    "text": " сразу",
-   "startMs": 40640,
-   "endMs": 41460,
-   "timestampMs": 41050,
+   "startMs": 30240,
+   "endMs": 31060,
+   "timestampMs": 30650,
    "confidence": 0.9
   },
   {
    "text": " была",
-   "startMs": 41460,
-   "endMs": 42380,
-   "timestampMs": 41920,
+   "startMs": 31060,
+   "endMs": 31980,
+   "timestampMs": 31520,
    "confidence": 0.9
   },
   {
    "text": " в",
-   "startMs": 42380,
-   "endMs": 42700,
-   "timestampMs": 42540,
+   "startMs": 31980,
+   "endMs": 32300,
+   "timestampMs": 32140,
    "confidence": 0.9
   },
   {
    "text": " статусе",
-   "startMs": 42700,
-   "endMs": 43120,
-   "timestampMs": 42910,
+   "startMs": 32300,
+   "endMs": 32720,
+   "timestampMs": 32510,
    "confidence": 0.9
   },
   {
    "text": " vincitore.",
-   "startMs": 43120,
-   "endMs": 43720,
-   "timestampMs": 43420,
+   "startMs": 32720,
+   "endMs": 33320,
+   "timestampMs": 33020,
    "confidence": 0.9,
    "pageBreakAfter": true
   },
   {
    "text": " Это",
-   "startMs": 44230,
-   "endMs": 44470,
-   "timestampMs": 44350,
+   "startMs": 33830,
+   "endMs": 34070,
+   "timestampMs": 33950,
    "confidence": 0.9
   },
   {
    "text": " просто",
-   "startMs": 44470,
-   "endMs": 44870,
-   "timestampMs": 44670,
+   "startMs": 34070,
+   "endMs": 34470,
+   "timestampMs": 34270,
    "confidence": 0.9
   },
   {
    "text": " сняло",
-   "startMs": 44870,
-   "endMs": 45830,
-   "timestampMs": 45350,
+   "startMs": 34470,
+   "endMs": 35430,
+   "timestampMs": 34950,
    "confidence": 0.9
   },
   {
    "text": " с",
-   "startMs": 45830,
-   "endMs": 46010,
-   "timestampMs": 45920,
+   "startMs": 35430,
+   "endMs": 35610,
+   "timestampMs": 35520,
    "confidence": 0.9
   },
   {
    "text": " меня",
-   "startMs": 46010,
-   "endMs": 46150,
-   "timestampMs": 46080,
+   "startMs": 35610,
+   "endMs": 35750,
+   "timestampMs": 35680,
    "confidence": 0.9
   },
   {
    "text": " такое",
-   "startMs": 46150,
-   "endMs": 46490,
-   "timestampMs": 46320,
+   "startMs": 35750,
+   "endMs": 36090,
+   "timestampMs": 35920,
    "confidence": 0.9
   },
   {
    "text": " огромное",
-   "startMs": 46490,
-   "endMs": 47030,
-   "timestampMs": 46760,
+   "startMs": 36090,
+   "endMs": 36630,
+   "timestampMs": 36360,
    "confidence": 0.9
   },
   {
    "text": " количество",
-   "startMs": 47030,
-   "endMs": 47390,
-   "timestampMs": 47210,
+   "startMs": 36630,
+   "endMs": 36990,
+   "timestampMs": 36810,
    "confidence": 0.9
   },
   {
    "text": " головняка,",
-   "startMs": 47390,
-   "endMs": 48010,
-   "timestampMs": 47700,
+   "startMs": 36990,
+   "endMs": 37610,
+   "timestampMs": 37300,
    "confidence": 0.9
   },
   {
    "text": " что",
-   "startMs": 48270,
-   "endMs": 48730,
-   "timestampMs": 48500,
+   "startMs": 37870,
+   "endMs": 38330,
+   "timestampMs": 38100,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 48730,
-   "endMs": 49310,
-   "timestampMs": 49020,
+   "startMs": 38330,
+   "endMs": 38910,
+   "timestampMs": 38620,
    "confidence": 0.9
   },
   {
    "text": " подумала,",
-   "startMs": 49310,
-   "endMs": 49750,
-   "timestampMs": 49530,
+   "startMs": 38910,
+   "endMs": 39350,
+   "timestampMs": 39130,
    "confidence": 0.9
   },
   {
    "text": " что",
-   "startMs": 49770,
-   "endMs": 49930,
-   "timestampMs": 49850,
+   "startMs": 39370,
+   "endMs": 39530,
+   "timestampMs": 39450,
    "confidence": 0.9
   },
   {
    "text": " я",
-   "startMs": 49930,
-   "endMs": 50050,
-   "timestampMs": 49990,
+   "startMs": 39530,
+   "endMs": 39650,
+   "timestampMs": 39590,
    "confidence": 0.9
   },
   {
    "text": " сейчас",
-   "startMs": 50050,
-   "endMs": 50370,
-   "timestampMs": 50210,
+   "startMs": 39650,
+   "endMs": 39970,
+   "timestampMs": 39810,
    "confidence": 0.9
   },
   {
    "text": " заживу.",
-   "startMs": 50370,
-   "endMs": 50910,
-   "timestampMs": 50640,
+   "startMs": 39970,
+   "endMs": 40510,
+   "timestampMs": 40240,
    "confidence": 0.9
   },
   {
    "text": " Вот",
-   "startMs": 51150,
-   "endMs": 51270,
-   "timestampMs": 51210,
+   "startMs": 40750,
+   "endMs": 40870,
+   "timestampMs": 40810,
    "confidence": 0.9
   },
   {
    "text": " сейчас",
-   "startMs": 51270,
-   "endMs": 51610,
-   "timestampMs": 51440,
+   "startMs": 40870,
+   "endMs": 41210,
+   "timestampMs": 41040,
    "confidence": 0.9
   },
   {
    "text": " точно",
-   "startMs": 51610,
-   "endMs": 52050,
-   "timestampMs": 51830,
+   "startMs": 41210,
+   "endMs": 41650,
+   "timestampMs": 41430,
    "confidence": 0.9
   },
   {
    "text": " заживу.",
-   "startMs": 52050,
-   "endMs": 52570,
-   "timestampMs": 52310,
+   "startMs": 41650,
+   "endMs": 42170,
+   "timestampMs": 41910,
    "confidence": 0.9,
    "pageBreakAfter": true
   },
   {
    "text": " Я",
-   "startMs": 52750,
-   "endMs": 52930,
-   "timestampMs": 52840,
+   "startMs": 42350,
+   "endMs": 42530,
+   "timestampMs": 42440,
    "confidence": 0.9
   },
   {
    "text": " сказала",
-   "startMs": 52930,
-   "endMs": 53310,
-   "timestampMs": 53120,
+   "startMs": 42530,
+   "endMs": 42910,
+   "timestampMs": 42720,
    "confidence": 0.9
   },
   {
    "text": " первому",
-   "startMs": 53310,
-   "endMs": 53790,
-   "timestampMs": 53550,
+   "startMs": 42910,
+   "endMs": 43390,
+   "timestampMs": 43150,
    "confidence": 0.9
   },
   {
    "text": " об",
-   "startMs": 53790,
-   "endMs": 53930,
-   "timestampMs": 53860,
+   "startMs": 43390,
+   "endMs": 43530,
+   "timestampMs": 43460,
    "confidence": 0.9
   },
   {
    "text": " этом",
-   "startMs": 53930,
-   "endMs": 54050,
-   "timestampMs": 53990,
+   "startMs": 43530,
+   "endMs": 43650,
+   "timestampMs": 43590,
    "confidence": 0.9
   },
   {
    "text": " моему",
-   "startMs": 54050,
-   "endMs": 54310,
-   "timestampMs": 54180,
+   "startMs": 43650,
+   "endMs": 43910,
+   "timestampMs": 43780,
    "confidence": 0.9
   },
   {
    "text": " жениху,",
-   "startMs": 54310,
-   "endMs": 54750,
-   "timestampMs": 54530,
+   "startMs": 43910,
+   "endMs": 44350,
+   "timestampMs": 44130,
    "confidence": 0.9
   },
   {
    "text": " который",
-   "startMs": 54810,
-   "endMs": 55090,
-   "timestampMs": 54950,
+   "startMs": 44410,
+   "endMs": 44690,
+   "timestampMs": 44550,
    "confidence": 0.9
   },
   {
    "text": " очень",
-   "startMs": 55090,
-   "endMs": 55470,
-   "timestampMs": 55280,
+   "startMs": 44690,
+   "endMs": 45070,
+   "timestampMs": 44880,
    "confidence": 0.9
   },
   {
    "text": " переживал",
-   "startMs": 55470,
-   "endMs": 55950,
-   "timestampMs": 55710,
+   "startMs": 45070,
+   "endMs": 45550,
+   "timestampMs": 45310,
    "confidence": 0.9
   },
   {
    "text": " за",
-   "startMs": 55950,
-   "endMs": 56070,
-   "timestampMs": 56010,
+   "startMs": 45550,
+   "endMs": 45670,
+   "timestampMs": 45610,
    "confidence": 0.9
   },
   {
    "text": " меня,",
-   "startMs": 56070,
-   "endMs": 56270,
-   "timestampMs": 56170,
+   "startMs": 45670,
+   "endMs": 45870,
+   "timestampMs": 45770,
    "confidence": 0.9
   },
   {
    "text": " и,",
-   "startMs": 56470,
-   "endMs": 56790,
-   "timestampMs": 56630,
+   "startMs": 46070,
+   "endMs": 46390,
+   "timestampMs": 46230,
    "confidence": 0.9
   },
   {
    "text": " естественно,",
-   "startMs": 56790,
-   "endMs": 57250,
-   "timestampMs": 57020,
+   "startMs": 46390,
+   "endMs": 46850,
+   "timestampMs": 46620,
    "confidence": 0.9
   },
   {
    "text": " Артёму,",
-   "startMs": 57350,
-   "endMs": 57770,
-   "timestampMs": 57560,
+   "startMs": 46950,
+   "endMs": 47370,
+   "timestampMs": 47160,
    "confidence": 0.9
   },
   {
    "text": " который",
-   "startMs": 58050,
-   "endMs": 58930,
-   "timestampMs": 58490,
+   "startMs": 47650,
+   "endMs": 48530,
+   "timestampMs": 48090,
    "confidence": 0.9
   },
   {
    "text": " прошёл",
-   "startMs": 58930,
-   "endMs": 59510,
-   "timestampMs": 59220,
+   "startMs": 48530,
+   "endMs": 49110,
+   "timestampMs": 48820,
    "confidence": 0.9
   },
   {
    "text": " этот",
-   "startMs": 59510,
-   "endMs": 59870,
-   "timestampMs": 59690,
+   "startMs": 49110,
+   "endMs": 49470,
+   "timestampMs": 49290,
    "confidence": 0.9
   },
   {
    "text": " весь",
-   "startMs": 59870,
-   "endMs": 60090,
-   "timestampMs": 59980,
+   "startMs": 49470,
+   "endMs": 49690,
+   "timestampMs": 49580,
    "confidence": 0.9
   },
   {
    "text": " путь",
-   "startMs": 60090,
-   "endMs": 60350,
-   "timestampMs": 60220,
+   "startMs": 49690,
+   "endMs": 49950,
+   "timestampMs": 49820,
    "confidence": 0.9
   },
   {
    "text": " со",
-   "startMs": 60350,
-   "endMs": 60490,
-   "timestampMs": 60420,
+   "startMs": 49950,
+   "endMs": 50090,
+   "timestampMs": 50020,
    "confidence": 0.9
   },
   {
    "text": " мной.",
-   "startMs": 60490,
-   "endMs": 60750,
-   "timestampMs": 60620,
+   "startMs": 50090,
+   "endMs": 50350,
+   "timestampMs": 50220,
+   "confidence": 0.9,
+   "pageBreakAfter": true
+  },
+  {
+   "text": " Мой",
+   "startMs": 50570,
+   "endMs": 51090,
+   "timestampMs": 50830,
+   "confidence": 0.9
+  },
+  {
+   "text": " совет,",
+   "startMs": 51090,
+   "endMs": 51490,
+   "timestampMs": 51290,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 51610,
+   "endMs": 51870,
+   "timestampMs": 51740,
+   "confidence": 0.9
+  },
+  {
+   "text": " принципе,",
+   "startMs": 51870,
+   "endMs": 52150,
+   "timestampMs": 52010,
+   "confidence": 0.9
+  },
+  {
+   "text": " всем,",
+   "startMs": 52310,
+   "endMs": 52510,
+   "timestampMs": 52410,
+   "confidence": 0.9
+  },
+  {
+   "text": " кто",
+   "startMs": 52690,
+   "endMs": 52770,
+   "timestampMs": 52730,
+   "confidence": 0.9
+  },
+  {
+   "text": " хочет",
+   "startMs": 52770,
+   "endMs": 53050,
+   "timestampMs": 52910,
+   "confidence": 0.9
+  },
+  {
+   "text": " подаваться",
+   "startMs": 53050,
+   "endMs": 53490,
+   "timestampMs": 53270,
+   "confidence": 0.9
+  },
+  {
+   "text": " на",
+   "startMs": 53490,
+   "endMs": 53630,
+   "timestampMs": 53560,
+   "confidence": 0.9
+  },
+  {
+   "text": " MAECI.",
+   "startMs": 53630,
+   "endMs": 54130,
+   "timestampMs": 53880,
+   "confidence": 0.9
+  },
+  {
+   "text": " Первое,",
+   "startMs": 54350,
+   "endMs": 54710,
+   "timestampMs": 54530,
+   "confidence": 0.9
+  },
+  {
+   "text": " ни",
+   "startMs": 54790,
+   "endMs": 54890,
+   "timestampMs": 54840,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 54890,
+   "endMs": 54970,
+   "timestampMs": 54930,
+   "confidence": 0.9
+  },
+  {
+   "text": " коем",
+   "startMs": 54970,
+   "endMs": 55110,
+   "timestampMs": 55040,
+   "confidence": 0.9
+  },
+  {
+   "text": " случае",
+   "startMs": 55110,
+   "endMs": 55370,
+   "timestampMs": 55240,
+   "confidence": 0.9
+  },
+  {
+   "text": " не",
+   "startMs": 55370,
+   "endMs": 55490,
+   "timestampMs": 55430,
+   "confidence": 0.9
+  },
+  {
+   "text": " рассчитывайте",
+   "startMs": 55490,
+   "endMs": 56050,
+   "timestampMs": 55770,
+   "confidence": 0.9
+  },
+  {
+   "text": " на",
+   "startMs": 56050,
+   "endMs": 56190,
+   "timestampMs": 56120,
+   "confidence": 0.9
+  },
+  {
+   "text": " то,",
+   "startMs": 56190,
+   "endMs": 56290,
+   "timestampMs": 56240,
+   "confidence": 0.9
+  },
+  {
+   "text": " что",
+   "startMs": 56310,
+   "endMs": 56450,
+   "timestampMs": 56380,
+   "confidence": 0.9
+  },
+  {
+   "text": " вы",
+   "startMs": 56450,
+   "endMs": 56550,
+   "timestampMs": 56500,
+   "confidence": 0.9
+  },
+  {
+   "text": " получите",
+   "startMs": 56550,
+   "endMs": 57010,
+   "timestampMs": 56780,
+   "confidence": 0.9
+  },
+  {
+   "text": " эту",
+   "startMs": 57010,
+   "endMs": 57290,
+   "timestampMs": 57150,
+   "confidence": 0.9
+  },
+  {
+   "text": " стипендию,",
+   "startMs": 57290,
+   "endMs": 57790,
+   "timestampMs": 57540,
+   "confidence": 0.9
+  },
+  {
+   "text": " потому",
+   "startMs": 57830,
+   "endMs": 58070,
+   "timestampMs": 57950,
+   "confidence": 0.9
+  },
+  {
+   "text": " что",
+   "startMs": 58070,
+   "endMs": 58310,
+   "timestampMs": 58190,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 58310,
+   "endMs": 58430,
+   "timestampMs": 58370,
+   "confidence": 0.9
+  },
+  {
+   "text": " моём",
+   "startMs": 58430,
+   "endMs": 58650,
+   "timestampMs": 58540,
+   "confidence": 0.9
+  },
+  {
+   "text": " случае",
+   "startMs": 58650,
+   "endMs": 58990,
+   "timestampMs": 58820,
+   "confidence": 0.9
+  },
+  {
+   "text": " это",
+   "startMs": 58990,
+   "endMs": 59210,
+   "timestampMs": 59100,
+   "confidence": 0.9
+  },
+  {
+   "text": " было",
+   "startMs": 59210,
+   "endMs": 59410,
+   "timestampMs": 59310,
+   "confidence": 0.9
+  },
+  {
+   "text": " слабоумие",
+   "startMs": 59410,
+   "endMs": 60010,
+   "timestampMs": 59710,
+   "confidence": 0.9
+  },
+  {
+   "text": " и",
+   "startMs": 60010,
+   "endMs": 60330,
+   "timestampMs": 60170,
+   "confidence": 0.9
+  },
+  {
+   "text": " отвага.",
+   "startMs": 60330,
+   "endMs": 60830,
+   "timestampMs": 60580,
    "confidence": 0.9,
    "pageBreakAfter": true
   }
