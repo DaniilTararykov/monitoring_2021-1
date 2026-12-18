@@ -6,6 +6,9 @@ import pathlib, re, sys
 
 PUB = pathlib.Path(__file__).resolve().parent.parent / "capitaliano-video" / "public"
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+# 1080 for a square feed, 1350 for Instagram's 4:5.
+H = int(sys.argv[2]) if len(sys.argv) > 2 else 1080
+DY = H - 1080
 N = 9
 # Slides 7 and 8 are her video clips (Voices-SQ1, Voices-SQ2); the still slides skip them.
 NUM = [1, 2, 3, 4, 5, 6, 9]
@@ -19,11 +22,15 @@ CSS = f"""
 @font-face {{ font-family: IT; src: url({PUB}/fonts/inter-tight-latin-700-normal.woff2); font-weight: 700; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 :root {{ --g: rgb(47,141,79); --dg: #1B5E34; --ink: #3a3a3a; --red: #D9434B; --pink: #FDE6E6; --cream: #FFFCF9; }}
-body {{ width: 1080px; height: 1080px; overflow: hidden; font-family: IT; color: var(--ink); background: var(--cream); position: relative; letter-spacing: -0.02em; }}
+body {{ width: 1080px; height: {H}px; overflow: hidden; font-family: IT; color: var(--ink); background: var(--cream); position: relative; letter-spacing: -0.02em; }}
 .blob {{ position: absolute; border-radius: 120px; }}
 .mint {{ background: #A3CCAE; }} .rose {{ background: #EBAAAD; }}
 .pent {{ position: absolute; opacity: .9; }}
 .pad {{ position: absolute; inset: 64px 60px; }}
+/* 4:5: the content sits in the middle, a size up; the tag stays at the top. */
+.tall .pad {{ display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 120px 0 110px; zoom: 1.1; inset: 58px 55px; }}
+.tall .pad > .tag {{ position: absolute; top: 0; left: 0; }}
+.tall .pad > div:first-child[style*="display:flex"] {{ position: absolute; top: 0; left: 0; }}
 .tag {{ display: inline-block; background: var(--g); color: #fff; font-weight: 500; font-size: 28px; padding: 14px 30px; border-radius: 999px; }}
 .kicker {{ color: var(--g); font-weight: 700; font-size: 30px; margin-top: 34px; }}
 h1 {{ font-size: 84px; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; margin-top: 6px; }}
@@ -46,11 +53,11 @@ def page(body, n, bg=""):
     # No one- or two-letter word left hanging at a line's end.
     body = re.sub(r"(?<=[\s>])([А-Яа-яЁё]{1,2}) ", "\\1&nbsp;", body)
     num = f'<div class="n">{n}/{N}</div>' if n > 1 else ""
-    return f"<html><head><style>{CSS}</style></head><body style='{bg}'>{body}{num}</body></html>"
+    return f"<html><head><style>{CSS}</style></head><body class='{"tall" if DY else ""}' style='{bg}'>{body}{num}</body></html>"
 
 def shapes(a, b):
     """a, b: (class, left, top, w, h, rotate)"""
-    return "".join(f'<div class="blob {c}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"></div>'
+    return "".join(f'<div class="blob {c}" style="left:{x}px;top:{y + DY if y > 500 else y}px;width:{w}px;height:{h}px;transform:rotate({r}deg)"></div>'
                    for c, x, y, w, h, r in (a, b))
 
 TAG = '<div class="tag">MAECI</div>'
@@ -64,7 +71,7 @@ S.append(shapes(("mint", 700, -120, 520, 560, 28), ("rose", 700, 820, 560, 520, 
     <div style="width:3px;height:64px;background:#333"></div>
     <div style="font-size:34px;font-weight:500">Стипендии</div>
   </div>
-  <h1 style="margin-top:120px;font-size:96px">Учёба бесплатно<br>и <em>10 800 €</em><br>от МИД Италии</h1>
+  <h1 style="margin-top:120px;font-size:96px">Учёба бесплатно<br>и <em>10&nbsp;800&nbsp;€</em><br>от МИД Италии</h1>
   <p style="font-size:38px;max-width:820px;margin-top:40px">Наша студентка выиграла стипендию MAECI. В её рейтинге было всего 6 победителей</p>
   <div class="pills"><div class="pill">Требования</div><div class="pill">Этапы</div><div class="pill">Подвохи</div></div>
   <div style="position:absolute;bottom:0;color:var(--g);font-weight:700;font-size:36px">Листайте →</div>
@@ -75,7 +82,7 @@ S.append(shapes(("mint", 820, -160, 380, 420, 20), ("rose", -120, 900, 360, 300,
 <div class="pad">{TAG}
   <div class="kicker">Что это</div>
   <h1>Стипендия <em>МИД Италии</em></h1>
-  <div class="box">Освобождает от платы за учёбу и даёт <span class="u">10 800 € за учебный год</span>, тремя платежами.</div>
+  <div class="box">Освобождает от платы за учёбу и даёт <span class="u">10&nbsp;800&nbsp;€ за учебный год</span>, тремя платежами.</div>
   <p>Девятимесячную стипендию дают иностранцам, которые едут в Италию:</p>
   <div class="list">
     <div class="li"><div class="dot">1</div>на магистратуру или в докторантуру</div>

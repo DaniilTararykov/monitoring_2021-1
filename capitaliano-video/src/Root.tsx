@@ -56,7 +56,9 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={data.durationInFrames}
           fps={30}
           width={1080}
-          height={data.format === "square" ? 1080 : 1920}
+          height={
+            data.format !== "square" ? 1920 : data.extra?.tall ? 1350 : 1080
+          }
           defaultProps={{ data, mediaBase: "interviews" }}
         />
       ))}

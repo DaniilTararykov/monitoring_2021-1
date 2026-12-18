@@ -106,6 +106,8 @@ export type VoicesData = {
     // Square carousel clip: the slide's kicker and its number, e.g. "7/9".
     kicker?: string;
     slide?: string;
+    // Square clip in Instagram's 4:5 (1080×1350) instead of 1:1.
+    tall?: boolean;
   } | null;
   durationSec: number;
   durationInFrames: number;

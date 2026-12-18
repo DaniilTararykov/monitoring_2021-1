@@ -523,3 +523,6 @@ VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
 VIDEOS["SQ2"] = {"format": "square", "title": "MAECI: мотивация",
                  "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "8/9"},
                  "items": [{S: "MC", "ranges": [(44.20, 67.15, "x")]}]}
+# The same clips in Instagram's 4:5.
+VIDEOS["SQ1T"] = {**VIDEOS["SQ1"], "extra": {**VIDEOS["SQ1"]["extra"], "tall": True}}
+VIDEOS["SQ2T"] = {**VIDEOS["SQ2"], "extra": {**VIDEOS["SQ2"]["extra"], "tall": True}}

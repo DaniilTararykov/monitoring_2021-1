@@ -1,0 +1,328 @@
+{
+ "id": "SQ1T",
+ "format": "square",
+ "title": "MAECI: виза",
+ "kicker": null,
+ "question": null,
+ "music": null,
+ "props": [],
+ "extra": {
+  "rubric": "MAECI",
+  "kicker": "Её история",
+  "headline": "Успела впритык",
+  "slide": "7/9",
+  "tall": true
+ },
+ "durationSec": 14.6,
+ "durationInFrames": 438,
+ "students": {
+  "MD": {
+   "face": [
+    540,
+    680
+   ],
+   "file": "MAECI_D",
+   "name": "Студентка",
+   "age": "",
+   "from": "",
+   "uni": "",
+   "program": "",
+   "city": "Падуя",
+   "level": "Магистратура",
+   "female": true,
+   "avatar": "avatars/MD.jpg",
+   "photo": null
+  }
+ },
+ "order": [
+  "MD"
+ ],
+ "segments": [
+  {
+   "src": "MAECI_D.mp4",
+   "from": 33.8,
+   "to": 48.4,
+   "at": 0.0,
+   "student": "MD",
+   "item": 0,
+   "cut": "start"
+  }
+ ],
+ "items": [
+  {
+   "kind": "clip",
+   "student": "MD",
+   "start": 0.0,
+   "end": 14.6
+  }
+ ],
+ "captions": [
+  {
+   "text": " Я",
+   "startMs": 180,
+   "endMs": 640,
+   "timestampMs": 410,
+   "confidence": 0.9
+  },
+  {
+   "text": " ждала",
+   "startMs": 640,
+   "endMs": 940,
+   "timestampMs": 790,
+   "confidence": 0.9
+  },
+  {
+   "text": " достаточно",
+   "startMs": 940,
+   "endMs": 1320,
+   "timestampMs": 1130,
+   "confidence": 0.9
+  },
+  {
+   "text": " долго,",
+   "startMs": 1320,
+   "endMs": 1800,
+   "timestampMs": 1560,
+   "confidence": 0.9
+  },
+  {
+   "text": " и",
+   "startMs": 2140,
+   "endMs": 2200,
+   "timestampMs": 2170,
+   "confidence": 0.9
+  },
+  {
+   "text": " поэтому,",
+   "startMs": 2200,
+   "endMs": 2680,
+   "timestampMs": 2440,
+   "confidence": 0.9
+  },
+  {
+   "text": " когда",
+   "startMs": 2820,
+   "endMs": 3040,
+   "timestampMs": 2930,
+   "confidence": 0.9
+  },
+  {
+   "text": " 21",
+   "startMs": 3040,
+   "endMs": 3520,
+   "timestampMs": 3280,
+   "confidence": 0.9
+  },
+  {
+   "text": " сентября",
+   "startMs": 3520,
+   "endMs": 4040,
+   "timestampMs": 3780,
+   "confidence": 0.9
+  },
+  {
+   "text": " визу",
+   "startMs": 4040,
+   "endMs": 4500,
+   "timestampMs": 4270,
+   "confidence": 0.9
+  },
+  {
+   "text": " выдали,",
+   "startMs": 4500,
+   "endMs": 5360,
+   "timestampMs": 4930,
+   "confidence": 0.9
+  },
+  {
+   "text": " причём",
+   "startMs": 5580,
+   "endMs": 5960,
+   "timestampMs": 5770,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 5960,
+   "endMs": 6400,
+   "timestampMs": 6180,
+   "confidence": 0.9
+  },
+  {
+   "text": " уже",
+   "startMs": 6400,
+   "endMs": 6720,
+   "timestampMs": 6560,
+   "confidence": 0.9
+  },
+  {
+   "text": " обменяла",
+   "startMs": 6720,
+   "endMs": 7300,
+   "timestampMs": 7010,
+   "confidence": 0.9
+  },
+  {
+   "text": " билеты",
+   "startMs": 7300,
+   "endMs": 7740,
+   "timestampMs": 7520,
+   "confidence": 0.9
+  },
+  {
+   "text": " на",
+   "startMs": 7740,
+   "endMs": 8100,
+   "timestampMs": 7920,
+   "confidence": 0.9
+  },
+  {
+   "text": " 29",
+   "startMs": 8100,
+   "endMs": 8620,
+   "timestampMs": 8360,
+   "confidence": 0.9
+  },
+  {
+   "text": " сентября,",
+   "startMs": 8620,
+   "endMs": 9360,
+   "timestampMs": 8990,
+   "confidence": 0.9
+  },
+  {
+   "text": " и",
+   "startMs": 9540,
+   "endMs": 9580,
+   "timestampMs": 9560,
+   "confidence": 0.9
+  },
+  {
+   "text": " 29",
+   "startMs": 9580,
+   "endMs": 9980,
+   "timestampMs": 9780,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 9980,
+   "endMs": 10300,
+   "timestampMs": 10140,
+   "confidence": 0.9
+  },
+  {
+   "text": " уже",
+   "startMs": 10300,
+   "endMs": 10440,
+   "timestampMs": 10370,
+   "confidence": 0.9
+  },
+  {
+   "text": " прилетела",
+   "startMs": 10440,
+   "endMs": 10860,
+   "timestampMs": 10650,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 10860,
+   "endMs": 11000,
+   "timestampMs": 10930,
+   "confidence": 0.9
+  },
+  {
+   "text": " Италию,",
+   "startMs": 11000,
+   "endMs": 11280,
+   "timestampMs": 11140,
+   "confidence": 0.9
+  },
+  {
+   "text": " то",
+   "startMs": 11340,
+   "endMs": 11420,
+   "timestampMs": 11380,
+   "confidence": 0.9
+  },
+  {
+   "text": " есть",
+   "startMs": 11420,
+   "endMs": 11460,
+   "timestampMs": 11440,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 11460,
+   "endMs": 11580,
+   "timestampMs": 11520,
+   "confidence": 0.9
+  },
+  {
+   "text": " уложилась",
+   "startMs": 11580,
+   "endMs": 12040,
+   "timestampMs": 11810,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 12040,
+   "endMs": 12180,
+   "timestampMs": 12110,
+   "confidence": 0.9
+  },
+  {
+   "text": " сроки,",
+   "startMs": 12180,
+   "endMs": 12580,
+   "timestampMs": 12380,
+   "confidence": 0.9
+  },
+  {
+   "text": " но",
+   "startMs": 12640,
+   "endMs": 12860,
+   "timestampMs": 12750,
+   "confidence": 0.9
+  },
+  {
+   "text": " всё",
+   "startMs": 12860,
+   "endMs": 13140,
+   "timestampMs": 13000,
+   "confidence": 0.9
+  },
+  {
+   "text": " равно",
+   "startMs": 13140,
+   "endMs": 13300,
+   "timestampMs": 13220,
+   "confidence": 0.9
+  },
+  {
+   "text": " было",
+   "startMs": 13300,
+   "endMs": 13540,
+   "timestampMs": 13420,
+   "confidence": 0.9
+  },
+  {
+   "text": " немножко",
+   "startMs": 13540,
+   "endMs": 13920,
+   "timestampMs": 13730,
+   "confidence": 0.9
+  },
+  {
+   "text": " страшно.",
+   "startMs": 13920,
+   "endMs": 14520,
+   "timestampMs": 14220,
+   "confidence": 0.9,
+   "pageBreakAfter": true
+  }
+ ]
+}

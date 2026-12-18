@@ -8,11 +8,13 @@ import type { VoicesData } from "./types";
 // pill, a green kicker, a headline, her take in a white frame and one caption
 // line under it. Nothing moves but the captions.
 
-const WIN = { left: 60, top: 290, width: 960, height: 616 };
+// The window fills the slide's height between the headline and the caption:
+// 1080 square or 1350 for Instagram's 4:5.
+const WIN = { left: 60, top: 290, width: 960 };
 const MAT = 10;
-// Source rows shown in the window: just above her head down to the shoulders.
-const SRC_TOP = 265;
 const SCALE = WIN.width / 1080;
+// Source rows shown start just above her head; a taller window shows more of her.
+const srcTop = (height: number) => (height > 700 ? 130 : 265);
 
 const Blob: React.FC<{
   color: string;
@@ -40,7 +42,9 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
   data,
   mediaBase,
 }) => {
-  const { fps } = useVideoConfig();
+  const { fps, height: H } = useVideoConfig();
+  const winH = H - 464;
+  const SRC_TOP = srcTop(winH);
   const sec = (s: number) => Math.round(s * fps);
   const extra = data.extra ?? {};
   const captionLines = lines(data);
@@ -122,7 +126,7 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           left: WIN.left - MAT,
           top: WIN.top - MAT,
           width: WIN.width + 2 * MAT,
-          height: WIN.height + 2 * MAT,
+          height: winH + 2 * MAT,
           padding: MAT,
           boxSizing: "border-box",
           borderRadius: 40,
@@ -135,7 +139,7 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           style={{
             position: "relative",
             width: WIN.width,
-            height: WIN.height,
+            height: winH,
             borderRadius: 32,
             overflow: "hidden",
           }}
@@ -173,7 +177,7 @@ export const Square: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             durationInFrames={Math.max(1, to - from)}
             layout="none"
           >
-            <Plate words={words} top={WIN.top + WIN.height + 30} />
+            <Plate words={words} top={WIN.top + winH + 30} />
           </Sequence>
         );
       })}
