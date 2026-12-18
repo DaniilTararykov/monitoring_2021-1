@@ -88,9 +88,10 @@ export const lines = (data: VoicesData) => {
   return out;
 };
 
-export const Plate: React.FC<{ words: Word[]; top?: number }> = ({
+export const Plate: React.FC<{ words: Word[]; top?: number; size?: number }> = ({
   words,
   top = PLATE_TOP,
+  size = 48,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -121,7 +122,7 @@ export const Plate: React.FC<{ words: Word[]; top?: number }> = ({
           fontFamily: INTER_TIGHT,
           letterSpacing: TIGHT_TRACKING,
           fontWeight: 700,
-          fontSize: 48,
+          fontSize: size,
           lineHeight: 1.2,
         }}
       >

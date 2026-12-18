@@ -19,7 +19,8 @@ import type { Prop, VoicesData } from "./types";
 // A scholarship case: a "1 из 6" headline, a tracker of the story's steps
 // that fills in as she talks, and the take in a framed window. Short notes
 // on the window's edge explain what she names; a stamp marks the win. The
-// frame never moves.
+// frame never moves. With extra.full the take fills the whole frame instead,
+// the headline and steps sit on it in white, and the cream page is gone.
 
 const clamp = {
   extrapolateLeft: "clamp",
@@ -31,6 +32,9 @@ const MAT = 12;
 // Source rows shown in the window: from just above her head down to the chest.
 const SRC_TOP = 150;
 const SCALE = WIN.width / 1080;
+// Full frame: everything sits low, over the jacket, clear of her face, yet
+// above the Reels caption band (bottom 420) and left of its buttons (right 140).
+const FULL_TOP = 1060;
 const PLATE_TOP = WIN.top + WIN.height + 48;
 const TRACK = { left: 110, right: 970, top: 575 };
 
@@ -78,6 +82,91 @@ const Headline: React.FC = () => (
     </div>
   </div>
 );
+
+// Full frame: the headline in white over a dark fade.
+const FullHeadline: React.FC = () => (
+  <div
+    style={{
+      position: "absolute",
+      top: FULL_TOP,
+      left: 64,
+      fontFamily: INTER_TIGHT,
+      letterSpacing: TIGHT_TRACKING,
+      fontWeight: 700,
+      color: COLORS.white,
+      textShadow: "0 2px 18px rgba(0, 0, 0, 0.35)",
+    }}
+  >
+    <div style={{ fontSize: 40, fontWeight: 500 }}>Наша студентка Ева</div>
+    <div style={{ fontSize: 130, lineHeight: 1, marginTop: 4, whiteSpace: "nowrap" }}>
+      <span style={{ color: "#7BE39B" }}>1</span> из 6
+    </div>
+    <div style={{ fontSize: 40, marginTop: 6 }}>победителей MAECI 2026/27</div>
+  </div>
+);
+
+// Full frame: the steps as a row of pills above the headline; the current one is
+// white, the ones behind it ticked.
+const FullTracker: React.FC<{ steps: string[]; props: Prop[] }> = ({
+  steps,
+  props,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const first = props.find((q) => q.kind === "step");
+  const times = steps.map((s) => {
+    const p = props.find((q) => q.kind === "step" && q.label === s);
+    return p ? (p === first ? 0 : p.at) : null;
+  });
+  let current = -1;
+  times.forEach((at, i) => {
+    if (at !== null && t >= at) {
+      current = i;
+    }
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: FULL_TOP - 80,
+        display: "flex",
+        gap: 12,
+        fontFamily: INTER_TIGHT,
+        letterSpacing: TIGHT_TRACKING,
+      }}
+    >
+      {steps.map((s, i) => {
+        const on = i === current;
+        const done = i < current;
+        const pop = on
+          ? interpolate(t, [times[i] ?? 0, (times[i] ?? 0) + 0.3], [0.8, 1], clamp)
+          : 1;
+        return (
+          <div
+            key={s}
+            style={{
+              padding: "10px 22px",
+              borderRadius: 999,
+              fontSize: 30,
+              fontWeight: on ? 700 : 500,
+              color: on ? COLORS.green : COLORS.white,
+              backgroundColor: on ? COLORS.white : "rgba(255, 255, 255, 0.2)",
+              opacity: on || done ? 1 : 0.75,
+              boxShadow: on ? "0 6px 18px rgba(0, 0, 0, 0.25)" : "none",
+              scale: pop,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {on ? "● " : done ? "✓ " : ""}
+            {s}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 // Who she is, pinned to the window's top left corner for the whole take.
 const WhoTag: React.FC<{ text: string }> = ({ text }) => (
@@ -222,7 +311,12 @@ const Tracker: React.FC<{ steps: string[]; props: Prop[] }> = ({
 };
 
 // A short explanation on the window's bottom edge.
-const Note: React.FC<{ text: string; total: number }> = ({ text, total }) => {
+const Note: React.FC<{ text: string; total: number; left?: number; top?: number }> = ({
+  text,
+  total,
+  left = WIN.left + 34,
+  top = WIN.top + WIN.height - 70,
+}) => {
   const frame = useCurrentFrame();
   const show = interpolate(
     frame,
@@ -234,8 +328,8 @@ const Note: React.FC<{ text: string; total: number }> = ({ text, total }) => {
     <div
       style={{
         position: "absolute",
-        left: WIN.left + 34,
-        top: WIN.top + WIN.height - 70,
+        left,
+        top,
         whiteSpace: "nowrap",
         padding: "14px 24px 14px 22px",
         borderRadius: 18,
@@ -258,15 +352,20 @@ const Note: React.FC<{ text: string; total: number }> = ({ text, total }) => {
 };
 
 // A rubber stamp on the window's top right corner, clear of her face.
-const Stamp: React.FC<{ text: string; total: number }> = ({ text, total }) => {
+const Stamp: React.FC<{ text: string; total: number; left?: number; top?: number }> = ({
+  text,
+  total,
+  left = WIN.left + WIN.width - 350,
+  top = WIN.top + 30,
+}) => {
   const frame = useCurrentFrame();
   const land = interpolate(frame, [0, 6], [1.5, 1], clamp);
   return (
     <div
       style={{
         position: "absolute",
-        left: WIN.left + WIN.width - 350,
-        top: WIN.top + 30,
+        left,
+        top,
         padding: "12px 26px 10px",
         border: `6px solid ${COLORS.red}`,
         outline: `2px solid ${COLORS.red}`,
@@ -310,18 +409,36 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
   const extra = data.extra ?? {};
   const captionLines = lines(data);
   const steps = extra.steps ?? [];
+  const full = Boolean(extra.full);
   const nextStep = (at: number) =>
     props.find((p) => p.kind === "step" && p.at > at)?.at ?? clipEnd;
 
   return (
     <AbsoluteFill
-      style={{
+      style={full ? { backgroundColor: "#000" } : {
         backgroundColor: COLORS.cream,
         backgroundImage: `radial-gradient(${COLORS.dot} 2.5px, transparent 2.5px)`,
         backgroundSize: "36px 36px",
         backgroundPosition: "18px 18px",
       }}
     >
+      {full ? (
+        <>
+          <Track
+            segments={data.segments}
+            students={data.students}
+            mediaBase={mediaBase}
+            soft
+          />
+          <AbsoluteFill
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.6) 62%, rgba(0,0,0,0.6) 100%)",
+            }}
+          />
+        </>
+      ) : null}
+      {full ? null : (<>
       <Floating
         src="shapes/pentagon-pink.png"
         x={700}
@@ -381,11 +498,27 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           </div>
         </div>
       </div>
+      </>)}
 
-      <Img
-        src={staticFile("logo.png")}
-        style={{ position: "absolute", top: 196, left: 70, height: 58 }}
-      />
+      {full ? (
+        <div
+          style={{
+            position: "absolute",
+            top: 190,
+            left: 60,
+            padding: "10px 22px",
+            borderRadius: 999,
+            backgroundColor: "rgba(255, 252, 249, 0.92)",
+          }}
+        >
+          <Img src={staticFile("logo.png")} style={{ height: 46, display: "block" }} />
+        </div>
+      ) : (
+        <Img
+          src={staticFile("logo.png")}
+          style={{ position: "absolute", top: 196, left: 70, height: 58 }}
+        />
+      )}
       {extra.rubric ? (
         <div
           style={{
@@ -394,8 +527,8 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             right: 70,
             padding: "8px 22px",
             borderRadius: 999,
-            border: `3px solid ${COLORS.green}`,
-            color: COLORS.green,
+            border: `3px solid ${full ? COLORS.white : COLORS.green}`,
+            color: full ? COLORS.white : COLORS.green,
             fontFamily: INTER_TIGHT,
             fontWeight: 700,
             fontSize: 30,
@@ -404,15 +537,19 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
           {extra.rubric}
         </div>
       ) : null}
-      <Headline />
-      {extra.who ? (
+      {full ? <FullHeadline /> : <Headline />}
+      {extra.who && !full ? (
         <Sequence durationInFrames={sec(clipEnd)} layout="none">
           <WhoTag text={extra.who} />
         </Sequence>
       ) : null}
 
       <Sequence durationInFrames={sec(clipEnd)} layout="none">
-        <Tracker steps={steps} props={props} />
+        {full ? (
+          <FullTracker steps={steps} props={props} />
+        ) : (
+          <Tracker steps={steps} props={props} />
+        )}
       </Sequence>
 
       {props.map((p, i) => {
@@ -425,12 +562,17 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
               durationInFrames={Math.max(1, total)}
               layout="none"
             >
-              <Note text={p.label} total={total} />
+              <Note
+                text={p.label}
+                total={total}
+                {...(full ? { left: 60, top: 1296 } : {})}
+              />
             </Sequence>
           );
         }
         if (p.kind === "stamp") {
-          const total = sec(nextStep(p.at) - p.at);
+          // Until the next step, and in the full frame no longer than 6 s.
+          const total = sec(Math.min(nextStep(p.at) - p.at, full ? 6 : Infinity));
           return (
             <Fragment key={`stamp-${i}`}>
               <Sequence
@@ -438,7 +580,11 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
                 durationInFrames={Math.max(1, total)}
                 layout="none"
               >
-                <Stamp text={p.label} total={total} />
+                <Stamp
+                  text={p.label}
+                  total={total}
+                  {...(full ? { left: 560, top: 1110 } : {})}
+                />
               </Sequence>
               <Sfx at={p.at} src="sfx/gx/ding-1.wav" volume={0.18} />
             </Fragment>
@@ -461,7 +607,7 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             durationInFrames={Math.max(1, to - from)}
             layout="none"
           >
-            <Plate words={words} top={PLATE_TOP} />
+            <Plate words={words} top={full ? 1540 : PLATE_TOP} size={full ? 38 : 48} />
           </Sequence>
         );
       })}

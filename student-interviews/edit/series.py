@@ -502,22 +502,24 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
                 "cta": "Сопровождаем на всех этапах поступления в Италию",
                 "extra": {
                     "rubric": "Стипендии в Италии 🇮🇹",
-                    "steps": ["Конкурс", "Ожидание", "Результат", "Совет"],
-                    "who": "🎓 Ева, студентка Capitaliano"},
+                    "steps": ["Конкурс", "Риск", "Ожидание", "Результат"],
+                    "who": "🎓 Ева, студентка Capitaliano", "full": True},
+                # What MAECI is, her all-in bet and what she thinks of it now, the wait, the win,
+                # and the people who went the whole way with her; the end card picks up «весь путь».
                 "items": [
     {S: "MA2", "ranges": [(19.30, 29.80, "x")], "props": [("maeci", "step", "Конкурс"), ("6", "note", "Ева, одна из шести")]},
     {S: "MB", "ranges": [(110.88, 129.34, "x")], "props": [
-        ("мне", "step", "Ожидание"),
+        ("мне", "step", "Риск"),
         ("dsu", "note", "DSU: региональная стипендия по доходу семьи")]},
-    {S: "MB", "ranges": [(90.20, 97.90, "x")]},
+    {S: "MC", "ranges": [(0.60, 4.42, "x"), (4.72, 11.30, "x")]},
+    {S: "MC", "ranges": [(114.76, 120.10, "x")]},
+    {S: "MC", "ranges": [(102.80, 105.32, "x")]},
+    {S: "MB", "ranges": [(90.20, 97.90, "x")], "props": [("результатов", "step", "Ожидание")]},
     {S: "MB", "ranges": [(129.68, 134.20, "x")], "props": [
         ("итоге", "step", "Результат"),
         ("vincitore", "stamp", "VINCITORE")]},
     {S: "MB", "ranges": [(77.53, 86.40, "x")]},
-    {S: "MB", "ranges": [(140.12, 148.30, "x")], "props": [("артём", "note", "Артём, куратор Capitaliano")]},
-    {S: "MC", "ranges": [(0.60, 4.42, "x"), (4.72, 11.30, "x")], "props": [("мой", "step", "Совет")]},
-    {S: "MC", "ranges": [(114.76, 120.10, "x")]},
-    {S: "MC", "ranges": [(102.80, 105.32, "x")]},
+    {S: "MB", "ranges": [(140.12, 149.00, "x")], "props": [("артём", "note", "Артём, куратор Capitaliano")]},
 ]}
 
 # Square video slides for the MAECI carousel: the practical side (interview, visa, letter); the reel tells the win.
