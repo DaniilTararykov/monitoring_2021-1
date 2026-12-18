@@ -502,8 +502,8 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
                 "cta": "Сопровождаем на всех этапах поступления в Италию",
                 "extra": {
                     "rubric": "Стипендии в Италии 🇮🇹",
-                    "steps": ["Конкурс", "Ожидание", "Результат", "Совет"],
-                    "who": "🎓 Студентка Capitaliano"},
+                    "steps": ["Конкурс", "Ожидание", "Результат"],
+                    "who": "🎓 Ева, студентка Capitaliano"},
                 "items": [
     {S: "MC", "ranges": [(0.60, 4.42, "x"), (4.72, 11.30, "x")], "props": [("мой", "step", "Конкурс")]},
     {S: "MA2", "ranges": [(19.30, 29.80, "x")], "props": [("6", "note", "Одна из шести — наша студентка")]},
@@ -514,17 +514,17 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
         ("vincitore", "stamp", "VINCITORE")]},
     {S: "MB", "ranges": [(77.53, 86.40, "x")]},
     {S: "MB", "ranges": [(140.12, 148.30, "x")], "props": [("артём", "note", "Артём — куратор Capitaliano")]},
-    {S: "MC", "ranges": [(128.40, 151.25, "x")], "props": [("например", "step", "Совет")]},
 ]}
 
-# Two square video slides for the MAECI carousel, with lines the reel leaves out.
-VIDEOS["SQ0"] = {"format": "square", "title": "MAECI: ожидание",
-                 "extra": {"rubric": "MAECI", "kicker": "История Евы", "headline": "Не верила, что выиграет", "slide": "3/10",
-                           "side": "Конкурс Евы"},
-                 "items": [{S: "MB", "ranges": [(1.90, 17.95, "x")], "props": [
-                     ("ожидание", "chip", "Май|интервью"),
-                     ("конкурентная", "chip", "Июль|результаты"),
-                     ("поэтому", "chip", "!План Б|стипендия DSU")]}]}
+# Square video slides for the MAECI carousel: the practical side (interview, visa, letter); the reel tells the win.
+VIDEOS["SQ0"] = {"format": "square", "title": "MAECI: интервью",
+                 "extra": {"rubric": "MAECI", "kicker": "Интервью Евы", "headline": "6 минут вместо 10", "slide": "3/10",
+                           "side": "Как это было"},
+                 "items": [{S: "MC", "ranges": [(128.40, 151.25, "x")], "props": [
+                     ("например", "chip", "10 мин|обещали на интервью"),
+                     ("6", "chip", "6 мин|длилось на деле"),
+                     ("чётко", "chip", "Чётко|мотивация, цель, планы"),
+                     ("вопросов", "chip", "!Хороший знак|вопросов к ней не было")]}]}
 VIDEOS["SQ0T"] = {**VIDEOS["SQ0"], "extra": {**VIDEOS["SQ0"]["extra"], "tall": True}}
 VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
                  "extra": {"rubric": "MAECI", "kicker": "История Евы", "headline": "Успела впритык", "slide": "8/10",

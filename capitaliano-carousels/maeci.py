@@ -10,7 +10,7 @@ OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 H = int(sys.argv[2]) if len(sys.argv) > 2 else 1080
 DY = H - 1080
 N = 10
-# Slides 3, 8 and 9 are her video clips (Voices-SQ0, SQ1, SQ2); the still slides skip them.
+# Slides 3, 8 and 9 are her video clips (the practical side; the reel SC1 tells the win) (Voices-SQ0, SQ1, SQ2); the still slides skip them.
 NUM = [1, 2, 4, 5, 6, 7, 10]
 ME = pathlib.Path("/home/user/interviews/maeci")  # her frames: cover.jpg, avatar.jpg
 
@@ -80,11 +80,10 @@ S.append(shapes(("mint", 760, -140, 460, 420, 28), ("rose", -160, 860, 520, 460,
     <img src="{ME}/photo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
   </div>
   <div style="position:absolute;right:40px;top:{705 + DY * 4 // 10}px;background:var(--g);color:#fff;font-size:26px;font-weight:500;padding:12px 24px;border-radius:999px;transform:rotate(3deg)">🎓 Ева, студентка Capitaliano</div>
-  <div class="r" style="margin-top:150px;font-size:38px;font-weight:700">Наша студентка Ева —</div>
-  <div style="font-size:150px;font-weight:700;letter-spacing:-0.04em;word-spacing:0.14em;line-height:1;margin-top:6px"><span class="g">1</span> из 6</div>
-  <div style="font-size:44px;font-weight:700;line-height:1.1;margin-top:10px">победителей<br>стипендии MAECI</div>
-  <div class="g" style="font-size:32px;font-weight:700;margin-top:10px">на 2026/27 учебный год</div>
-  <p style="font-size:32px;max-width:440px;margin-top:26px">Это стипендия МИД Италии: бесплатная учёба и <span style="white-space:nowrap"><b>10&nbsp;800&nbsp;€</b> в год</span></p>
+  <div class="r" style="margin-top:150px;font-size:34px;font-weight:700">Опыт нашей студентки</div>
+  <h1 style="font-size:74px;margin-top:10px;max-width:500px">Как выиграть стипендию <em>MAECI</em></h1>
+  <div style="font-size:34px;font-weight:700;line-height:1.2;margin-top:24px;max-width:470px">Ева — <span class="g">1 из 6</span> победителей на&nbsp;2026/27 год</div>
+  <p style="font-size:30px;max-width:440px;margin-top:20px">Это стипендия МИД Италии: бесплатная учёба и <span style="white-space:nowrap"><b>10&nbsp;800&nbsp;€</b> в год</span></p>
   <div class="pills" style="position:absolute;bottom:0;left:0;align-items:center"><div class="pill">Требования</div><div class="pill">Этапы</div><div class="pill">Подвохи</div><div style="color:var(--g);font-weight:700;font-size:56px;margin-left:14px">→</div></div>
 </div>""")
 
@@ -124,7 +123,7 @@ S.append(shapes(("mint", 830, -150, 360, 400, 24), ("rose", 760, 860, 420, 320, 
   <h1>Три этапа, <em>один из них решающий</em></h1>
   <div class="list" style="margin-top:44px;gap:30px">
     <div class="li"><div class="dot">1</div><div><b>Заявка.</b> Резюме, диплом с переводом, мотивационное письмо</div></div>
-    <div class="li"><div class="dot">2</div><div><b>Интервью.</b> Именно оно отбирает победителей из тех, кто прошёл по документам. На интервью Евы отвели 10&nbsp;минут, она уложилась в&nbsp;6</div></div>
+    <div class="li"><div class="dot">2</div><div><b>Интервью.</b> Именно оно отбирает победителей из тех, кто прошёл по документам</div></div>
     <div class="li"><div class="dot">3</div><div><b>Результаты.</b> Сначала приходят в личный кабинет, потом списки публикуют на сайте Итальянского института культуры в Москве</div></div>
   </div>
   <p class="r" style="font-weight:700;margin-top:40px">Сколько мест и кандидатов, становится известно только&nbsp;после.</p>
@@ -160,7 +159,7 @@ S.append(f"""
   <p style="color:#fff;font-size:32px">Конкурс не гарантирует никто: всё решают другие кандидаты и комиссия.</p>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:30px;color:var(--ink)">
     <div class="r" style="font-size:36px;font-weight:700">Параллельно — стипендия DSU</div>
-    <div style="font-size:29px;margin-top:8px;line-height:1.35">Региональная, по доходу семьи, получить её проще. Ева&nbsp;рассчитывала на неё, но не смогла собрать документы и пошла ва-банк. Ей повезло, а вам лучше не рисковать.</div>
+    <div style="font-size:29px;margin-top:8px;line-height:1.35">Её дают регионы Италии по доходу семьи, и она доступна многим. Подавайте на неё параллельно с MAECI.</div>
   </div>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:20px;color:var(--ink)">
     <div class="r" style="font-size:36px;font-weight:700">Выиграть — полдела</div>

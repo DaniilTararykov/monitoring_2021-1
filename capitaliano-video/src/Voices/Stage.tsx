@@ -34,7 +34,7 @@ const SCALE = WIN.width / 1080;
 const PLATE_TOP = WIN.top + WIN.height + 48;
 const TRACK = { left: 110, right: 970, top: 575 };
 
-// One sentence: «Наша студентка — 1 из 6 победителей стипендии MAECI в России».
+// One sentence: «Наша студентка — 1 из 6 победителей стипендии MAECI на 2026/27 год».
 const Headline: React.FC = () => (
   <div
     style={{
@@ -73,7 +73,7 @@ const Headline: React.FC = () => (
         победителей
         <br />
         стипендии MAECI
-        <br />в России
+        <br />на 2026/27 год
       </div>
     </div>
   </div>
