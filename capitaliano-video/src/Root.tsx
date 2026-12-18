@@ -5,6 +5,7 @@ import { Review } from "./Voices/Review";
 import { Split } from "./Voices/Split";
 import { Arch } from "./Voices/Arch";
 import { Stage } from "./Voices/Stage";
+import { Square } from "./Voices/Square";
 import { Stats } from "./Voices/Stats";
 import { Magazine } from "./Voices/Magazine";
 import { Paper } from "./Voices/Paper";
@@ -48,12 +49,14 @@ export const RemotionRoot: React.FC = () => {
                         ? Arch
                         : data.format === "stage"
                           ? Stage
-                          : Voices
+                          : data.format === "square"
+                            ? Square
+                            : Voices
           }
           durationInFrames={data.durationInFrames}
           fps={30}
           width={1080}
-          height={1920}
+          height={data.format === "square" ? 1080 : 1920}
           defaultProps={{ data, mediaBase: "interviews" }}
         />
       ))}

@@ -8,7 +8,7 @@ PAD_IN, PAD_OUT = 0.06, 0.14  # breathing room around kept words inside an answe
 HEAD, TAIL = 0.30, 0.60  # more room where an answer starts and ends, so no one is cut off
 
 # "face": approximate face centre in the 1080×1920 proxy (camera origin, avatars).
-FEMALE = {"MC", "MA2", "MB", "AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR", "PL"}
+FEMALE = {"MD", "MC", "MA2", "MB", "AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR", "PL"}
 STUDENTS = {
     "AI": {"face": [475, 1000], "file": "IMG_8993", "name": "Айка", "age": "23", "from": "Кыргызстан", "uni": "IULM", "program": "Fashion Communication & Luxury Strategies", "city": "Милан", "level": "Магистратура"},
     "EM": {"face": [475, 960], "file": "IMG_8994", "name": "Эмиль", "age": "23", "from": "Москва", "uni": "Università Cattolica", "program": "Global Business Management", "city": "Пьяченца", "level": "Магистратура"},
@@ -28,6 +28,7 @@ STUDENTS = {
     "MC": {"face": [540, 680], "file": "MAECI_C", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
     "MA2": {"face": [540, 680], "file": "MAECI_A", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
     "MB": {"face": [540, 680], "file": "MAECI_B", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
+    "MD": {"face": [540, 680], "file": "MAECI_D", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
     "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
@@ -48,6 +49,10 @@ WORD_FIX = {
 }
 WORD_AT = {
     # MAECI case: the scholarship's name, vincitore and ё.
+    ("MAECI_C", 44.18): "Чётко",
+    ("MAECI_C", 51.24): "моём",
+    ("MAECI_D", 39.38): "причём",
+    ("MAECI_D", 46.66): "всё",
     ("MAECI_C", 3.70): "MAECI.",
     ("MAECI_C", 8.80): "моём",
     ("MAECI_C", 9.58): "было",
@@ -304,8 +309,9 @@ def build(vid, spec, tdir, photos):
     t = 0.0
     segments, captions, items_out, props_out = [], [], [], []
     prev_student = None
-    items = spec["items"] + [{"end": spec["cta"], "dur": 3.6, "marco": spec.get("endMarco"),
-                              "photo": spec.get("endPhoto")}]
+    # A carousel clip (no "cta") ends on her last word, without an end card.
+    items = spec["items"] + ([{"end": spec["cta"], "dur": 3.6, "marco": spec.get("endMarco"),
+                               "photo": spec.get("endPhoto")}] if spec.get("cta") else [])
     for idx, it in enumerate(items):
         if "student" not in it:
             kind = next((k for k in ("end", "myth", "chapter") if k in it), "title")

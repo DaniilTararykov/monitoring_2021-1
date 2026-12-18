@@ -6,7 +6,9 @@ import pathlib, re, sys
 
 PUB = pathlib.Path(__file__).resolve().parent.parent / "capitaliano-video" / "public"
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-N = 7
+N = 9
+# Slides 7 and 8 are her video clips (Voices-SQ1, Voices-SQ2); the still slides skip them.
+NUM = [1, 2, 3, 4, 5, 6, 9]
 
 CSS = f"""
 @font-face {{ font-family: IT; src: url({PUB}/fonts/inter-tight-cyrillic-400-normal.woff2); font-weight: 400; unicode-range: U+0400-045F; }}
@@ -126,12 +128,8 @@ S.append(shapes(("mint", 840, -160, 360, 420, -20), ("rose", -130, 900, 360, 300
   <div class="kicker">Подвох № 2</div>
   <h1>Победить мало, <em>надо успеть</em></h1>
   <div class="box">Полную сумму получают те, кто приехал в Италию <span class="u">до 15 ноября</span>. Позже — выплату уменьшают.</div>
-  <p>Без визы к этому сроку — проблема. Её даты:</p>
-  <div style="display:flex;gap:18px;margin-top:26px">
-    <div style="flex:1;border:3px solid #e3ddd6;border-radius:24px;padding:22px 24px;background:#fff"><div class="g" style="font-size:44px;font-weight:700">6.08</div><div style="font-size:27px;margin-top:6px">подала на визу</div></div>
-    <div style="flex:1;border:3px solid #e3ddd6;border-radius:24px;padding:22px 24px;background:#fff"><div class="g" style="font-size:44px;font-weight:700">21.09</div><div style="font-size:27px;margin-top:6px">получила визу</div></div>
-    <div style="flex:1;border:3px solid var(--g);border-radius:24px;padding:22px 24px;background:#fff"><div class="r" style="font-size:44px;font-weight:700">29.09</div><div style="font-size:27px;margin-top:6px">уже в Италии</div></div>
-  </div>
+  <p>Без визы к этому сроку — проблема. У неё виза пришла впритык.</p>
+  <p class="g" style="font-weight:700;font-size:36px;margin-top:40px">Как это было — в её видео →</p>
 </div>""")
 
 # 7. Plan B + CTA (green)
@@ -140,20 +138,23 @@ S.append(f"""
 <div class="pad" style="color:#fff">
   <div class="tag" style="background:#fff;color:var(--g)">MAECI</div>
   <div class="kicker" style="color:#fff">Совет</div>
-  <h1 style="color:#fff">Всегда держите <br>план Б</h1>
+  <h1 style="color:#fff;font-size:76px">Всегда держите план Б</h1>
   <p style="color:#fff;font-size:32px">Конкурс не гарантирует никто: всё решают другие кандидаты и комиссия.</p>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:30px;color:var(--ink)">
     <div class="r" style="font-size:36px;font-weight:700">Параллельно — стипендия DSU</div>
     <div style="font-size:29px;margin-top:8px;line-height:1.35">Региональная, по доходу семьи. Получить её проще, и многие студенты её получают.</div>
   </div>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:20px;color:var(--ink)">
-    <div class="r" style="font-size:36px;font-weight:700">Чёткая мотивация</div>
-    <div style="font-size:29px;margin-top:8px;line-height:1.35">Зачем вам стипендия и что вы дадите взамен. Ей помог опыт: она уже продвигает итальянскую культуру и язык.</div>
+    <div class="r" style="font-size:36px;font-weight:700">Выиграть — полдела</div>
+    <div style="font-size:29px;margin-top:8px;line-height:1.35">Для продления на следующий год нельзя пропустить дедлайн или недобрать кредиты. Над её продлением мы работаем вместе.</div>
   </div>
   <div style="position:absolute;bottom:0;background:var(--red);color:#fff;font-size:34px;font-weight:700;padding:24px 40px;border-radius:999px">Напишите нам, подберём стипендии</div>
 </div>""")
 
-for i, body in enumerate(S, 1):
+for k in range(1, 10):
+    for ext in ("html", "png"):
+        (OUT / f"maeci-{k}.{ext}").unlink(missing_ok=True)
+for body, i in zip(S, NUM):
     bg = "background: rgb(47,141,79)" if i == N else ""
     (OUT / f"maeci-{i}.html").write_text(page(body, i, bg))
 print("ok")

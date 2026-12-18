@@ -515,3 +515,11 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
     {S: "MB", "ranges": [(140.12, 148.30, "x")], "props": [("артём", "note", "Артём — куратор Capitaliano")]},
     {S: "MC", "ranges": [(128.40, 151.25, "x")], "props": [("например", "step", "Совет")]},
 ]}
+
+# Two square video slides for the MAECI carousel, with lines the reel leaves out.
+VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
+                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Успела впритык", "slide": "7/9"},
+                 "items": [{S: "MD", "ranges": [(33.80, 48.40, "x")]}]}
+VIDEOS["SQ2"] = {"format": "square", "title": "MAECI: мотивация",
+                 "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "8/9"},
+                 "items": [{S: "MC", "ranges": [(44.20, 67.15, "x")]}]}
