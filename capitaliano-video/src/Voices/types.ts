@@ -103,6 +103,8 @@ export type VoicesData = {
     ticker?: string;
     // Stage edit: the story's steps, in order, for the tracker.
     steps?: string[];
+    // Stage edit: who she is, on a tag on the window.
+    who?: string;
     // Square carousel clip: the slide's kicker and its number, e.g. "7/9".
     kicker?: string;
     slide?: string;

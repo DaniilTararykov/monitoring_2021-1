@@ -26,47 +26,78 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 
-const WIN = { left: 60, top: 640, width: 960, height: 760 };
+const WIN = { left: 60, top: 690, width: 960, height: 710 };
 const MAT = 12;
 // Source rows shown in the window: from just above her head down to the chest.
 const SRC_TOP = 150;
 const SCALE = WIN.width / 1080;
 const PLATE_TOP = WIN.top + WIN.height + 48;
-const TRACK = { left: 110, right: 970, top: 520 };
+const TRACK = { left: 110, right: 970, top: 575 };
 
+// One sentence: «Наша студентка — 1 из 6 победителей стипендии MAECI в России».
 const Headline: React.FC = () => (
   <div
     style={{
       position: "absolute",
-      top: 286,
+      top: 282,
       left: 70,
       right: 70,
-      display: "flex",
-      alignItems: "center",
-      gap: 30,
       fontFamily: INTER_TIGHT,
       letterSpacing: TIGHT_TRACKING,
       fontWeight: 700,
       color: COLORS.darkGreen,
     }}
   >
-    <div style={{ fontSize: 168, lineHeight: 1, whiteSpace: "nowrap" }}>
-      <span style={{ color: COLORS.green }}>1</span> из 6
+    <div style={{ fontSize: 46, lineHeight: 1, color: COLORS.red }}>
+      Наша студентка —
     </div>
     <div
       style={{
-        fontSize: 42,
-        lineHeight: 1.12,
-        paddingLeft: 30,
-        borderLeft: `4px solid ${COLORS.red}`,
+        display: "flex",
+        alignItems: "center",
+        gap: 30,
+        marginTop: 8,
       }}
     >
-      победителей
-      <br />
-      стипендии MAECI
-      <br />
-      <span style={{ color: COLORS.red }}>в России</span>
+      <div style={{ fontSize: 168, lineHeight: 1, whiteSpace: "nowrap" }}>
+        <span style={{ color: COLORS.green }}>1</span> из 6
+      </div>
+      <div
+        style={{
+          fontSize: 42,
+          lineHeight: 1.12,
+          paddingLeft: 30,
+          borderLeft: `4px solid ${COLORS.red}`,
+        }}
+      >
+        победителей
+        <br />
+        стипендии MAECI
+        <br />в России
+      </div>
     </div>
+  </div>
+);
+
+// Who she is, pinned to the window's top left corner for the whole take.
+const WhoTag: React.FC<{ text: string }> = ({ text }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: WIN.left + 22,
+      top: WIN.top + 22,
+      padding: "10px 22px",
+      borderRadius: 999,
+      backgroundColor: "rgba(255, 255, 255, 0.94)",
+      boxShadow: "0 6px 16px rgba(0, 0, 0, 0.18)",
+      fontFamily: INTER_TIGHT,
+      fontWeight: 700,
+      fontSize: 30,
+      color: COLORS.darkGreen,
+      whiteSpace: "nowrap",
+    }}
+  >
+    {text}
   </div>
 );
 
@@ -374,6 +405,11 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
         </div>
       ) : null}
       <Headline />
+      {extra.who ? (
+        <Sequence durationInFrames={sec(clipEnd)} layout="none">
+          <WhoTag text={extra.who} />
+        </Sequence>
+      ) : null}
 
       <Sequence durationInFrames={sec(clipEnd)} layout="none">
         <Tracker steps={steps} props={props} />
