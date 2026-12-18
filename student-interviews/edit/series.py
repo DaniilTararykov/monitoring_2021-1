@@ -493,3 +493,25 @@ VIDEOS["X1"] = {"format": "arch", "title": "Полина: отзыв о Capitali
 
 # X1 without the running "ШАНСЫ" line.
 VIDEOS["X2"] = {**VIDEOS["X1"], "extra": {k: v for k, v in VIDEOS["X1"]["extra"].items() if k != "ticker"}}
+
+
+# MAECI scholarship case: a new "stage" layout. The take sits in a framed
+# window under a "1 из 6" headline and a four-step tracker; short notes explain
+# what she names (DSU, vincitore, Артём) instead of repeating her words.
+VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победителей",
+                "cta": "Сопровождаем на всех этапах поступления в Италию",
+                "extra": {
+                    "rubric": "Стипендии в Италии 🇮🇹",
+                    "steps": ["Конкурс", "Ожидание", "Результат", "Совет"]},
+                "items": [
+    {S: "MC", "ranges": [(0.60, 4.42, "x"), (4.72, 11.30, "x")], "props": [("мой", "step", "Конкурс")]},
+    {S: "MA2", "ranges": [(19.30, 29.80, "x")]},
+    {S: "MB", "ranges": [(110.88, 129.34, "x"), (129.68, 134.20, "x")], "props": [
+        ("мне", "step", "Ожидание"),
+        ("dsu", "note", "DSU — региональная стипендия по доходу семьи"),
+        ("итоге", "step", "Результат"),
+        ("vincitore", "stamp", "VINCITORE")]},
+    {S: "MB", "ranges": [(77.53, 86.40, "x")]},
+    {S: "MB", "ranges": [(140.12, 148.30, "x")], "props": [("артём", "note", "Артём — куратор Capitaliano")]},
+    {S: "MC", "ranges": [(128.40, 151.25, "x")], "props": [("например", "step", "Совет")]},
+]}

@@ -51,7 +51,7 @@ const bare = (w: string) => w.replace(/[.,!?:;—«»]/g, "").toLowerCase();
 const width = (ws: Word[]) =>
   ws.reduce((n, w) => n + w.text.length, 0) + ws.length;
 
-const lines = (data: VoicesData) => {
+export const lines = (data: VoicesData) => {
   const out: Word[][] = [];
   let cur: Word[] = [];
   const flush = () => {
@@ -88,7 +88,10 @@ const lines = (data: VoicesData) => {
   return out;
 };
 
-const Plate: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Plate: React.FC<{ words: Word[]; top?: number }> = ({
+  words,
+  top = PLATE_TOP,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = words[0].start + frame / fps;
@@ -96,7 +99,7 @@ const Plate: React.FC<{ words: Word[] }> = ({ words }) => {
     <div
       style={{
         position: "absolute",
-        top: PLATE_TOP,
+        top,
         left: 0,
         right: 0,
         display: "flex",

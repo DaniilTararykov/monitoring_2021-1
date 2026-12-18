@@ -4,6 +4,7 @@ import { Capitaliano, calculateCapitalianoMetadata } from "./Capitaliano";
 import { Review } from "./Voices/Review";
 import { Split } from "./Voices/Split";
 import { Arch } from "./Voices/Arch";
+import { Stage } from "./Voices/Stage";
 import { Stats } from "./Voices/Stats";
 import { Magazine } from "./Voices/Magazine";
 import { Paper } from "./Voices/Paper";
@@ -45,7 +46,9 @@ export const RemotionRoot: React.FC = () => {
                       ? Split
                       : data.format === "arch"
                         ? Arch
-                        : Voices
+                        : data.format === "stage"
+                          ? Stage
+                          : Voices
           }
           durationInFrames={data.durationInFrames}
           fps={30}

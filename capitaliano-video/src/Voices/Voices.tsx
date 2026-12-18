@@ -34,6 +34,7 @@ const KICKER: Record<VoicesData["format"], string> = {
   stats: "отзыв студента",
   split: "отзыв студента",
   arch: "отзыв студента",
+  stage: "кейс студента",
 };
 
 const Sfx: React.FC<{ at: number; src: string; volume: number }> = ({

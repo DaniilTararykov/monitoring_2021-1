@@ -82,7 +82,8 @@ export type VoicesData = {
     | "magazine"
     | "stats"
     | "split"
-    | "arch";
+    | "arch"
+    | "stage";
   title: string;
   // Overrides the title card's kicker for the format.
   kicker?: string | null;
@@ -99,6 +100,8 @@ export type VoicesData = {
     facts?: string[];
     // A running line along the bottom for the whole take.
     ticker?: string;
+    // Stage edit: the story's steps, in order, for the tracker.
+    steps?: string[];
   } | null;
   durationSec: number;
   durationInFrames: number;

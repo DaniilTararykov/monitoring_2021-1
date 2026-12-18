@@ -8,7 +8,7 @@ PAD_IN, PAD_OUT = 0.06, 0.14  # breathing room around kept words inside an answe
 HEAD, TAIL = 0.30, 0.60  # more room where an answer starts and ends, so no one is cut off
 
 # "face": approximate face centre in the 1080×1920 proxy (camera origin, avatars).
-FEMALE = {"AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR", "PL"}
+FEMALE = {"MC", "MA2", "MB", "AI", "PO", "NA", "MA", "LI", "EV", "EA", "AN", "AY", "AX", "AR", "PL"}
 STUDENTS = {
     "AI": {"face": [475, 1000], "file": "IMG_8993", "name": "Айка", "age": "23", "from": "Кыргызстан", "uni": "IULM", "program": "Fashion Communication & Luxury Strategies", "city": "Милан", "level": "Магистратура"},
     "EM": {"face": [475, 960], "file": "IMG_8994", "name": "Эмиль", "age": "23", "from": "Москва", "uni": "Università Cattolica", "program": "Global Business Management", "city": "Пьяченца", "level": "Магистратура"},
@@ -24,6 +24,10 @@ STUDENTS = {
     "AN": {"face": [680, 980], "file": "IMG_2711", "name": "Анна", "age": "", "from": "", "uni": "UNIBO", "program": "Intelligent Embedded Control Systems", "city": "Чезена", "level": "Магистратура"},
     "AR": {"face": [760, 600], "file": "IMG_3909w", "name": "Арина", "age": "", "from": "", "uni": "", "program": "", "city": "", "level": "Магистратура"},
     "PL": {"face": [490, 500], "file": "IMG_5099w", "name": "Полина", "age": "", "from": "", "uni": "Bocconi", "program": "", "city": "Милан", "level": "Магистратура"},
+    # MAECI scholarship case: one student, three takes (C advice, A what it is, B the result).
+    "MC": {"face": [540, 680], "file": "MAECI_C", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
+    "MA2": {"face": [540, 680], "file": "MAECI_A", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
+    "MB": {"face": [540, 680], "file": "MAECI_B", "name": "Студентка", "age": "", "from": "", "uni": "", "program": "", "city": "Падуя", "level": "Магистратура"},
     "AX": {"face": [500, 910], "file": "WA_1029x", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
     "AY": {"face": [500, 910], "file": "WA_1029", "name": "Аня", "age": "", "from": "", "uni": "Università di Siena", "program": "Public and Cultural Diplomacy", "city": "Сиена", "level": "Магистратура"},
 }
@@ -43,6 +47,32 @@ WORD_FIX = {
     "объемное,": "объёмное,", "Российском": "российском",
 }
 WORD_AT = {
+    # MAECI case: the scholarship's name, vincitore and ё.
+    ("MAECI_C", 3.70): "MAECI.",
+    ("MAECI_C", 8.80): "моём",
+    ("MAECI_C", 9.58): "было",
+    ("MAECI_C", 132.00): "где-то",
+    ("MAECI_C", 132.12): "",
+    ("MAECI_C", 137.38): "принципе-то",
+    ("MAECI_C", 137.66): "",
+    ("MAECI_C", 141.78): "чётко",
+    ("MAECI_C", 144.00): "такая-то,",
+    ("MAECI_C", 144.34): "",
+    ("MAECI_C", 146.08): "такие-то,",
+    ("MAECI_C", 146.38): "",
+    ("MAECI_C", 149.30): "чётко",
+    ("MAECI_A", 19.40): "MAECI",
+    ("MAECI_A", 22.52): "даётся",
+    ("MAECI_B", 114.46): "подаваться",
+    ("MAECI_B", 116.64): "MAECI.",
+    ("MAECI_B", 116.88): "",
+    ("MAECI_B", 119.38): "её",
+    ("MAECI_B", 120.64): "моём",
+    ("MAECI_B", 127.46): "MAECI",
+    ("MAECI_B", 127.70): "",
+    ("MAECI_B", 133.44): "vincitore.",
+    ("MAECI_B", 144.72): "Артёму,",
+    ("MAECI_B", 146.30): "прошёл",
     ("IMG_5099w", 7.00): "Bocconi",
     ("IMG_5099w", 13.08): "Capitaliano,",
     ("IMG_5099w", 25.22): "",
