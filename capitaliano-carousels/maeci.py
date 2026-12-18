@@ -79,8 +79,8 @@ S.append(shapes(("mint", 760, -140, 460, 420, 28), ("rose", -160, 860, 520, 460,
   <div style="position:absolute;right:0;top:{120 + DY * 4 // 10}px;width:400px;height:600px;border-radius:40px;overflow:hidden;border:8px solid #fff;box-shadow:0 18px 50px rgba(0,0,0,.18);transform:rotate(3deg)">
     <img src="{ME}/photo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
   </div>
-  <div style="position:absolute;right:40px;top:{705 + DY * 4 // 10}px;background:var(--g);color:#fff;font-size:26px;font-weight:500;padding:12px 24px;border-radius:999px;transform:rotate(3deg)">🎓 Студентка Capitaliano</div>
-  <div class="r" style="margin-top:150px;font-size:44px;font-weight:700">Наша студентка —</div>
+  <div style="position:absolute;right:40px;top:{705 + DY * 4 // 10}px;background:var(--g);color:#fff;font-size:26px;font-weight:500;padding:12px 24px;border-radius:999px;transform:rotate(3deg)">🎓 Ева, студентка Capitaliano</div>
+  <div class="r" style="margin-top:150px;font-size:38px;font-weight:700">Наша студентка Ева —</div>
   <div style="font-size:150px;font-weight:700;letter-spacing:-0.04em;word-spacing:0.14em;line-height:1;margin-top:6px"><span class="g">1</span> из 6</div>
   <div style="font-size:44px;font-weight:700;line-height:1.1;margin-top:10px">победителей<br>стипендии MAECI</div>
   <div class="g" style="font-size:32px;font-weight:700;margin-top:10px">на 2026/27 учебный год</div>
@@ -100,16 +100,16 @@ S.append(shapes(("mint", 820, -160, 380, 420, 20), ("rose", -120, 900, 360, 300,
     <div class="li"><div class="dot">2</div>на творческие направления в академиях искусств</div>
     <div class="li"><div class="dot">3</div>на исследовательский проект</div>
   </div>
-  <div class="quote"><img src="{ME}/avatar.jpg"><div><div class="q">«Конкурс ужасающий»</div><div class="who">— наша студентка, победитель MAECI</div></div></div>
+  <div class="quote"><img src="{ME}/avatar.jpg"><div><div class="q">«Конкурс ужасающий»</div><div class="who"><b style="color:var(--g)">Ева</b>, студентка Capitaliano, победитель MAECI</div></div></div>
 </div>""")
 
 # 3. Requirements in her case
 S.append(shapes(("rose", 800, -140, 400, 400, -16), ("mint", -140, 880, 380, 320, 10)) + f"""
 <div class="pad">{TAG}
   <div class="kicker">Требования</div>
-  <h1>Что <em>совпало</em> в её профиле</h1>
+  <h1>Что <em>совпало</em> в профиле Евы</h1>
   <div class="list" style="margin-top:40px;gap:26px">
-    <div class="li"><div class="dot">✓</div><div><b>Итальянский не ниже B2.</b> У неё C1: экзамен CILS</div></div>
+    <div class="li"><div class="dot">✓</div><div><b>Итальянский не ниже B2.</b> У Евы C1: экзамен CILS</div></div>
     <div class="li"><div class="dot">✓</div><div><b>Возраст до 28 лет</b></div></div>
     <div class="li"><div class="dot">✓</div><div><b>Магистратура на итальянском</b></div></div>
     <div class="li"><div class="dot">✓</div><div><b>Средний балл 4,94 из 5</b></div></div>
@@ -124,7 +124,7 @@ S.append(shapes(("mint", 830, -150, 360, 400, 24), ("rose", 760, 860, 420, 320, 
   <h1>Три этапа, <em>один из них решающий</em></h1>
   <div class="list" style="margin-top:44px;gap:30px">
     <div class="li"><div class="dot">1</div><div><b>Заявка.</b> Резюме, диплом с переводом, мотивационное письмо</div></div>
-    <div class="li"><div class="dot">2</div><div><b>Интервью.</b> Именно оно отбирает победителей из тех, кто прошёл по документам</div></div>
+    <div class="li"><div class="dot">2</div><div><b>Интервью.</b> Именно оно отбирает победителей из тех, кто прошёл по документам. На интервью Евы отвели 10&nbsp;минут, она уложилась в&nbsp;6</div></div>
     <div class="li"><div class="dot">3</div><div><b>Результаты.</b> Сначала приходят в личный кабинет, потом списки публикуют на сайте Итальянского института культуры в Москве</div></div>
   </div>
   <p class="r" style="font-weight:700;margin-top:40px">Сколько мест и кандидатов, становится известно только&nbsp;после.</p>
@@ -137,7 +137,7 @@ S.append(shapes(("rose", 820, -130, 380, 380, 18), ("mint", -150, 860, 400, 340,
   <h1>Конкурс идёт <em>до зачисления</em></h1>
   <div class="box">Стипендию платят, только если вас <span class="u">приняли на программу</span>.</div>
   <p>Конкурс проходит рано, обычно в марте, когда университеты ещё не ответили. В регламенте об этом прямо не сказано.</p>
-  <p><b>В заявке можно указать до трёх программ.</b> Берите те, где шансы выше всего, или те, куда хотите сильнее всего. С выбором ей помог куратор.</p>
+  <p><b>В заявке можно указать до трёх программ.</b> Берите те, где шансы выше всего, или те, куда хотите сильнее всего. Еве&nbsp;с&nbsp;выбором помог её куратор Артём.</p>
 </div>""")
 
 # 6. Hidden condition 2
@@ -146,8 +146,8 @@ S.append(shapes(("mint", 840, -160, 360, 420, -20), ("rose", -130, 900, 360, 300
   <div class="kicker">Подвох № 2</div>
   <h1>Победить мало, <em>надо успеть</em></h1>
   <div class="box">Полную сумму получают те, кто приехал в Италию <span class="u">до 15 ноября</span>. Позже — выплату уменьшают.</div>
-  <p>Без визы к этому сроку — проблема. У неё виза пришла впритык.</p>
-  <p class="g" style="font-weight:700;font-size:36px;margin-top:40px">Как это было — в её видео →</p>
+  <p>Без визы к этому сроку — проблема. У Евы виза пришла впритык.</p>
+  <p class="g" style="font-weight:700;font-size:36px;margin-top:40px">Как это было — Ева расскажет сама →</p>
 </div>""")
 
 # 7. Plan B + CTA (green)
@@ -160,12 +160,11 @@ S.append(f"""
   <p style="color:#fff;font-size:32px">Конкурс не гарантирует никто: всё решают другие кандидаты и комиссия.</p>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:30px;color:var(--ink)">
     <div class="r" style="font-size:36px;font-weight:700">Параллельно — стипендия DSU</div>
-    <div style="font-size:29px;margin-top:8px;line-height:1.35">Региональная, по доходу семьи. Получить её проще.</div>
-    <div class="quote" style="margin-top:16px;gap:20px"><img src="{ME}/avatar.jpg" style="width:84px;height:84px;border-width:4px"><div class="q" style="font-size:28px;font-weight:500;font-style:italic">«Многие мои друзья получают сейчас эту стипендию»</div></div>
+    <div style="font-size:29px;margin-top:8px;line-height:1.35">Региональная, по доходу семьи, получить её проще. Ева&nbsp;рассчитывала на неё, но не смогла собрать документы и пошла ва-банк. Ей повезло, а вам лучше не рисковать.</div>
   </div>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:20px;color:var(--ink)">
     <div class="r" style="font-size:36px;font-weight:700">Выиграть — полдела</div>
-    <div style="font-size:29px;margin-top:8px;line-height:1.35">Для продления на следующий год нельзя пропустить дедлайн или недобрать кредиты. Над её продлением мы работаем&nbsp;вместе.</div>
+    <div style="font-size:29px;margin-top:8px;line-height:1.35">Для продления на следующий год нельзя пропустить дедлайн или недобрать кредиты. Над продлением Евы мы работаем&nbsp;вместе.</div>
   </div>
   <div style="position:absolute;bottom:0;background:var(--red);color:#fff;font-size:34px;font-weight:700;padding:24px 40px;border-radius:999px">Напишите нам, подберём стипендии</div>
 </div>""")
