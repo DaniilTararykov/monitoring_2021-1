@@ -34,7 +34,7 @@ const SRC_TOP = 150;
 const SCALE = WIN.width / 1080;
 // Full frame: everything sits low, over the jacket, clear of her face, yet
 // above the Reels caption band (bottom 420) and left of its buttons (right 140).
-const FULL_TOP = 1060;
+const FULL_TOP = 1160;
 const PLATE_TOP = WIN.top + WIN.height + 48;
 const TRACK = { left: 110, right: 970, top: 575 };
 
@@ -395,6 +395,19 @@ const Stamp: React.FC<{ text: string; total: number; left?: number; top?: number
   );
 };
 
+const FADE_OUT_SEC = 1.0;
+const FadeOut: React.FC<{ total: number }> = ({ total }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: COLORS.cream,
+        opacity: interpolate(frame, [0, total], [0, 1], clamp),
+      }}
+    />
+  );
+};
+
 export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
   data,
   mediaBase,
@@ -565,7 +578,7 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
               <Note
                 text={p.label}
                 total={total}
-                {...(full ? { left: 60, top: 1296 } : {})}
+                {...(full ? { left: 60, top: 1396 } : {})}
               />
             </Sequence>
           );
@@ -583,7 +596,7 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
                 <Stamp
                   text={p.label}
                   total={total}
-                  {...(full ? { left: 560, top: 1110 } : {})}
+                  {...(full ? { left: 560, top: 1210 } : {})}
                 />
               </Sequence>
               <Sfx at={p.at} src="sfx/gx/ding-1.wav" volume={0.18} />
@@ -607,7 +620,7 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
             durationInFrames={Math.max(1, to - from)}
             layout="none"
           >
-            <Plate words={words} top={full ? 1540 : PLATE_TOP} size={full ? 38 : 48} />
+            <Plate words={words} top={full ? 1600 : PLATE_TOP} size={full ? 38 : 48} />
           </Sequence>
         );
       })}
@@ -621,13 +634,24 @@ export const Stage: React.FC<{ data: VoicesData; mediaBase: string }> = ({
               caption={student.name}
             />
           </Sequence>
-          <Sequence
-            from={sec(end.start - WIPE_HALF_SEC)}
-            durationInFrames={sec(2 * WIPE_HALF_SEC)}
-            layout="none"
-          >
-            <Wipe />
-          </Sequence>
+          {full ? (
+            // Her last look dissolves into the cream of the end card.
+            <Sequence
+              from={sec(end.start - FADE_OUT_SEC)}
+              durationInFrames={sec(FADE_OUT_SEC)}
+              layout="none"
+            >
+              <FadeOut total={sec(FADE_OUT_SEC)} />
+            </Sequence>
+          ) : (
+            <Sequence
+              from={sec(end.start - WIPE_HALF_SEC)}
+              durationInFrames={sec(2 * WIPE_HALF_SEC)}
+              layout="none"
+            >
+              <Wipe />
+            </Sequence>
+          )}
           <Sfx at={end.start + 0.6} src="sfx/gx/ding-1.wav" volume={0.15} />
         </>
       ) : null}

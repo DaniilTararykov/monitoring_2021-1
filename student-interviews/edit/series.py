@@ -519,7 +519,7 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
         ("итоге", "step", "Результат"),
         ("vincitore", "stamp", "VINCITORE")]},
     {S: "MB", "ranges": [(77.53, 86.40, "x")]},
-    {S: "MB", "ranges": [(140.12, 149.00, "x")], "props": [("артём", "note", "Артём, куратор Capitaliano")]},
+    {S: "MB", "ranges": [(140.12, 149.60, "x")], "props": [("артём", "note", "Артём, куратор Capitaliano")]},
 ]}
 
 # Square video slides for the MAECI carousel: the practical side (interview, visa, letter); the reel tells the win.

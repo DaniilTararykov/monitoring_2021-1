@@ -59,7 +59,7 @@
    "kind": "note",
    "label": "Артём, куратор Capitaliano",
    "at": 72.91,
-   "until": 77.19,
+   "until": 77.79,
    "slot": 0
   }
  ],
@@ -74,8 +74,8 @@
   "who": "🎓 Ева, студентка Capitaliano",
   "full": true
  },
- "durationSec": 80.79,
- "durationInFrames": 2424,
+ "durationSec": 81.39,
+ "durationInFrames": 2442,
  "students": {
   "MA2": {
    "face": [
@@ -219,7 +219,7 @@
   {
    "src": "MAECI_B.mp4",
    "from": 140.12,
-   "to": 149.0,
+   "to": 149.6,
    "at": 68.31,
    "student": "MB",
    "item": 8,
@@ -279,13 +279,13 @@
    "kind": "clip",
    "student": "MB",
    "start": 68.31,
-   "end": 77.19
+   "end": 77.79
   },
   {
    "kind": "end",
    "text": "Сопровождаем на всех этапах поступления в Италию",
-   "start": 77.19,
-   "end": 80.79
+   "start": 77.79,
+   "end": 81.39
   }
  ],
  "captions": [
