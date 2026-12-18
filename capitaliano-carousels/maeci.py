@@ -77,13 +77,14 @@ S.append(shapes(("mint", 760, -140, 460, 420, 28), ("rose", -160, 860, 520, 460,
     <div style="font-size:34px;font-weight:500">Стипендии</div>
   </div>
   <div style="position:absolute;right:0;top:{120 + DY * 4 // 10}px;width:400px;height:600px;border-radius:40px;overflow:hidden;border:8px solid #fff;box-shadow:0 18px 50px rgba(0,0,0,.18);transform:rotate(3deg)">
-    <img src="{ME}/cover.jpg" style="width:100%;height:100%;object-fit:cover;object-position:60% 30%">
+    <img src="{ME}/photo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
   </div>
   <div style="position:absolute;right:40px;top:{705 + DY * 4 // 10}px;background:var(--g);color:#fff;font-size:26px;font-weight:500;padding:12px 24px;border-radius:999px;transform:rotate(3deg)">🎓 Студентка Capitaliano</div>
   <div class="r" style="margin-top:150px;font-size:44px;font-weight:700">Наша студентка —</div>
   <div style="font-size:150px;font-weight:700;letter-spacing:-0.04em;word-spacing:0.14em;line-height:1;margin-top:6px"><span class="g">1</span> из 6</div>
   <div style="font-size:44px;font-weight:700;line-height:1.1;margin-top:10px">победителей<br>стипендии MAECI</div>
-  <p style="font-size:34px;max-width:470px;margin-top:30px">Учёба бесплатно и <b class="g">10&nbsp;800&nbsp;€</b> от МИД Италии</p>
+  <div class="g" style="font-size:32px;font-weight:700;margin-top:10px">на 2026/27 учебный год</div>
+  <p style="font-size:32px;max-width:440px;margin-top:26px">Это стипендия МИД Италии: бесплатная учёба и <span style="white-space:nowrap"><b>10&nbsp;800&nbsp;€</b> в год</span></p>
   <div class="pills" style="position:absolute;bottom:0;left:0;align-items:center"><div class="pill">Требования</div><div class="pill">Этапы</div><div class="pill">Подвохи</div><div style="color:var(--g);font-weight:700;font-size:56px;margin-left:14px">→</div></div>
 </div>""")
 
