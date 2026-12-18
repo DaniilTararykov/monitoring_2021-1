@@ -518,8 +518,16 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
 ]}
 
 # Two square video slides for the MAECI carousel, with lines the reel leaves out.
+VIDEOS["SQ0"] = {"format": "square", "title": "MAECI: ожидание",
+                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Не верила, что выиграет", "slide": "3/10",
+                           "side": "Её конкурс"},
+                 "items": [{S: "MB", "ranges": [(1.90, 17.95, "x")], "props": [
+                     ("ожидание", "chip", "Май|интервью"),
+                     ("конкурентная", "chip", "Июль|результаты"),
+                     ("поэтому", "chip", "!План Б|стипендия DSU")]}]}
+VIDEOS["SQ0T"] = {**VIDEOS["SQ0"], "extra": {**VIDEOS["SQ0"]["extra"], "tall": True}}
 VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
-                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Успела впритык", "slide": "7/9",
+                 "extra": {"rubric": "MAECI", "kicker": "Её история", "headline": "Успела впритык", "slide": "8/10",
                            "side": "Её сроки"},
                  "items": [{S: "MD", "ranges": [(33.80, 48.40, "x")], "props": [
                      ("ждала", "chip", "6.08|подала на визу"),
@@ -527,7 +535,7 @@ VIDEOS["SQ1"] = {"format": "square", "title": "MAECI: виза",
                      ("29", "chip", "29.09|прилетела в Италию"),
                      ("уложилась", "chip", "!15.11|дедлайн для полной суммы ✓")]}]}
 VIDEOS["SQ2"] = {"format": "square", "title": "MAECI: мотивация",
-                 "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "8/9",
+                 "extra": {"rubric": "MAECI", "kicker": "Её совет", "headline": "Знать, зачем вам стипендия", "slide": "9/10",
                            "side": "Шпаргалка для мотивационного письма"},
                  "items": [{S: "MC", "ranges": [(44.20, 67.15, "x")], "props": [
                      ("хотите", "chip", "1|Чего вы хотите?"),

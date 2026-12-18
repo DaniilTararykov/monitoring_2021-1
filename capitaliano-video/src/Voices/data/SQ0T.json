@@ -1,0 +1,372 @@
+{
+ "id": "SQ0T",
+ "format": "square",
+ "title": "MAECI: ожидание",
+ "kicker": null,
+ "question": null,
+ "music": null,
+ "props": [
+  {
+   "kind": "chip",
+   "label": "Май|интервью",
+   "at": 0.82,
+   "until": 16.05,
+   "slot": 0
+  },
+  {
+   "kind": "chip",
+   "label": "Июль|результаты",
+   "at": 8.38,
+   "until": 16.05,
+   "slot": 1
+  },
+  {
+   "kind": "chip",
+   "label": "!План Б|стипендия DSU",
+   "at": 13.22,
+   "until": 16.05,
+   "slot": 2
+  }
+ ],
+ "extra": {
+  "rubric": "MAECI",
+  "kicker": "Её история",
+  "headline": "Не верила, что выиграет",
+  "slide": "3/10",
+  "side": "Её конкурс",
+  "tall": true
+ },
+ "durationSec": 16.05,
+ "durationInFrames": 482,
+ "students": {
+  "MB": {
+   "face": [
+    540,
+    680
+   ],
+   "file": "MAECI_B",
+   "name": "Студентка",
+   "age": "",
+   "from": "",
+   "uni": "",
+   "program": "",
+   "city": "Падуя",
+   "level": "Магистратура",
+   "female": true,
+   "avatar": "avatars/MB.jpg",
+   "photo": null
+  }
+ },
+ "order": [
+  "MB"
+ ],
+ "segments": [
+  {
+   "src": "MAECI_B.mp4",
+   "from": 1.9,
+   "to": 17.95,
+   "at": 0.0,
+   "student": "MB",
+   "item": 0,
+   "cut": "start"
+  }
+ ],
+ "items": [
+  {
+   "kind": "clip",
+   "student": "MB",
+   "start": 0.0,
+   "end": 16.05
+  }
+ ],
+ "captions": [
+  {
+   "text": " Это",
+   "startMs": 280,
+   "endMs": 820,
+   "timestampMs": 550,
+   "confidence": 0.9
+  },
+  {
+   "text": " ожидание",
+   "startMs": 820,
+   "endMs": 1380,
+   "timestampMs": 1100,
+   "confidence": 0.9
+  },
+  {
+   "text": " казалось",
+   "startMs": 1380,
+   "endMs": 2000,
+   "timestampMs": 1690,
+   "confidence": 0.9
+  },
+  {
+   "text": " бесконечным,",
+   "startMs": 2000,
+   "endMs": 2680,
+   "timestampMs": 2340,
+   "confidence": 0.9
+  },
+  {
+   "text": " в",
+   "startMs": 2820,
+   "endMs": 2900,
+   "timestampMs": 2860,
+   "confidence": 0.9
+  },
+  {
+   "text": " том",
+   "startMs": 2900,
+   "endMs": 2980,
+   "timestampMs": 2940,
+   "confidence": 0.9
+  },
+  {
+   "text": " числе",
+   "startMs": 2980,
+   "endMs": 3260,
+   "timestampMs": 3120,
+   "confidence": 0.9
+  },
+  {
+   "text": " и",
+   "startMs": 3260,
+   "endMs": 3360,
+   "timestampMs": 3310,
+   "confidence": 0.9
+  },
+  {
+   "text": " потому,",
+   "startMs": 3360,
+   "endMs": 3600,
+   "timestampMs": 3480,
+   "confidence": 0.9
+  },
+  {
+   "text": " что",
+   "startMs": 3820,
+   "endMs": 4000,
+   "timestampMs": 3910,
+   "confidence": 0.9
+  },
+  {
+   "text": " невозможно",
+   "startMs": 4000,
+   "endMs": 4780,
+   "timestampMs": 4390,
+   "confidence": 0.9
+  },
+  {
+   "text": " рассчитывать",
+   "startMs": 4780,
+   "endMs": 5300,
+   "timestampMs": 5040,
+   "confidence": 0.9
+  },
+  {
+   "text": " на",
+   "startMs": 5300,
+   "endMs": 5420,
+   "timestampMs": 5360,
+   "confidence": 0.9
+  },
+  {
+   "text": " такую",
+   "startMs": 5420,
+   "endMs": 5700,
+   "timestampMs": 5560,
+   "confidence": 0.9
+  },
+  {
+   "text": " стипендию,",
+   "startMs": 5700,
+   "endMs": 6340,
+   "timestampMs": 6020,
+   "confidence": 0.9
+  },
+  {
+   "text": " потому",
+   "startMs": 6420,
+   "endMs": 6620,
+   "timestampMs": 6520,
+   "confidence": 0.9
+  },
+  {
+   "text": " что",
+   "startMs": 6620,
+   "endMs": 6840,
+   "timestampMs": 6730,
+   "confidence": 0.9
+  },
+  {
+   "text": " она",
+   "startMs": 6840,
+   "endMs": 7300,
+   "timestampMs": 7070,
+   "confidence": 0.9
+  },
+  {
+   "text": " очень",
+   "startMs": 7300,
+   "endMs": 8380,
+   "timestampMs": 7840,
+   "confidence": 0.9
+  },
+  {
+   "text": " конкурентная,",
+   "startMs": 8380,
+   "endMs": 9260,
+   "timestampMs": 8820,
+   "confidence": 0.9
+  },
+  {
+   "text": " то",
+   "startMs": 9400,
+   "endMs": 9500,
+   "timestampMs": 9450,
+   "confidence": 0.9
+  },
+  {
+   "text": " есть",
+   "startMs": 9500,
+   "endMs": 9600,
+   "timestampMs": 9550,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 9600,
+   "endMs": 9760,
+   "timestampMs": 9680,
+   "confidence": 0.9
+  },
+  {
+   "text": " не",
+   "startMs": 9760,
+   "endMs": 9860,
+   "timestampMs": 9810,
+   "confidence": 0.9
+  },
+  {
+   "text": " могла",
+   "startMs": 9860,
+   "endMs": 10260,
+   "timestampMs": 10060,
+   "confidence": 0.9
+  },
+  {
+   "text": " даже",
+   "startMs": 10260,
+   "endMs": 10540,
+   "timestampMs": 10400,
+   "confidence": 0.9
+  },
+  {
+   "text": " предположить,",
+   "startMs": 10540,
+   "endMs": 11500,
+   "timestampMs": 11020,
+   "confidence": 0.9
+  },
+  {
+   "text": " что",
+   "startMs": 11540,
+   "endMs": 11680,
+   "timestampMs": 11610,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 11680,
+   "endMs": 11760,
+   "timestampMs": 11720,
+   "confidence": 0.9
+  },
+  {
+   "text": " действительно",
+   "startMs": 11760,
+   "endMs": 12060,
+   "timestampMs": 11910,
+   "confidence": 0.9
+  },
+  {
+   "text": " её",
+   "startMs": 12060,
+   "endMs": 12340,
+   "timestampMs": 12200,
+   "confidence": 0.9
+  },
+  {
+   "text": " выиграю,",
+   "startMs": 12340,
+   "endMs": 12820,
+   "timestampMs": 12580,
+   "confidence": 0.9
+  },
+  {
+   "text": " и",
+   "startMs": 13000,
+   "endMs": 13220,
+   "timestampMs": 13110,
+   "confidence": 0.9
+  },
+  {
+   "text": " поэтому",
+   "startMs": 13220,
+   "endMs": 13560,
+   "timestampMs": 13390,
+   "confidence": 0.9
+  },
+  {
+   "text": " большую",
+   "startMs": 13560,
+   "endMs": 14180,
+   "timestampMs": 13870,
+   "confidence": 0.9
+  },
+  {
+   "text": " ставку",
+   "startMs": 14180,
+   "endMs": 14540,
+   "timestampMs": 14360,
+   "confidence": 0.9
+  },
+  {
+   "text": " я",
+   "startMs": 14540,
+   "endMs": 14640,
+   "timestampMs": 14590,
+   "confidence": 0.9
+  },
+  {
+   "text": " делала",
+   "startMs": 14640,
+   "endMs": 14940,
+   "timestampMs": 14790,
+   "confidence": 0.9
+  },
+  {
+   "text": " на",
+   "startMs": 14940,
+   "endMs": 15060,
+   "timestampMs": 15000,
+   "confidence": 0.9
+  },
+  {
+   "text": " стипендию",
+   "startMs": 15060,
+   "endMs": 15460,
+   "timestampMs": 15260,
+   "confidence": 0.9
+  },
+  {
+   "text": " DSU.",
+   "startMs": 15460,
+   "endMs": 15900,
+   "timestampMs": 15680,
+   "confidence": 0.9,
+   "pageBreakAfter": true
+  }
+ ]
+}
