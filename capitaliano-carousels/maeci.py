@@ -10,8 +10,8 @@ OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 H = int(sys.argv[2]) if len(sys.argv) > 2 else 1080
 DY = H - 1080
 N = 10
-# Slides 3, 8 and 9 are her video clips (the practical side; the reel SC1 tells the win) (Voices-SQ0, SQ1, SQ2); the still slides skip them.
-NUM = [1, 2, 4, 5, 6, 7, 10]
+# Slides 5, 8 and 9 are her video clips (the practical side; the reel SC1 tells the win) (Voices-SQ0, SQ1, SQ2); the still slides skip them.
+NUM = [1, 2, 3, 4, 6, 7, 10]
 ME = pathlib.Path("/home/user/interviews/maeci")  # her frames: cover.jpg, avatar.jpg
 
 CSS = f"""
@@ -82,7 +82,7 @@ S.append(shapes(("mint", 760, -140, 460, 420, 28), ("rose", -160, 860, 520, 460,
   <div style="position:absolute;right:40px;top:{705 + DY * 4 // 10}px;background:var(--g);color:#fff;font-size:26px;font-weight:500;padding:12px 24px;border-radius:999px;transform:rotate(3deg)">🎓 Ева, студентка Capitaliano</div>
   <div class="r" style="margin-top:150px;font-size:34px;font-weight:700">Опыт нашей студентки</div>
   <h1 style="font-size:74px;margin-top:10px;max-width:500px">Как выиграть стипендию <em>MAECI</em></h1>
-  <div style="font-size:34px;font-weight:700;line-height:1.2;margin-top:24px;max-width:470px">Ева — <span class="g">1 из 6</span> победителей на&nbsp;2026/27 год</div>
+  <div style="font-size:34px;font-weight:700;line-height:1.2;margin-top:24px;max-width:470px">Ева вошла в&nbsp;<span class="g">6 победителей</span> на&nbsp;2026/27 год</div>
   <p style="font-size:30px;max-width:440px;margin-top:20px">Это стипендия МИД Италии: бесплатная учёба и <span style="white-space:nowrap"><b>10&nbsp;800&nbsp;€</b> в год</span></p>
   <div class="pills" style="position:absolute;bottom:0;left:0;align-items:center"><div class="pill">Требования</div><div class="pill">Этапы</div><div class="pill">Подвохи</div><div style="color:var(--g);font-weight:700;font-size:56px;margin-left:14px">→</div></div>
 </div>""")
@@ -127,6 +127,7 @@ S.append(shapes(("mint", 830, -150, 360, 400, 24), ("rose", 760, 860, 420, 320, 
     <div class="li"><div class="dot">3</div><div><b>Результаты.</b> Сначала приходят в личный кабинет, потом списки публикуют на сайте Итальянского института культуры в Москве</div></div>
   </div>
   <p class="r" style="font-weight:700;margin-top:40px">Сколько мест и кандидатов, становится известно только&nbsp;после.</p>
+  <p class="g" style="font-weight:700;font-size:36px;margin-top:30px">Как прошло интервью Евы →</p>
 </div>""")
 
 # 5. Hidden condition 1
@@ -144,9 +145,9 @@ S.append(shapes(("mint", 840, -160, 360, 420, -20), ("rose", -130, 900, 360, 300
 <div class="pad">{TAG}
   <div class="kicker">Подвох № 2</div>
   <h1>Победить мало, <em>надо успеть</em></h1>
-  <div class="box">Полную сумму получают те, кто приехал в Италию <span class="u">до 15 ноября</span>. Позже — выплату уменьшают.</div>
-  <p>Без визы к этому сроку — проблема. У Евы виза пришла впритык.</p>
-  <p class="g" style="font-weight:700;font-size:36px;margin-top:40px">Как это было — Ева расскажет сама →</p>
+  <div class="box">Полную сумму получают те, кто приехал в Италию <span class="u">до 15 ноября</span>. Позже выплату уменьшают.</div>
+  <p>Не успели с визой к этому сроку, значит, часть денег потеряна. У Евы виза пришла впритык.</p>
+  <p class="g" style="font-weight:700;font-size:36px;margin-top:40px">Как это было, Ева расскажет сама →</p>
 </div>""")
 
 # 7. Plan B + CTA (green)
@@ -158,11 +159,11 @@ S.append(f"""
   <h1 style="color:#fff;font-size:76px">Всегда держите план Б</h1>
   <p style="color:#fff;font-size:32px">Конкурс не гарантирует никто: всё решают другие кандидаты и комиссия.</p>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:30px;color:var(--ink)">
-    <div class="r" style="font-size:36px;font-weight:700">Параллельно — стипендия DSU</div>
-    <div style="font-size:29px;margin-top:8px;line-height:1.35">Её дают регионы Италии по доходу семьи, и она доступна многим. Подавайте на неё параллельно с MAECI.</div>
+    <div class="r" style="font-size:36px;font-weight:700">Параллельно подайте на DSU</div>
+    <div style="font-size:29px;margin-top:8px;line-height:1.35">Эту стипендию дают регионы Италии по доходу семьи, и она доступна многим.</div>
   </div>
   <div style="background:#fff;border-radius:28px;padding:28px 32px;margin-top:20px;color:var(--ink)">
-    <div class="r" style="font-size:36px;font-weight:700">Выиграть — полдела</div>
+    <div class="r" style="font-size:36px;font-weight:700">Продление на второй год</div>
     <div style="font-size:29px;margin-top:8px;line-height:1.35">Для продления на следующий год нельзя пропустить дедлайн или недобрать кредиты. Над продлением Евы мы работаем&nbsp;вместе.</div>
   </div>
   <div style="position:absolute;bottom:0;background:var(--red);color:#fff;font-size:34px;font-weight:700;padding:24px 40px;border-radius:999px">Напишите нам, подберём стипендии</div>

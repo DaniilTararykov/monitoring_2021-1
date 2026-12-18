@@ -518,7 +518,7 @@ VIDEOS["SC1"] = {"format": "stage", "title": "MAECI: 1 из 6 победител
 
 # Square video slides for the MAECI carousel: the practical side (interview, visa, letter); the reel tells the win.
 VIDEOS["SQ0"] = {"format": "square", "title": "MAECI: интервью",
-                 "extra": {"rubric": "MAECI", "kicker": "Интервью Евы", "headline": "6 минут вместо 10", "slide": "3/10",
+                 "extra": {"rubric": "MAECI", "kicker": "Этап 2: интервью", "headline": "Как прошло интервью Евы", "slide": "5/10",
                            "side": "Как это было"},
                  "items": [{S: "MC", "ranges": [(128.40, 151.25, "x")], "props": [
                      ("например", "chip", "10 мин|обещали на интервью"),
