@@ -15,8 +15,10 @@ const M: React.CSSProperties = {fontFamily: fonts.mono, fontWeight: 500, fontSiz
 const K: React.CSSProperties = {...M, fontSize: 26, letterSpacing: 5, color: colors.orange};
 
 type L = string | {t: string; small?: boolean; gap?: number};
-export type S = {photo?: string; shots?: [string, number][]; at: 'top' | 'bottom' | 'right'; top: number; kicker?: string; h: string; lines?: L[]; chip?: string; chipTop?: number; box?: [number, number]; dark?: number; pos?: string};
-const Shade: React.FC<{at: S['at']; dark: number}> = ({at, dark}) => at === 'right'
+export type S = {photo?: string; shots?: [string, number][]; at: 'top' | 'bottom' | 'right' | 'center'; top: number; kicker?: string; h: string; lines?: L[]; chip?: string; chipTop?: number; box?: [number, number]; dark?: number; pos?: string};
+const Shade: React.FC<{at: S['at']; dark: number}> = ({at, dark}) => at === 'center'
+  ? <div style={{position: 'absolute', left: 0, right: 0, top: 480, height: 960, background: `linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,${dark * 0.72}) 30%, rgba(11,11,11,${dark * 0.72}) 70%, rgba(11,11,11,0))`}} />
+  : at === 'right'
   ? <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: 760, background: `linear-gradient(to left, rgba(11,11,11,${dark * 0.85}), rgba(11,11,11,${dark * 0.5}) 55%, rgba(11,11,11,0))`}} />
   : <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.62}) 48%, rgba(11,11,11,0))`}} />;
 export const Story: React.FC<S> = ({photo, shots, at, top, kicker, h, lines = [], chip, chipTop = 1470, box = [70, 70], dark = 0.9, pos}) => {

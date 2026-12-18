@@ -74,6 +74,7 @@ import {W52} from './Week52';
 import {W53, ADDRESS} from './Week53';
 import {W54} from './Week54';
 import {W55} from './Week55';
+import {W56} from './Week56';
 import {ReelCollab, REEL_SEC} from './ReelCollab';
 import {ReelA, REEL_A_SEC, ReelB, REEL_B_SEC, ReelC, REEL_C_SEC, ReelD, REEL_D_SEC, ReelUA, ReelUB, ReelUC, ReelUBeat, ReelUBeatV, REEL_UBEAT_SEC, REEL_U_SEC} from './ReelVariants';
 import {WRAPPED} from './Wrapped';
@@ -119,6 +120,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="REEL-collab-B" component={ReelB} durationInFrames={Math.round(REEL_B_SEC * 30)} fps={30} width={1080} height={1920} />
     <Composition id="REEL-collab-C" component={ReelC} durationInFrames={Math.round(REEL_C_SEC * 30)} fps={30} width={1080} height={1920} />
     <Composition id="REEL-collab-v3" component={ReelCollab} durationInFrames={Math.round(REEL_SEC * 30)} fps={30} width={1080} height={1920} />
+    {W56.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W55.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {W54.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {ADDRESS.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
