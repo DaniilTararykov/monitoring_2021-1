@@ -49,6 +49,12 @@ h1 em { color: var(--g); font-style: normal; }
 .eq.g { background: var(--g); color: #fff; } .eq.dg { background: var(--dg); color: #fff; }
 .eq small { display: block; font-size: 24px; font-weight: 500; margin-top: 8px; opacity: .85; }
 .op { font-size: 64px; color: var(--g); }
+.years { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 50px; }
+.yr { height: 132px; border-radius: 22px; background: #fff; border: 3px solid #E8E0D6; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; color: #B8AEA3; }
+.yr.last { background: var(--g); border-color: var(--g); color: #fff; flex-direction: column; font-size: 40px; box-shadow: 0 0 0 8px rgba(47,141,79,.2), 0 16px 30px rgba(27,94,52,.3); }
+.yr.last small { font-size: 19px; font-weight: 700; margin-top: 2px; }
+.stp { position: absolute; width: 300px; border-radius: 24px 24px 8px 8px; padding: 22px 24px; font-size: 34px; font-weight: 700; line-height: 1.1; box-shadow: 0 10px 30px rgba(27,94,52,.12); }
+.stp small { display: block; font-size: 24px; font-weight: 500; opacity: .8; margin-top: 6px; }
 .steps { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
 .st { display: flex; gap: 24px; align-items: flex-start; position: relative; padding-bottom: 22px; }
 .st:not(:last-child)::before { content: ""; position: absolute; left: 26px; top: 56px; bottom: 0; border-left: 4px dotted var(--g); }
@@ -193,6 +199,53 @@ page(7, MINT + PINK + f"""
       <div style="font-size:30px;font-weight:500;opacity:.9">{PLAN}</div>
     </div>
   </div>
+</div>""")
+
+# Shared bottom of the attention-first ads: requirements, the fee, and our help with its price.
+def facts(top=36):
+    card = "flex:1;background:#fff;border-radius:28px;padding:24px 30px;box-shadow:0 10px 30px rgba(27,94,52,.1)"
+    return f"""<div style="display:flex;gap:18px;margin-top:{top}px">
+    <div style="{card}">
+      <div style="font-size:24px;font-weight:700;color:var(--g)">ЧТО НУЖНО</div>
+      <div style="font-size:29px;line-height:1.4;margin-top:8px">✓ Аттестат за 11 классов<br>✓ Возраст от 17 лет<br>✓ Язык B1–B2</div>
+    </div>
+    <div style="{card};background:var(--pink);box-shadow:none">
+      <div style="font-size:24px;font-weight:700;color:var(--red)">ОБУЧЕНИЕ ПЛАТНОЕ</div>
+      <div style="font-size:50px;font-weight:700;letter-spacing:-0.04em;margin-top:8px;white-space:nowrap">2–6 тыс. €</div>
+      <div style="font-size:28px;margin-top:4px">за год в госвузах</div>
+    </div>
+  </div>"""
+HELP = f"""<div class="price" style="display:block;background:var(--g);color:#fff;padding:32px 44px;box-shadow:0 30px 60px rgba(27,94,52,.25)">
+    <div style="font-size:36px;font-weight:700">Поможем поступить на Foundation Year</div>
+    <div style="display:flex;align-items:baseline;gap:24px;margin-top:8px">
+      <div style="font-size:84px;font-weight:700;letter-spacing:-0.045em;line-height:1;white-space:nowrap">{PRICE}</div>
+      <div style="font-size:30px;font-weight:500;opacity:.9">{PLAN}</div>
+    </div>
+  </div>"""
+
+# 8. Twelve years as twelve tiles: eleven done at school, the twelfth glows in Italy.
+tiles = "".join(f'<div class="yr">{i}</div>' for i in range(1, 12))
+page(8, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <h1 style="margin-top:70px;font-size:88px">До вуза в Италии <span style="color:var(--red)">не хватает</span> одного года?</h1>
+  <div class="years">{tiles}<div class="yr last">🇮🇹<small>Foundation Year</small></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:27px;color:#777;margin-top:14px;padding:0 6px"><span>11 лет школы</span><span style="color:var(--g);font-weight:700">12-й год в самой Италии, дальше бакалавриат →</span></div>
+  {facts(48)}
+  {HELP}
+</div>""")
+
+# 9. A staircase: school, the Foundation step, the university at the top.
+page(9, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <div style="margin-top:46px;font-size:40px;font-weight:700;color:var(--red)">Окончили 11 классов?</div>
+  <h1 style="margin-top:8px;font-size:84px">Не хватает ступеньки до <em>вуза Италии</em></h1>
+  <div style="position:relative;height:330px;margin-top:30px">
+    <div class="stp" style="left:0;bottom:0;height:110px;background:#fff;color:var(--ink)">11 классов<small>школа</small></div>
+    <div class="stp" style="left:316px;bottom:0;height:210px;background:var(--g);color:#fff;box-shadow:0 0 0 8px rgba(47,141,79,.18),0 20px 40px rgba(27,94,52,.3)">Foundation Year<small>год в Италии 🇮🇹</small></div>
+    <div class="stp" style="left:632px;bottom:0;height:310px;background:var(--dg);color:#fff">Бакалавриат<small>в итальянском вузе</small></div>
+  </div>
+  {facts(30)}
+  {HELP}
 </div>""")
 
 print("ok")
