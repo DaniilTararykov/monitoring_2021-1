@@ -78,3 +78,59 @@ body = f"""
 </div>"""
 (OUT / "marangoni-1.html").write_text(f"<html><head><style>{CSS}</style></head><body>{nbsp(body)}</body></html>")
 print("ok")
+
+# 2-3. Fashion-magazine cover: serif masthead, cover lines, a round price sticker, a barcode.
+SERIF = "".join(
+    f"@font-face {{ font-family: PF; src: url({PUB}/fonts/playfair-display-{s}-800-normal.woff2); font-weight: 800;"
+    + (" unicode-range: U+0400-045F;" if s == "cyrillic" else "") + " }\n" for s in ("cyrillic", "latin"))
+SERIF += "".join(
+    f"@font-face {{ font-family: CV; src: url({PUB}/fonts/caveat-{s}-700-normal.woff2); font-weight: 700;"
+    + (" unicode-range: U+0400-045F;" if s == "cyrillic" else "") + " }\n" for s in ("cyrillic", "latin"))
+MAG = SERIF + """
+body.mag { --bg: #1B5E34; --fg: #FFFCF9; --mute: rgba(255,252,249,.7); --rule: rgba(255,252,249,.28); --acc: #FDE6E6;
+           background: var(--bg); background-image: none; color: var(--fg); }
+body.mag.light { --bg: #FFFCF9; --fg: #1B5E34; --mute: #6b6b6b; --rule: #E3D9CD; --acc: #D9434B; }
+.mast { font-family: PF; font-weight: 800; font-size: 246px; line-height: .8; letter-spacing: -0.04em; margin-top: 30px; margin-left: -6px; }
+.issue { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; letter-spacing: .14em; color: var(--mute);
+         border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 12px 0; margin-top: 30px; }
+.hand { font-family: CV; font-weight: 700; font-size: 64px; color: var(--acc); line-height: 1; transform: rotate(-3deg); display: inline-block; }
+.cover h2 { font-family: PF; font-weight: 800; font-size: 86px; line-height: .98; letter-spacing: -0.02em; margin-top: 8px; }
+.lines { margin-top: 26px; width: 610px; }
+.ln { border-top: 2px solid var(--rule); padding: 12px 0 13px; }
+.ln .k { font-size: 22px; font-weight: 700; letter-spacing: .12em; color: var(--mute); }
+.ln .t { font-size: 34px; font-weight: 500; margin-top: 6px; line-height: 1.2; }
+.ln .t b { font-weight: 700; }
+.sticker { position: absolute; right: -6px; bottom: 120px; width: 330px; height: 330px; border-radius: 50%; background: #D9434B; color: #fff;
+           display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(10deg);
+           box-shadow: 0 24px 50px rgba(0,0,0,.28); outline: 3px dashed rgba(255,255,255,.55); outline-offset: -16px; }
+.sticker .a { font-size: 27px; font-weight: 700; line-height: 1.15; }
+.sticker .p { font-size: 62px; font-weight: 700; letter-spacing: -0.04em; margin-top: 8px; white-space: nowrap; }
+.sticker .b { font-size: 23px; font-weight: 500; margin-top: 6px; opacity: .92; }
+.bar { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 20px; }
+.bar .code { width: 150px; height: 64px; background: repeating-linear-gradient(90deg, var(--fg) 0 3px, transparent 3px 6px, var(--fg) 6px 7px, transparent 7px 11px, var(--fg) 11px 15px, transparent 15px 17px); }
+.bar .logo-pill { background: #FFFCF9; border-radius: 999px; padding: 10px 22px; }
+.bar .logo-pill img { height: 40px; display: block; }
+"""
+
+def cover(n, cls):
+    b = f"""
+<div class="pad">
+  <div class="issue"><span>CAPITALIANO</span><span>МОДА · ДИЗАЙН · ИТАЛИЯ</span><span>2027</span></div>
+  <div class="mast">MILANO</div>
+  <div class="cover" style="margin-top:36px">
+    <div class="hand">Мечтаете о моде?</div>
+    <h2>Поступите в<br>Istituto Marangoni</h2>
+  </div>
+  <div class="lines">
+    <div class="ln"><div class="k">ГДЕ И СКОЛЬКО</div><div class="t">Милан или Флоренция, <b>3 года</b></div></div>
+    <div class="ln"><div class="k">НАПРАВЛЕНИЯ</div><div class="t">Fashion Design, Styling, Interior, Communication</div></div>
+    <div class="ln"><div class="k">ЧТО НУЖНО</div><div class="t">Аттестат, английский B1–B2, портфолио</div></div>
+    <div class="ln"><div class="k">ОБУЧЕНИЕ ПЛАТНОЕ</div><div class="t"><b>20–26 тыс. €</b> за год</div></div>
+  </div>
+  <div class="sticker"><div class="a">Поможем<br>поступить</div><div class="p">{PRICE}</div><div class="b">рассрочка до 5 мес.</div></div>
+  <div class="bar"><div class="logo-pill"><img src="{PUB}/logo.png"></div><div class="code"></div></div>
+</div>"""
+    (OUT / f"marangoni-{n}.html").write_text(f"<html><head><style>{CSS}{MAG}</style></head><body class='mag {cls}'>{nbsp(b)}</body></html>")
+
+cover(2, "")
+cover(3, "light")
