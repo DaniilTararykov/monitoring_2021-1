@@ -83,8 +83,7 @@ page(1, MINT + PINK + f"""
     <div class="li"><div class="dot">2</div>Учёба и жизнь в Италии уже с первого года</div>
     <div class="li"><div class="dot">3</div>Дальше бакалавриат в Италии</div>
   </div>
-  <div style="margin-top:40px;font-size:28px;font-weight:700;color:var(--g)">С нами на всех этапах</div>
-  <div class="chips" style="margin-top:14px"><span>Подбор программ</span><span>Заявки</span><span>Universitaly</span><span>Виза</span></div>
+  <div style="margin-top:36px;background:var(--pink);border-radius:24px;padding:20px 28px;font-size:30px;line-height:1.3"><b style="color:var(--red)">Обучение обычно платное:</b> ≈ 2&nbsp;000–6&nbsp;000&nbsp;€ за год в госвузах.<br>Нужны аттестат за 11 классов и язык B1–B2.</div>
   {PRICEBAR}
 </div>""")
 
@@ -132,5 +131,35 @@ page(4, f"""
   </div>
   <div style="position:absolute;bottom:0;left:0;background:var(--red);color:#fff;font-size:38px;font-weight:700;padding:28px 46px;border-radius:999px">Узнать подробнее →</div>
 </div>""", "green")
+
+# 5. Requirements and what it costs: the university's fee and ours, side by side.
+REQS = ["Аттестат за 11 классов", "Возраст от 17 лет", "Английский B1–B2 или итальянский: зависит от программы",
+        "Мотивационное письмо, в части вузов тест", "Перевод аттестата и подтверждение его ценности"]
+page(5, MINT + f"""
+<div class="pad">{TOP}
+  <h1 style="font-size:76px;margin-top:40px">Foundation Year в&nbsp;Италии: <em>что нужно</em> и&nbsp;сколько стоит</h1>
+  <div style="margin-top:34px;font-size:28px;font-weight:700;color:var(--g)">ТРЕБОВАНИЯ</div>
+  <div class="list" style="margin-top:14px;gap:12px">{"".join(f'<div class="li" style="font-size:31px"><div class="dot" style="width:44px;height:44px;font-size:24px">✓</div>{r}</div>' for r in REQS)}</div>
+  <div style="margin-top:34px;background:var(--pink);border-radius:28px;padding:26px 32px">
+    <div style="font-size:28px;font-weight:700;color:var(--red)">ОБУЧЕНИЕ ОБЫЧНО ПЛАТНОЕ</div>
+    <div style="font-size:31px;line-height:1.3;margin-top:8px"><b>≈ 2&nbsp;000–6&nbsp;000&nbsp;€ за год</b> в государственных вузах, в частных от ~9&nbsp;000&nbsp;€. Платится университету.</div>
+  </div>
+  {PRICEBAR}
+</div>""")
+
+# 6. Fees of real programmes (2026/27–2027/28, from the universities' pages; Cattolica from a listing).
+FEES = [("Турин", "UniTo", "2&nbsp;000&nbsp;€"), ("Павия", "UniPV", "5&nbsp;000&nbsp;€"),
+        ("Венеция", "Ca’ Foscari", "5&nbsp;000&nbsp;€"), ("Падуя", "UniPD", "6&nbsp;000&nbsp;€"),
+        ("Милан", "Cattolica", "~9&nbsp;450&nbsp;€")]
+page(6, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <div style="margin-top:50px;font-size:38px;font-weight:700;color:var(--red)">Foundation Year почти всегда платный</div>
+  <h1 style="font-size:84px;margin-top:10px">Сколько стоит год <em>в&nbsp;вузах Италии</em></h1>
+  <div style="margin-top:36px;background:#fff;border-radius:28px;padding:10px 34px;box-shadow:0 10px 30px rgba(27,94,52,.1)">
+    {"".join(f'<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:{"0" if i == len(FEES) - 1 else "2px solid #F0EAE3"}"><div style="font-size:34px;font-weight:700">{c} <span style="font-weight:500;color:#888;font-size:28px">{u}</span></div><div style="font-size:40px;font-weight:700;color:var(--dg)">{f}</div></div>' for i, (c, u, f) in enumerate(FEES))}
+  </div>
+  <div style="font-size:24px;color:#888;margin-top:14px">Цены за год обучения на 2026/27–2027/28, по данным вузов. Могут меняться.</div>
+  {PRICEBAR}
+</div>""")
 
 print("ok")
