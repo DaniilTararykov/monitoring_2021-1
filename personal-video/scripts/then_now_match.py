@@ -48,6 +48,14 @@ if MODE == "whole":
 else:
     A_old = cover(old, po[:3, 0].mean())
     A_new, err = fit_onto(pn, A_old, po)
+    z = os.environ.get("NEWZOOM")                              # "a bit closer": zoom over the whole-photo view,
+    if z:                                                       # face put where the old face is (frame stays covered)
+        z = float(z); A0 = cover(new, pn[:3, 0].mean()); sc = A0[0, 0] * z
+        fn, fo = pn[:3].mean(0), ((A_old[:2, :2] @ po[:3].T).T + A_old[:2, 2]).mean(0)
+        h, w = new.shape[:2]
+        tx = np.clip(fo[0] - sc * fn[0], W - w * sc, 0); ty = np.clip(fo[1] - sc * fn[1], H - h * sc, 0)
+        A_new = np.array([[sc, 0, tx], [0, sc, ty], [0, 0, 1]])
+        err = np.linalg.norm((A_new[:2, :2] @ pn[:3].T).T + A_new[:2, 2] - fo, axis=1)
     old_fr = cv2.warpAffine(old, A_old[:2], (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT101)
     new_fr = cv2.warpAffine(new, A_new[:2], (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT101)
 
