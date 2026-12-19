@@ -52,8 +52,8 @@ h1 em { color: var(--g); font-style: normal; }
 body.bp { background: var(--dg); background-image: linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px),
           linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
           background-size: 120px 120px, 120px 120px, 30px 30px, 30px 30px; color: var(--cream); }
-.bp h1 { font-family: PF; font-weight: 800; letter-spacing: -0.02em; font-size: 82px; line-height: 1.02; }
-.bp h1 em { color: var(--pink); font-family: CV; font-weight: 700; font-size: 104px; }
+.bp h1 { font-family: PF; font-weight: 800; letter-spacing: -0.02em; font-size: 72px; line-height: 1.04; }
+.bp h1 em { color: var(--pink); font-family: CV; font-weight: 700; font-size: 96px; }
 .bp .sub { color: rgba(255,252,249,.75); }
 .bp .help { background: var(--cream); color: var(--ink); }
 .bp .help .v { color: var(--dg); } .bp .help .s { color: var(--g); }
@@ -73,13 +73,16 @@ body.bp { background: var(--dg); background-image: linear-gradient(rgba(255,255,
 def nbsp(body):
     return re.sub(r"(?<=[\s>])([А-Яа-яЁё]{1,2}) ", "\\1&nbsp;", body)
 
+FLAG = '<div style="position:absolute;left:0;right:0;top:0;height:16px;z-index:5;background:linear-gradient(90deg,#009246 0 33.33%,#fff 33.33% 66.66%,#CE2B37 66.66%)"></div>'
+
 def page(n, body, cls=""):
+    body = FLAG + body
     (OUT / f"accademia-{n}.html").write_text(f"<html><head><style>{CSS}</style></head><body class='{cls}'>{nbsp(body)}</body></html>")
 
 MINT = f'<img class="pent" src="{PUB}/shapes/pentagon-mint.png" style="width:440px;right:-150px;top:-130px;transform:rotate(18deg)">'
 PINK = f'<img class="pent" src="{PUB}/shapes/pentagon-pink.png" style="width:380px;left:-200px;top:1010px;transform:rotate(-14deg)">'
-TOP = f'<div class="top"><img class="logo" src="{PUB}/logo.png"><div class="tag">Interior &amp; Product Design 🇮🇹</div></div>'
-HELP = f"""<div class="help"><div class="h">Поможем поступить в Accademia Italiana</div>
+TOP = f'<div class="top"><img class="logo" src="{PUB}/logo.png"><div class="tag" style="background:var(--red);font-weight:700">Поступление в Италию 🇮🇹</div></div>'
+HELP = f"""<div class="help"><div class="h">Поможем поступить в Италию: Accademia Italiana</div>
   <div class="row"><div class="v">{PRICE}</div><div class="s">рассрочка до 5 месяцев</div></div></div>"""
 
 # 1. The whole track on one line.
@@ -90,8 +93,8 @@ stations = [("9", "мес", "Foundation Year", "язык и основы иск�
 page(1, MINT + PINK + f"""
 <div class="pad">{TOP}
   <div class="kick" style="margin-top:56px">Хотите проектировать интерьеры?</div>
-  <h1 style="margin-top:14px">Весь путь дизайнера<br><em>в одной академии</em></h1>
-  <div class="sub">Accademia Italiana: от первых занятий до диплома в Италии</div>
+  <h1 style="margin-top:14px">Учитесь на дизайнера<br><em>в Италии</em></h1>
+  <div class="sub">Accademia Italiana: весь путь в одной академии</div>
   <div class="track">{"".join(f'<div class="stn"><div class="d"{" style=font-size:50px" if a=="PhD" else ""}>{a}<small> {b}</small></div><div class="pin"></div><div class="c"><b>{t}</b><span>{s}</span></div></div>' for a, b, t, s in stations)}</div>
   {HELP}
 </div>""")
@@ -124,8 +127,8 @@ plan = f"""<svg width="940" height="600" viewBox="0 0 940 600" style="display:bl
 </svg>"""
 page(2, f"""
 <div class="pad">
-  <div class="top"><div class="logo-pill"><img src="{PUB}/logo.png"></div><div class="tag" style="background:var(--cream);color:var(--dg)">Accademia Italiana 🇮🇹</div></div>
-  <h1 style="margin-top:56px">Спроектируйте <em>карьеру</em><br>дизайнера интерьеров</h1>
+  <div class="top"><div class="logo-pill"><img src="{PUB}/logo.png"></div><div class="tag" style="background:var(--red);font-weight:700">Поступление в Италию 🇮🇹</div></div>
+  <h1 style="margin-top:50px">Спроектируйте карьеру<br>дизайнера <em>в Италии</em></h1>
   <div class="sub">План вашего пути в Accademia Italiana</div>
   {plan}
   {HELP}
@@ -136,8 +139,8 @@ chips = [("#2F8D4F", "🛋️", "IT-01", "Дизайнер интерьеров"
          ("#A3D9B1", "💡", "IT-03", "Предметный дизайнер"), ("#1B5E34", "📐", "IT-04", "Своя студия")]
 page(3, MINT + PINK + f"""
 <div class="pad">{TOP}
-  <div class="kick" style="margin-top:56px">Дизайн в Accademia Italiana</div>
-  <h1 style="margin-top:14px">Выберите <em>свой оттенок</em> профессии</h1>
+  <div class="kick" style="margin-top:56px">Выберите свой оттенок профессии</div>
+  <h1 style="margin-top:14px">Учитесь дизайну<br><em>в Италии</em></h1>
   <div class="chips">{"".join(f'<div class="chip"><div class="sw" style="background:{c}">{e}</div><div class="nm"><div class="code">{k}</div><div class="t">{t}</div></div></div>' for c, e, k, t in chips)}</div>
   <div class="perks">
     <div class="perk"><i>✓</i>Свои проекты, выставки и конкурсы с первого курса</div>
