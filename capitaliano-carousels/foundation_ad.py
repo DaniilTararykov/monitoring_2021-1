@@ -162,4 +162,35 @@ page(6, MINT + PINK + f"""
   {PRICEBAR}
 </div>""")
 
+# 7. The one ad: why (11 + 1 = 12), what it takes, what the university charges, and us.
+CARD = "flex:1;background:#fff;border-radius:28px;padding:24px 28px;box-shadow:0 10px 30px rgba(27,94,52,.1)"
+page(7, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <div style="margin-top:44px;font-size:40px;font-weight:700;color:var(--red)">Окончили 11 классов?</div>
+  <h1 style="margin-top:10px;font-size:86px">Ваш путь в&nbsp;вуз Италии: <em>Foundation Year</em></h1>
+  <div style="font-size:32px;line-height:1.3;margin-top:22px">Итальянским вузам нужно 12 лет учёбы. Недостающий год можно пройти <b>в самой Италии</b> и сразу идти на бакалавриат.</div>
+  <div style="display:flex;align-items:center;gap:18px;margin-top:28px;font-weight:700">
+    <div class="eq" style="font-size:70px">11<small>классов школы</small></div><div class="op">+</div>
+    <div class="eq g" style="font-size:70px">1<small>Foundation в&nbsp;Италии</small></div><div class="op">=</div>
+    <div class="eq dg" style="font-size:70px">12<small>и бакалавриат</small></div>
+  </div>
+  <div style="display:flex;gap:18px;margin-top:22px">
+    <div style="{CARD}">
+      <div style="font-size:24px;font-weight:700;color:var(--g)">ЧТО НУЖНО</div>
+      <div style="font-size:28px;line-height:1.4;margin-top:8px">✓ Аттестат за 11 классов<br>✓ Возраст от 17 лет<br>✓ Язык B1–B2</div>
+    </div>
+    <div style="{CARD};background:var(--pink);box-shadow:none">
+      <div style="font-size:24px;font-weight:700;color:var(--red)">ОБУЧЕНИЕ ПЛАТНОЕ</div>
+      <div style="font-size:46px;font-weight:700;color:var(--ink);letter-spacing:-0.04em;margin-top:6px;white-space:nowrap">2–6 тыс. €</div>
+      <div style="font-size:26px;line-height:1.25;margin-top:2px">за год в госвузах, оплата вузу</div>
+    </div>
+  </div>
+  <div style="margin-top:26px;font-size:24px;font-weight:700;color:var(--g)">С НАМИ</div>
+  <div class="chips" style="margin-top:10px;gap:10px"><span style="font-size:27px;padding:8px 20px">Подбор до 10 программ</span><span style="font-size:27px;padding:8px 20px">Заявки</span><span style="font-size:27px;padding:8px 20px">Universitaly</span><span style="font-size:27px;padding:8px 20px">Виза</span></div>
+  <div class="price">
+    <div><div class="k">Проведём через всё поступление</div><div class="v">{PRICE}</div><div class="s">{PLAN}</div></div>
+    <div class="cta">Узнать подробнее →</div>
+  </div>
+</div>""")
+
 print("ok")
