@@ -1,6 +1,6 @@
 """'Then / now' reel after the client's reference: the old photo, and on the beat a hard cut to the new one, the two
-faces lying exactly on top of each other (eyes, mouth and nose fitted by a similarity transform). No zooms, no
-transition. Text like the reference: the caption on the old photo, the Instagram handle on both.
+faces lying on top of each other (eyes, mouth and nose fitted by scale + shift; photos stay level, never turned). No zooms, no
+transition. Text: the caption on the old photo (no watermark; HANDLE=1 adds an Instagram handle).
   MODE=whole (default): the new photo full screen; the old photo whole, scaled and turned so its face sits exactly on
             the new face, on black (like the reference's letterbox)
   MODE=fill : both full screen; the new photo is shown cropped (static) so its face sits on the old face
@@ -35,8 +35,9 @@ def cover(img, face_x):
     return np.array([[s, 0, tx], [0, s, ty], [0, 0, 1]], np.float64)
 def fit_onto(src_pts, A_dst, dst_pts):
     tgt = ((A_dst[:2, :2] @ dst_pts.T).T + A_dst[:2, 2]).astype(np.float32)
-    S, _ = cv2.estimateAffinePartial2D(src_pts, tgt, method=cv2.LMEDS)
-    A = np.vstack([S, [0, 0, 1]]); err = np.linalg.norm((A[:2, :2] @ src_pts.T).T + A[:2, 2] - tgt, axis=1)
+    pm, qm = src_pts.mean(0), tgt.mean(0)                      # scale + shift only: photos stay level
+    sc = float(((src_pts - pm) * (tgt - qm)).sum() / ((src_pts - pm) ** 2).sum())
+    A = np.array([[sc, 0, qm[0] - sc * pm[0]], [0, sc, qm[1] - sc * pm[1]], [0, 0, 1]]); err = np.linalg.norm((A[:2, :2] @ src_pts.T).T + A[:2, 2] - tgt, axis=1)
     return A, err
 
 if MODE == "whole":
@@ -52,12 +53,12 @@ else:
 
 def overlay(fr, caption):
     im = Image.fromarray(fr).convert("RGBA"); lay = Image.new("RGBA", im.size); d = ImageDraw.Draw(lay)
-    # Instagram mark + handle, top right like the reference
-    cx, cy, r = 980, 462, 30
-    d.rounded_rectangle((cx - r, cy - r, cx + r, cy + r), radius=17, outline=(255, 255, 255, 255), width=5)
-    d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), outline=(255, 255, 255, 255), width=5)
-    d.ellipse((cx + 14, cy - 21, cx + 21, cy - 14), fill=(255, 255, 255, 255))
-    f2 = ImageFont.truetype(FONT_B, 25); d.text((1058, 535), HANDLE, font=f2, fill=(255, 255, 255, 255), anchor="rm",
+    if os.environ.get("HANDLE"):                               # Instagram mark + handle (off: client asked for none)
+      cx, cy, r = 980, 462, 30
+      d.rounded_rectangle((cx - r, cy - r, cx + r, cy + r), radius=17, outline=(255, 255, 255, 255), width=5)
+      d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), outline=(255, 255, 255, 255), width=5)
+      d.ellipse((cx + 14, cy - 21, cx + 21, cy - 14), fill=(255, 255, 255, 255))
+      f2 = ImageFont.truetype(FONT_B, 25); d.text((1058, 535), HANDLE, font=f2, fill=(255, 255, 255, 255), anchor="rm",
                                                  stroke_width=1, stroke_fill=(0, 0, 0, 60))
     if caption:
         f = ImageFont.truetype(FONT, 46)
