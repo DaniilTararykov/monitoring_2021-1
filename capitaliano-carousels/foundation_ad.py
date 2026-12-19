@@ -1,13 +1,16 @@
-"""Foundation Year ad, 4:5 (1080×1350), in the carousels' style.
+"""Foundation Year ads, 4:5 (1080×1350), in the carousels' style: several variants.
 
-python3 foundation_ad.py OUT_DIR [PRICE]  writes OUT_DIR/foundation-ad.html; node shoot.js OUT_DIR 1350 makes the PNG.
-PRICE is the text of the price line, e.g. "от 9 500 €"; without it a red placeholder shows.
+python3 foundation_ad.py OUT_DIR  writes OUT_DIR/foundation-N.html; node shoot.js OUT_DIR 1350 makes the PNGs.
+The price is the package «Поступление в вузы Италии» (Foundation / бакалавриат / магистратура).
 """
 import pathlib, re, sys
 
 PUB = pathlib.Path(__file__).resolve().parent.parent / "capitaliano-video" / "public"
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
-PRICE = sys.argv[2] if len(sys.argv) > 2 else None
+
+PRICE = "102&nbsp;575&nbsp;₽"
+MONTH = "20&nbsp;515&nbsp;₽"  # 102 575 / 5
+PLAN = "рассрочка до 5 месяцев"
 
 FONTS = "".join(
     f"@font-face {{ font-family: IT; src: url({PUB}/fonts/inter-tight-{s}-{w}-normal.woff2); font-weight: {w};"
@@ -19,57 +22,115 @@ CSS = FONTS + """
 :root { --g: rgb(47,141,79); --dg: #1B5E34; --ink: #333; --red: #D9434B; --pink: #FDE6E6; --cream: #FFFCF9; }
 body { width: 1080px; height: 1350px; overflow: hidden; font-family: IT; color: var(--ink); position: relative; letter-spacing: -0.02em;
        background: var(--cream); background-image: radial-gradient(#EADFD3 2.5px, transparent 2.5px); background-size: 36px 36px; background-position: 18px 18px; }
+body.green { background: var(--g); background-image: radial-gradient(rgba(255,255,255,.12) 2.5px, transparent 2.5px); background-size: 36px 36px; color: #fff; }
 .pent { position: absolute; }
 .pad { position: absolute; inset: 70px 70px; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.logo { height: 58px; }
+.logo-pill { background: var(--cream); border-radius: 999px; padding: 12px 26px; }
+.logo-pill img { height: 46px; display: block; }
 .tag { display: inline-block; background: var(--g); color: #fff; font-weight: 500; font-size: 30px; padding: 14px 30px; border-radius: 999px; }
-h1 { font-size: 92px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; margin-top: 44px; color: var(--ink); }
+h1 { font-size: 92px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; margin-top: 44px; }
 h1 em { color: var(--g); font-style: normal; }
-.lead { font-size: 36px; line-height: 1.32; margin-top: 30px; max-width: 900px; }
+.lead { font-size: 36px; line-height: 1.32; margin-top: 30px; }
 .lead b { font-weight: 700; }
 .list { margin-top: 34px; display: flex; flex-direction: column; gap: 18px; }
 .li { display: flex; gap: 22px; align-items: center; font-size: 34px; line-height: 1.25; font-weight: 500; }
 .dot { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: 30px; display: flex; align-items: center; justify-content: center; }
-.with { margin-top: 40px; }
-.wk { font-size: 28px; font-weight: 700; color: var(--g); }
-.chips { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.chips { display: flex; gap: 14px; flex-wrap: wrap; }
 .chips span { background: #fff; border: 3px solid var(--g); color: var(--dg); font-size: 30px; font-weight: 500; padding: 10px 24px; border-radius: 999px; }
-.price { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 36px; padding: 34px 40px; display: flex; align-items: center; justify-content: space-between; gap: 30px;
-         box-shadow: 0 6px 14px rgba(0,0,0,.05), 0 30px 60px rgba(27,94,52,.16); }
-.price .k { font-size: 28px; font-weight: 500; color: #777; }
-.price .v { font-size: 64px; font-weight: 700; color: var(--dg); letter-spacing: -0.04em; line-height: 1.05; margin-top: 4px; white-space: nowrap; }
-.price .v.todo { color: var(--red); }
-.cta { background: var(--red); color: #fff; font-size: 34px; font-weight: 700; padding: 26px 38px; border-radius: 999px; white-space: nowrap; }
+.price { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 36px; padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+         box-shadow: 0 6px 14px rgba(0,0,0,.05), 0 30px 60px rgba(27,94,52,.16); color: var(--ink); }
+.price .k { font-size: 27px; font-weight: 500; color: #777; }
+.price .v { font-size: 66px; font-weight: 700; color: var(--dg); letter-spacing: -0.04em; line-height: 1.05; margin-top: 2px; white-space: nowrap; }
+.price .s { font-size: 27px; font-weight: 500; color: var(--g); margin-top: 4px; }
+.cta { background: var(--red); color: #fff; font-size: 34px; font-weight: 700; padding: 26px 36px; border-radius: 999px; white-space: nowrap; }
+.eq { flex: 1; background: #fff; border-radius: 28px; padding: 18px 10px 20px; text-align: center; font-size: 84px; line-height: 1; color: var(--ink); box-shadow: 0 10px 30px rgba(27,94,52,.12); }
+.eq.g { background: var(--g); color: #fff; } .eq.dg { background: var(--dg); color: #fff; }
+.eq small { display: block; font-size: 24px; font-weight: 500; margin-top: 8px; opacity: .85; }
+.op { font-size: 64px; color: var(--g); }
+.steps { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.st { display: flex; gap: 24px; align-items: flex-start; position: relative; padding-bottom: 22px; }
+.st:not(:last-child)::before { content: ""; position: absolute; left: 26px; top: 56px; bottom: 0; border-left: 4px dotted var(--g); }
+.st .dot { width: 56px; height: 56px; background: #A3D9B1; color: #fff; font-size: 32px; }
+.st b { display: block; font-size: 36px; font-weight: 700; line-height: 1.1; }
+.st small { display: block; font-size: 26px; color: #666; margin-top: 4px; line-height: 1.25; }
 """
 
-price = (f'<div class="v">{PRICE}</div>' if PRICE
-         else '<div class="v todo">ЦЕНА?</div>')
+def nbsp(body):
+    # No one- or two-letter word left at a line's end.
+    return re.sub(r"(?<=[\s>])([А-Яа-яЁё]{1,2}) ", "\\1&nbsp;", body)
 
-BODY = f"""
-<img class="pent" src="{PUB}/shapes/pentagon-mint.png" style="width:440px;right:-150px;top:-130px;transform:rotate(18deg)">
-<img class="pent" src="{PUB}/shapes/pentagon-pink.png" style="width:380px;left:-200px;top:1010px;transform:rotate(-14deg)">
-<div class="pad">
-  <div style="display:flex;align-items:center;justify-content:space-between">
-    <img src="{PUB}/logo.png" style="height:58px">
-    <div class="tag">Foundation Year 🇮🇹</div>
-  </div>
-  <h1>Поступайте с&nbsp;нами на&nbsp;<em>Foundation Year</em> в&nbsp;Италию</h1>
+def page(n, body, cls=""):
+    (OUT / f"foundation-{n}.html").write_text(
+        f"<html><head><style>{CSS}</style></head><body class='{cls}'>{nbsp(body)}</body></html>")
+
+MINT = f'<img class="pent" src="{PUB}/shapes/pentagon-mint.png" style="width:440px;right:-150px;top:-130px;transform:rotate(18deg)">'
+PINK = f'<img class="pent" src="{PUB}/shapes/pentagon-pink.png" style="width:380px;left:-200px;top:1010px;transform:rotate(-14deg)">'
+TOP = f'<div class="top"><img class="logo" src="{PUB}/logo.png"><div class="tag">Foundation Year 🇮🇹</div></div>'
+PRICEBAR = f"""<div class="price">
+    <div><div class="k">Сопровождение под ключ</div><div class="v">{PRICE}</div><div class="s">{PLAN}</div></div>
+    <div class="cta">Узнать подробнее →</div>
+  </div>"""
+
+# 1. What it is: the offer, three facts, our stages, the price.
+page(1, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <h1>Поступайте с нами на <em>Foundation Year</em> в Италию</h1>
   <div class="lead"><b>Подготовительный год в итальянском университете</b> для выпускников школы. Даёт недостающий 12-й год обучения и открывает дорогу на бакалавриат.</div>
   <div class="list">
     <div class="li"><div class="dot">1</div>Итальянский язык и профильные предметы</div>
     <div class="li"><div class="dot">2</div>Учёба и жизнь в Италии уже с первого года</div>
     <div class="li"><div class="dot">3</div>Дальше бакалавриат в Италии</div>
   </div>
-  <div class="with">
-    <div class="wk">С нами на всех этапах</div>
-    <div class="chips"><span>Выбор программы</span><span>Документы</span><span>Виза</span><span>Переезд</span></div>
-  </div>
-  <div class="price">
-    <div><div class="k">Стоимость</div>{price}</div>
-    <div class="cta">Узнать подробнее →</div>
-  </div>
-</div>
-"""
+  <div style="margin-top:40px;font-size:28px;font-weight:700;color:var(--g)">С нами на всех этапах</div>
+  <div class="chips" style="margin-top:14px"><span>Подбор программ</span><span>Заявки</span><span>Universitaly</span><span>Виза</span></div>
+  {PRICEBAR}
+</div>""")
 
-body = re.sub(r"(?<=[\s>])([А-Яа-яЁё]{1,2}) ", "\\1&nbsp;", BODY)
-(OUT / "foundation-ad.html").write_text(f"<html><head><style>{CSS}</style></head><body>{body}</body></html>")
+# 2. The hook: 11 school years are not enough.
+page(2, MINT + PINK + f"""
+<div class="pad">{TOP}
+  <div style="margin-top:70px;font-size:40px;font-weight:700;color:var(--red)">Окончили 11 классов?</div>
+  <h1 style="margin-top:14px;font-size:96px">Для вуза в Италии нужно <em>12 лет</em> учёбы</h1>
+  <div class="lead" style="margin-top:36px">Недостающий год можно закрыть <b>в самой Италии</b>: Foundation Year в итальянском университете. Это год языка и профильных предметов, а потом бакалавриат.</div>
+  <div style="display:flex;align-items:center;gap:22px;margin-top:44px;font-weight:700">
+    <div class="eq">11<small>классов школы</small></div><div class="op">+</div>
+    <div class="eq g">1<small>Foundation в&nbsp;Италии</small></div><div class="op">=</div>
+    <div class="eq dg">12<small>и бакалавриат</small></div>
+  </div>
+  {PRICEBAR}
+</div>""")
+
+# 3. Our path in six steps.
+steps = [("Знакомство", "обсуждаем запрос и риски, заключаем договор"),
+         ("Подбор программ", "до 10 программ под ваши требования"),
+         ("Заявки", "готовим документы и подаём к дедлайнам"),
+         ("Предзачисление", "оформляем на портале Universitaly"),
+         ("Виза", "собираем документы для консульства"),
+         ("Зачисление", "вы студент итальянского университета")]
+page(3, MINT + f"""
+<div class="pad">{TOP}
+  <h1 style="font-size:78px;margin-top:40px">Foundation Year в&nbsp;Италии:<br><em>6&nbsp;шагов</em> с&nbsp;нами</h1>
+  <div class="steps">{"".join(f'<div class="st"><div class="dot">{i}</div><div><b>{t}</b><small>{d}</small></div></div>' for i, (t, d) in enumerate(steps, 1))}</div>
+  {PRICEBAR}
+</div>""")
+
+# 4. Price first, on green.
+page(4, f"""
+<img class="pent" src="{PUB}/shapes/pentagon-mint.png" style="width:440px;right:-160px;top:-130px;transform:rotate(16deg);opacity:.35">
+<div class="pad">
+  <div class="top"><div class="logo-pill"><img src="{PUB}/logo.png"></div></div>
+  <div style="margin-top:80px;font-size:44px;font-weight:700">Поступление на Foundation Year в&nbsp;Италию</div>
+  <div style="font-size:30px;font-weight:500;opacity:.85;margin-top:16px">сопровождение под ключ</div>
+  <div style="font-size:150px;font-weight:700;letter-spacing:-0.05em;line-height:1;margin-top:30px;white-space:nowrap">{PRICE}</div>
+  <div style="display:inline-block;margin-top:26px;background:#fff;color:var(--dg);font-size:36px;font-weight:700;padding:16px 30px;border-radius:999px">или {MONTH} в месяц: {PLAN}</div>
+  <div style="margin-top:70px;display:flex;flex-direction:column;gap:24px;font-size:42px;font-weight:500">
+    <div>✓ Подбор до 10 программ</div>
+    <div>✓ Документы и заявки к дедлайнам</div>
+    <div>✓ Universitaly и виза</div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;background:var(--red);color:#fff;font-size:38px;font-weight:700;padding:28px 46px;border-radius:999px">Узнать подробнее →</div>
+</div>""", "green")
+
 print("ok")
