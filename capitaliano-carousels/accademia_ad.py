@@ -1,7 +1,8 @@
 """Accademia Italiana (Interior & Product Design) ads, 4:5 (1080×1350): three concepts.
 
 python3 accademia_ad.py OUT_DIR  writes OUT_DIR/accademia-N.html; node shoot.js OUT_DIR 1350 makes the PNGs.
-Facts from the user's post: Foundation 9 мес → бакалавриат 3 года → магистратура 2 года → PhD; стипендии, Job Placement.
+Facts from the user's post and accademiaitaliana.com/en (FAQ «Tuition Fees 2027/2028», extra-EU, enrolment included):
+Foundation 8 500 €, бакалавриат 13 900 €/год, магистратура 14 400 €/год; Флоренция и Рим; с 1984; диплом MUR; стипендии до 30 %.
 """
 import pathlib, re, sys
 
@@ -45,6 +46,8 @@ h1 em { color: var(--g); font-style: normal; }
 .stn .d small { font-size: 28px; font-weight: 500; }
 .stn .pin { position: absolute; left: 190px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 7px solid var(--g); }
 .stn .c { flex: 1; background: #fff; border-radius: 26px; padding: 18px 28px; box-shadow: 0 8px 24px rgba(27,94,52,.1); margin-left: 0; }
+.stn .c { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.stn .c .fee { flex: none; background: var(--pink); color: var(--red); font-size: 26px; font-weight: 700; padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
 .stn .c b { display: block; font-size: 34px; font-weight: 700; }
 .stn .c span { display: block; font-size: 26px; color: #666; margin-top: 4px; }
 .stn .d { padding-left: 0; }
@@ -86,16 +89,16 @@ HELP = f"""<div class="help"><div class="h">Поможем поступить в
   <div class="row"><div class="v">{PRICE}</div><div class="s">рассрочка до 5 месяцев</div></div></div>"""
 
 # 1. The whole track on one line.
-stations = [("9", "мес", "Foundation Year", "язык и основы искусства и дизайна"),
-            ("3", "года", "Бакалавриат", "интерьеры, мебель, материалы, 3D"),
-            ("2", "года", "Магистратура", "свет, новые материалы, эко-дизайн"),
-            ("PhD", "", "Докторантура", "исследования в дизайне")]
+stations = [("9", "мес", "Foundation Year", "язык и основы дизайна", "8&nbsp;500&nbsp;€"),
+            ("3", "года", "Бакалавриат", "интерьеры, мебель, 3D", "13&nbsp;900&nbsp;€/год"),
+            ("2", "года", "Магистратура", "интерьер и свет", "14&nbsp;400&nbsp;€/год"),
+            ("PhD", "", "Докторантура", "исследования в дизайне", "")]
 page(1, MINT + PINK + f"""
 <div class="pad">{TOP}
   <div class="kick" style="margin-top:56px">Хотите проектировать интерьеры?</div>
   <h1 style="margin-top:14px">Учитесь на дизайнера<br><em>в Италии</em></h1>
-  <div class="sub">Accademia Italiana: весь путь в одной академии</div>
-  <div class="track">{"".join(f'<div class="stn"><div class="d"{" style=font-size:50px" if a=="PhD" else ""}>{a}<small> {b}</small></div><div class="pin"></div><div class="c"><b>{t}</b><span>{s}</span></div></div>' for a, b, t, s in stations)}</div>
+  <div class="sub">Accademia Italiana · Флоренция и Рим · с 1984 года</div>
+  <div class="track">{"".join(f'<div class="stn"><div class="d"{" style=font-size:50px" if a=="PhD" else ""}>{a}<small> {b}</small></div><div class="pin"></div><div class="c"><div><b>{t}</b><span>{s}</span></div>{f'<div class="fee">{fee}</div>' if fee else ''}</div></div>' for a, b, t, s, fee in stations)}</div>
   {HELP}
 </div>""")
 
@@ -129,7 +132,7 @@ page(2, f"""
 <div class="pad">
   <div class="top"><div class="logo-pill"><img src="{PUB}/logo.png"></div><div class="tag" style="background:var(--red);font-weight:700">Поступление в Италию 🇮🇹</div></div>
   <h1 style="margin-top:50px">Спроектируйте карьеру<br>дизайнера <em>в Италии</em></h1>
-  <div class="sub">План вашего пути в Accademia Italiana</div>
+  <div class="sub">Accademia Italiana: Флоренция и Рим, госдиплом Италии</div>
   {plan}
   {HELP}
 </div>""", "bp")
@@ -143,8 +146,8 @@ page(3, MINT + PINK + f"""
   <h1 style="margin-top:14px">Учитесь дизайну<br><em>в Италии</em></h1>
   <div class="chips">{"".join(f'<div class="chip"><div class="sw" style="background:{c}">{e}</div><div class="nm"><div class="code">{k}</div><div class="t">{t}</div></div></div>' for c, e, k, t in chips)}</div>
   <div class="perks">
-    <div class="perk"><i>✓</i>Свои проекты, выставки и конкурсы с первого курса</div>
-    <div class="perk"><i>✓</i>Стипендии и помощь с работой: Job Placement</div>
+    <div class="perk"><i>✓</i>Флоренция или Рим, госдиплом Италии</div>
+    <div class="perk"><i>✓</i>Стипендии до 30% и помощь с работой</div>
   </div>
   {HELP}
 </div>""")
