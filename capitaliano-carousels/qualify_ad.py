@@ -62,7 +62,7 @@ def ad(n, prog, h1, facts, rows, no, kw):
   <div class="check"><div class="k">Вы подходите, если:</div>{rs}</div>
   <div class="no">{no}</div>
   <div class="cta"><div class="a">Подходите? Напишите нам <span class="kw">{kw}</span></div>
-    <div class="b">Проверим документы и пришлём план поступления · официальный представитель Accademia Italiana</div></div>
+    <div class="b">Оценим ваши шансы за 2 минуты · официальный представитель Accademia Italiana</div></div>
 </div>"""
     (OUT / f"qualify-{n}.html").write_text(f"<html><head><style>{CSS}</style></head><body>{nbsp(body)}</body></html>")
 
