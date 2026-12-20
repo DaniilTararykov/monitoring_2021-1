@@ -252,16 +252,16 @@ const Plaque: React.FC<{ t: number; dark: boolean }> = ({ t, dark }) => {
       }}
     >
       <div style={{ background: dark ? CREAM : "transparent", borderRadius: 999, padding: dark ? "8px 18px" : 0, display: "flex" }}>
-        <Img src={staticFile("logo.png")} style={{ height: dark ? 34 : 40, width: "auto" }} />
+        <Img src={staticFile("logo.png")} style={{ height: dark ? 28 : 32, width: "auto" }} />
       </div>
-      <div style={{ flex: 1, fontFamily: INTER_TIGHT, fontWeight: 500, fontSize: 29, letterSpacing: "-0.02em", color: dark ? CREAM : INK, lineHeight: 1.1, whiteSpace: "nowrap" }}>
+      <div style={{ flex: 1, fontFamily: INTER_TIGHT, fontWeight: 500, fontSize: 26, letterSpacing: "-0.02em", color: dark ? CREAM : INK, lineHeight: 1.1, whiteSpace: "nowrap" }}>
         Помогаем поступить в Италию
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#2AABEE", borderRadius: 999, padding: "14px 22px", color: "#fff", fontFamily: INTER_TIGHT, fontWeight: 700, fontSize: 28 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#2AABEE", borderRadius: 999, padding: "14px 20px", color: "#fff", fontFamily: INTER_TIGHT, fontWeight: 700, fontSize: 26, whiteSpace: "nowrap" }}>
         <svg width={30} height={30} viewBox="0 0 24 24">
           <path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.8L23 4.9c.2-1-.7-1.8-1.5-1.4Z" fill="#fff" />
         </svg>
-        Telegram
+        @capitaliano_info
       </div>
     </div>
   );
@@ -754,7 +754,7 @@ const Chance: React.FC<{ t: number }> = ({ t }) => {
               <br />в европейский дизайн
             </Body>
             <div style={{ flex: 1 }} />
-            <GreenButton k={bounce(t, 70.6, 0.6)}>Пишите нам в Telegram →</GreenButton>
+            <GreenButton k={bounce(t, 70.6, 0.6)}>@capitaliano_info →</GreenButton>
             <Marco pose="peace" h={440} k={bounce(t, 66.6, 0.8)} t={t} float={12} style={{ right: 0, top: 150 }} />
           </div>
         )}
