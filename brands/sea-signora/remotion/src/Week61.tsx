@@ -30,18 +30,18 @@ const Cut: React.FC<C> = ({kicker, shots}) => {
 };
 const D: C[] = [
   {id: 'W61-01v-stir-ladle-serve', kicker: 'c-market · xmas edition', shots: [
-    {v: 'd_stir', sec: 2.4, word: 'Stir.'},
-    {v: 'd_ladle', sec: 2.4, word: 'Ladle.'},
-    {v: 'd_plate', sec: 2.4, word: 'Serve.'}]},
+    {v: 'd2_stir', sec: 2.4, word: 'Stir.'},
+    {v: 'd2_ladle', sec: 2.4, word: 'Ladle.'},
+    {v: 'd2_serve', sec: 2.4, word: 'Serve.'}]},
   {id: 'W61-02v-from-the-pot', kicker: 'sea, signora at c-market', shots: [
-    {v: 'd_pot', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
-    {v: 'd_stir2', sec: 1.5, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
-    {v: 'd_close', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
-    {v: 'd_serve', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
-    {v: 'd_ladle', sec: 1.5, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'}]},
+    {v: 'd2_pot', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
+    {v: 'd2_stir2', sec: 1.5, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
+    {v: 'd2_close', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
+    {v: 'd2_serve', sec: 1.6, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'},
+    {v: 'd2_ladle', sec: 1.5, word: 'Risotto, from the pot', sub: 'artichoke, squid and bottarga'}]},
   {id: 'W61-03v-one-two-three', kicker: 'c-market · xmas edition', shots: [
-    {v: 'd_pot', sec: 2.2, num: '1', word: 'The pot'},
-    {v: 'd_close', sec: 2.2, num: '2', word: 'The risotto', sub: 'artichoke, squid and bottarga'},
-    {v: 'd_serve', sec: 2.4, num: '3', word: 'The plate'}]},
+    {v: 'd2_pot', sec: 2.2, num: '1', word: 'The pot'},
+    {v: 'd2_close', sec: 2.2, num: '2', word: 'The risotto', sub: 'artichoke, squid and bottarga'},
+    {v: 'd2_serve', sec: 2.4, num: '3', word: 'The plate'}]},
 ];
 export const W61 = D.map((d) => ({id: d.id, sec: d.shots.reduce((a, s) => a + s.sec, 0), view: () => <Cut {...d} />}));
