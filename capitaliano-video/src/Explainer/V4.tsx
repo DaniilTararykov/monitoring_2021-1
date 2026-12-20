@@ -21,8 +21,15 @@ const CREAM = "#FFFCF9";
 const BEIGE = "#F1E7D8";
 const NIGHT = "#123321";
 
-export const V4_DURATION = 2247; // 74.9 s at 30 fps
 const FPS = 30;
+// «и даже шансы на стипендию при переходе на бакалавриат» is cut from the
+// voice; all times below stay on the source timeline and are remapped.
+const CUT_A = 57.98;
+const CUT_B = 62.1;
+const SHIFT = CUT_B - CUT_A;
+export const V4_DURATION = Math.round((74.9 - SHIFT) * FPS);
+const srcT = (t: number) => (t < CUT_A ? t : t + SHIFT);
+const outT = (s: number) => (s < CUT_A ? s : s - SHIFT);
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
@@ -42,7 +49,7 @@ const SC: Record<string, Scene> = {
   bridge: { s: 26.2, e: 34.3, theme: "fresh" },
   gives: { s: 34.3, e: 43.1, theme: "cream" },
   academy: { s: 43.1, e: 50.4, theme: "night" },
-  value: { s: 50.4, e: 62.1, theme: "night" },
+  value: { s: 50.4, e: 58.0, theme: "night" },
   chance: { s: 62.1, e: 75, theme: "fest" },
 };
 const ORDER = Object.keys(SC);
@@ -56,6 +63,7 @@ const Pill: React.FC<{ k: number; bg?: string; c?: string; s?: number; children:
   <div
     style={{
       alignSelf: "flex-start",
+      flexShrink: 0,
       display: "inline-flex",
       alignItems: "center",
       gap: 14,
@@ -76,7 +84,7 @@ const Pill: React.FC<{ k: number; bg?: string; c?: string; s?: number; children:
 );
 
 const Big: React.FC<{ k: number; s?: number; c?: string; w?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ k, s = 128, c = INK, w = 800, children, style }) => (
-  <div style={{ overflow: "hidden", padding: "0.04em 0.06em 0.08em" }}>
+  <div style={{ overflow: "hidden", padding: "0.04em 0.06em 0.08em", flexShrink: 0 }}>
     <div
       style={{
         fontFamily: INTER_TIGHT,
@@ -98,6 +106,7 @@ const Big: React.FC<{ k: number; s?: number; c?: string; w?: number; children: R
 const Script: React.FC<{ k: number; s?: number; c?: string; rot?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ k, s = 150, c = R, rot = -4, style, children }) => (
   <div
     style={{
+      flexShrink: 0,
       fontFamily: ACCENT,
       fontSize: s,
       lineHeight: 1.15,
@@ -114,7 +123,7 @@ const Script: React.FC<{ k: number; s?: number; c?: string; rot?: number; style?
 );
 
 const Body: React.FC<{ k: number; s?: number; c?: string; children: React.ReactNode; style?: React.CSSProperties }> = ({ k, s = 48, c = INK, children, style }) => (
-  <div style={{ fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: s, lineHeight: 1.25, letterSpacing: "-0.02em", color: c, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, ...style }}>{children}</div>
+  <div style={{ flexShrink: 0, fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: s, lineHeight: 1.25, letterSpacing: "-0.02em", color: c, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, ...style }}>{children}</div>
 );
 
 const GreenButton: React.FC<{ k: number; children: React.ReactNode }> = ({ k, children }) => (
@@ -268,7 +277,7 @@ const CHUNKS: Chunk[] = (() => {
     cur.push(w);
     const next = WORDS[i + 1];
     const len = cur.map((x) => x[0]).join(" ").length;
-    const brk = !next || /[.,?!–]$/.test(w[0]) || len > 22 || next[1] - w[2] > 0.45;
+    const brk = !next || /[.,?!–]$/.test(w[0]) || len > 19 || next[1] - w[2] > 0.9;
     if (brk) {
       out.push({ s: cur[0][1], e: next ? Math.min(next[1], w[2] + 0.6) : w[2] + 0.8, w: cur });
       cur = [];
@@ -294,6 +303,7 @@ const Captions: React.FC<{ t: number; dark: boolean }> = ({ t, dark }) => {
           transform: `scale(${0.94 + 0.06 * k})`,
           textAlign: "center",
           maxWidth: 940,
+          boxSizing: "border-box",
         }}
       >
         {cur.w.map(([w, s], i) => {
@@ -305,7 +315,7 @@ const Captions: React.FC<{ t: number; dark: boolean }> = ({ t, dark }) => {
               style={{
                 fontFamily: INTER_TIGHT,
                 fontWeight: 700,
-                fontSize: 50,
+                fontSize: 48,
                 letterSpacing: "-0.02em",
                 color: key ? (dark ? M : R) : dark ? CREAM : INK,
                 opacity: on ? 1 : 0.35,
@@ -331,8 +341,8 @@ const Dream: React.FC<{ t: number }> = ({ t }) => {
   const sc = SC.dream;
   const o = vis(t, sc);
   if (o <= 0) return null;
-  const beatB = t >= 3.7;
-  const oA = interpolate(t, [3.4, 3.7], [1, 0], clamp);
+  const beatB = t >= 3.55;
+  const oA = interpolate(t, [3.3, 3.55], [1, 0], clamp);
   return (
     <Box o={o}>
       {!beatB ? (
@@ -348,7 +358,7 @@ const Dream: React.FC<{ t: number }> = ({ t }) => {
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-          <Big k={ease(t, 3.8)} s={112}>Академия</Big>
+          <Big k={ease(t, 3.55)} s={112}>Академия</Big>
           <Script k={ease(t, 4.5, 0.7)} s={160}>дизайна</Script>
           <div style={{ display: "flex", alignItems: "center", marginTop: 30, gap: 40 }}>
             <svg width={360} height={410} viewBox={`-10 -10 ${ITALY_VIEWBOX.width + 20} ${ITALY_VIEWBOX.height + 30}`} style={{ overflow: "visible", flexShrink: 0 }}>
@@ -424,7 +434,7 @@ const Catch: React.FC<{ t: number }> = ({ t }) => {
   if (o <= 0) return null;
   return (
     <Box o={o} style={{ alignItems: "center" }}>
-      <Big k={ease(t, 7.5)} s={120}>но есть один</Big>
+      <Big k={ease(t, 7.35)} s={120}>Но есть один</Big>
       <Script k={ease(t, 9.2, 0.8)} s={230} rot={-6} style={{ marginTop: -20 }}>подвох</Script>
       <div style={{ height: 40 }} />
       <Envelope t={t} at={10.1} />
@@ -470,11 +480,11 @@ const Need: React.FC<{ t: number }> = ({ t }) => {
   if (o <= 0) return null;
   return (
     <Box o={o} style={{ alignItems: "center" }}>
-      <Pill k={ease(t, 12.8)} s={38}>
+      <div style={{ alignSelf: "center" }}><Pill k={ease(t, 12.8)} s={38}>
         Правило итальянских вузов
-      </Pill>
-      <div style={{ alignSelf: "flex-start", marginTop: 26 }}>
-        <Big k={ease(t, 13.4)} s={104}>Нужно</Big>
+      </Pill></div>
+      <div style={{ marginTop: 26, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Big k={ease(t, 12.9)} s={104}>Нужно</Big>
         <Script k={ease(t, 14.9, 0.7)} s={150}>строго 12 лет</Script>
       </div>
       <div style={{ marginTop: -10 }}>
@@ -496,7 +506,7 @@ const Bar: React.FC<{ t: number; at: number; n: number; label: string; gapAt?: n
             key={i}
             style={{
               width: 70,
-              height: 110,
+              height: 92,
               borderRadius: 16,
               background: missing ? "transparent" : i % 2 ? G : "#3FA463",
               border: missing ? `5px dashed ${R}` : "none",
@@ -518,16 +528,14 @@ const Gap: React.FC<{ t: number }> = ({ t }) => {
   return (
     <Box o={o}>
       <Big k={ease(t, 18.5)} s={100}>Аттестат даёт 11</Big>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 20 }}>
-        <Big k={ease(t, 20.4)} s={100}>разрыв</Big>
-        <Script k={ease(t, 21.2, 0.6)} s={150}>в один год</Script>
-      </div>
-      <div style={{ height: 60 }} />
-      <Bar t={t} at={19.2} n={11} label="Школа: 11 лет" gapAt={21.2} />
-      <div style={{ height: 40 }} />
-      <Bar t={t} at={15.0} n={12} label="Вуз Италии: 12 лет" />
-      <div style={{ position: "relative", height: 200 }}>
-        <div style={{ position: "absolute", right: 0, top: 30, opacity: ease(t, 23.8) }}>
+      <Big k={ease(t, 20.4)} s={100}>Разрыв</Big>
+      <Script k={ease(t, 21.2, 0.6)} s={120} style={{ marginTop: -6 }}>в один год</Script>
+      <div style={{ height: 30 }} />
+      <Bar t={t} at={18.9} n={11} label="Школа: 11 лет" gapAt={21.2} />
+      <div style={{ height: 28 }} />
+      <Bar t={t} at={19.6} n={12} label="Вуз Италии: 12 лет" />
+      <div style={{ position: "relative", height: 150, flexShrink: 0 }}>
+        <div style={{ position: "absolute", right: 0, top: 10, opacity: ease(t, 23.8) }}>
           <Script k={ease(t, 23.8, 0.8)} s={110} c={DG} rot={-3}>
             перекрыть легально
           </Script>
@@ -549,7 +557,7 @@ const Bridge: React.FC<{ t: number }> = ({ t }) => {
         Самый надёжный мост
       </Pill>
       <div style={{ height: 20 }} />
-      <Big k={ease(t, 27.4)} s={110}>Программа</Big>
+      <Big k={ease(t, 26.6)} s={110}>Программа</Big>
       <Script k={ease(t, 28.9, 0.8)} s={200} rot={-5} style={{ marginTop: -10 }}>
         Foundation
       </Script>
@@ -595,12 +603,10 @@ const Gives: React.FC<{ t: number }> = ({ t }) => {
   if (o <= 0) return null;
   return (
     <Box o={o}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-        <Big k={ease(t, 34.4)} s={96}>Что даёт</Big>
-        <Script k={ease(t, 34.8, 0.7)} s={130}>Foundation</Script>
-      </div>
-      <div style={{ height: 50 }} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
+      <Big k={ease(t, 34.4)} s={104}>Что даёт</Big>
+      <Script k={ease(t, 34.7, 0.7)} s={130} style={{ marginTop: -6 }}>Foundation</Script>
+      <div style={{ height: 36 }} />
+      <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
         {GIVES.map((g) => {
           const k = bounce(t, g.at, 0.6);
           return (
@@ -610,17 +616,17 @@ const Gives: React.FC<{ t: number }> = ({ t }) => {
                 display: "flex",
                 alignItems: "center",
                 gap: 34,
-                padding: "34px 40px",
+                padding: "30px 40px",
                 borderRadius: 40,
                 background: g.c,
                 opacity: Math.min(1, k * 2),
                 transform: `translateX(${(1 - k) * 200}px) rotate(${(1 - k) * 4}deg)`,
               }}
             >
-              <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 96, color: R, lineHeight: 1, width: 130 }}>{g.n}</div>
+              <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 84, color: R, lineHeight: 1, width: 120 }}>{g.n}</div>
               <div>
-                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 800, fontSize: 60, letterSpacing: "-0.04em", color: INK, lineHeight: 1.05 }}>{g.a}</div>
-                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: 46, letterSpacing: "-0.02em", color: INK, lineHeight: 1.2 }}>{g.b}</div>
+                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 800, fontSize: 56, letterSpacing: "-0.04em", color: INK, lineHeight: 1.05 }}>{g.a}</div>
+                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: 42, letterSpacing: "-0.02em", color: INK, lineHeight: 1.2 }}>{g.b}</div>
               </div>
             </div>
           );
@@ -641,12 +647,12 @@ const Academy: React.FC<{ t: number }> = ({ t }) => {
         Частная творческая академия
       </Pill>
       <div style={{ height: 30 }} />
-      <Big k={ease(t, 46.1)} s={120} c={CREAM}>Accademia</Big>
-      <Script k={ease(t, 46.6, 0.8)} s={190} c={M} rot={-5} style={{ marginTop: -16 }}>
+      <Big k={ease(t, 43.6)} s={120} c={CREAM}>Accademia</Big>
+      <Script k={ease(t, 44.2, 0.8)} s={190} c={M} rot={-5} style={{ marginTop: -16 }}>
         Italiana
       </Script>
       <div style={{ height: 60 }} />
-      <Body k={ease(t, 47.4)} s={48} c={CREAM}>Foundation там стоит примерно</Body>
+      <Body k={ease(t, 47.3)} s={48} c={CREAM}>Foundation там стоит примерно</Body>
       <div style={{ position: "relative", marginTop: 10 }}>
         <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 230, lineHeight: 1, color: "#fff", opacity: ease(t, 49.0, 0.3), letterSpacing: "-0.02em" }}>
           {n.toLocaleString("ru-RU").replace(/\u00a0/g, " ")}
@@ -661,7 +667,6 @@ const Academy: React.FC<{ t: number }> = ({ t }) => {
 const VALUE = [
   { at: 54.7, a: "Мощное", b: "портфолио" },
   { at: 56.2, a: "Полное", b: "погружение в среду" },
-  { at: 58.4, a: "Шанс", b: "на стипендию" },
 ];
 const Value: React.FC<{ t: number }> = ({ t }) => {
   const sc = SC.value;
@@ -669,33 +674,26 @@ const Value: React.FC<{ t: number }> = ({ t }) => {
   if (o <= 0) return null;
   return (
     <Box o={o}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
-        <Big k={ease(t, 50.6)} s={110} c={CREAM}>Взамен</Big>
-        <Script k={ease(t, 51.4, 0.8)} s={140} c={M}>вы получаете</Script>
-      </div>
+      <Big k={ease(t, 50.5)} s={110} c={CREAM}>Взамен</Big>
+      <Script k={ease(t, 51.2, 0.8)} s={150} c={M} style={{ marginTop: -6 }}>вы получаете</Script>
       <div style={{ height: 60 }} />
       <div style={{ display: "flex", flexDirection: "column", gap: 44 }}>
         {VALUE.map((v, i) => {
           const k = bounce(t, v.at, 0.6);
           return (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 34, opacity: Math.min(1, k * 2), transform: `translateY(${(1 - k) * 50}px)` }}>
-              <div style={{ width: 110, height: 110, borderRadius: 999, background: i === 2 ? R : G, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transform: `scale(${k})` }}>
+              <div style={{ width: 110, height: 110, borderRadius: 999, background: G, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transform: `scale(${k})` }}>
                 <svg width={56} height={56} viewBox="0 0 48 48">
                   <path d="M11 25 l9 9 l17 -19" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(t, v.at + 0.2, 0.5)} />
                 </svg>
               </div>
               <div>
-                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 800, fontSize: 62, letterSpacing: "-0.04em", color: CREAM, lineHeight: 1.05 }}>{v.a}</div>
-                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: 48, letterSpacing: "-0.02em", color: M, lineHeight: 1.2 }}>{v.b}</div>
+                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 800, fontSize: 72, letterSpacing: "-0.04em", color: CREAM, lineHeight: 1.05 }}>{v.a}</div>
+                <div style={{ fontFamily: INTER_TIGHT, fontWeight: 400, fontSize: 54, letterSpacing: "-0.02em", color: M, lineHeight: 1.2 }}>{v.b}</div>
               </div>
             </div>
           );
         })}
-      </div>
-      <div style={{ height: 60 }} />
-      <div style={{ display: "flex", alignItems: "center", gap: 20, opacity: ease(t, 60.1), transform: `translateY(${(1 - ease(t, 60.1)) * 20}px)` }}>
-        <div style={{ height: 6, width: 90, background: M, borderRadius: 3 }} />
-        <div style={{ fontFamily: INTER_TIGHT, fontWeight: 500, fontSize: 44, color: CREAM, letterSpacing: "-0.02em" }}>при переходе на бакалавриат</div>
       </div>
     </Box>
   );
@@ -708,14 +706,14 @@ const Confetti: React.FC<{ t: number; at: number }> = ({ t, at }) => {
   const cols = ["#2E9E57", "#FFFFFF", R, M, "#F5C33B"];
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {Array.from({ length: 46 }).map((_, i) => {
+      {Array.from({ length: 26 }).map((_, i) => {
         const r1 = Math.sin(i * 12.9898) * 43758.5453;
         const r = r1 - Math.floor(r1);
         const r2 = Math.sin(i * 78.233) * 12345.678;
         const q = r2 - Math.floor(r2);
-        const x = 90 + r * 900 + Math.sin(dt * 2 + i) * 30;
-        const y = 380 + (q * 300 - 200) + dt * (160 + q * 120);
-        if (y > 1260) return null;
+        const x = 600 + r * 400 + Math.sin(dt * 2 + i) * 20;
+        const y = 400 + q * 120 + dt * (140 + q * 120);
+        if (y > 1240) return null;
         return <rect key={i} x={x} y={y} width={18} height={30} rx={4} fill={cols[i % cols.length]} stroke={i % 5 === 1 ? "#E6DCCB" : "none"} transform={`rotate(${dt * 180 * (q - 0.5) + i * 30} ${x + 9} ${y + 15})`} />;
       })}
     </svg>
@@ -766,11 +764,11 @@ const Chance: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------- root ----------
-const WHOOSH = ORDER.map((k) => SC[k].s).filter((s) => s > 0.5);
+const WHOOSH = ORDER.map((k) => outT(SC[k].s)).filter((s) => s > 0.5);
 
 export const ExplainerV4: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const t = srcT(frame / FPS);
   let idx = 0;
   ORDER.forEach((k, i) => {
     if (t >= SC[k].s) idx = i;
@@ -783,7 +781,7 @@ export const ExplainerV4: React.FC = () => {
     <AbsoluteFill style={{ background: CREAM }}>
       <Backdrop theme={prev.theme} t={t} seed={idx - 1} />
       {cur.theme !== prev.theme || idx === 0 ? (
-        <AbsoluteFill style={{ clipPath: `circle(${bgK * 120}% at 50% 48%)` }}>
+        <AbsoluteFill style={{ opacity: bgK }}>
           <Backdrop theme={cur.theme} t={t} seed={idx} />
         </AbsoluteFill>
       ) : null}
