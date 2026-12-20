@@ -7,11 +7,11 @@ import {H, K, M} from './ReelCollab';
 // «an evening in three times», dishes in three words, closure dates as numerals, events as 9 · 60 · 150.
 // Everything is centred horizontally and sits in the safe zones (nothing above 250 px or below 1580 px).
 type L = string | {t: string; small?: boolean; gap?: number};
-type N = {photo: string; at: 'top' | 'bottom'; top: number; kicker?: string; num?: string; numSize?: number; words?: string[]; lines?: L[]; chip?: string; chipTop?: number; dark?: number; oneLine?: boolean; cols?: {n: string; c: string}[]};
+export type N = {photo: string; at: 'top' | 'bottom'; top: number; kicker?: string; num?: string; numSize?: number; words?: string[]; lines?: L[]; chip?: string; chipTop?: number; dark?: number; oneLine?: boolean; cols?: {n: string; c: string}[]};
 const Shade: React.FC<{at: 'top' | 'bottom'; dark: number}> = ({at, dark}) => (
   <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.62}) 48%, rgba(11,11,11,0))`}} />
 );
-const Num: React.FC<N> = ({photo, at, top, kicker, num, numSize = 210, words, lines = [], chip, chipTop = 1470, dark = 0.9, oneLine, cols}) => (
+export const Num: React.FC<N> = ({photo, at, top, kicker, num, numSize = 210, words, lines = [], chip, chipTop = 1470, dark = 0.9, oneLine, cols}) => (
   <AbsoluteFill style={{background: colors.night}}>
     <Img src={staticFile(`photos/w53/${photo}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     <Shade at={at} dark={dark} />
