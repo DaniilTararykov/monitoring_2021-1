@@ -1,16 +1,16 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {colors, fonts} from '../../tokens';
+import {brandPalette, colors, fonts} from '../../tokens';
 import {Story, S} from './Week53';
 import {H, K, M} from './ReelCollab';
 
 // More varied formats (client 22.12): quote in italic serif, a question, a three-line list, one word, an «ask us» card, plus
 // single-shot video stories with their own captions. Only photos/clips not used before. Centred, safe zones only.
-export type V = {photo: string; at: 'top' | 'bottom'; top: number; kind: 'quote' | 'question' | 'list' | 'word'; kicker?: string; text: string[]; sub?: string; dark?: number};
+export type V = {photo: string; at: 'top' | 'bottom'; top: number; kind: 'quote' | 'question' | 'list' | 'word'; kicker?: string; text: string[]; sub?: string; dark?: number; chip?: string; chipTop?: number};
 const Shade: React.FC<{at: 'top' | 'bottom'; dark: number}> = ({at, dark}) => (
   <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.62}) 48%, rgba(11,11,11,0))`}} />
 );
-export const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark = 0.9}) => (
+export const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark = 0.9, chip, chipTop = 1480}) => (
   <AbsoluteFill style={{background: colors.night}}>
     <Img src={staticFile(`photos/w53/${photo}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     <Shade at={at} dark={dark} />
@@ -22,6 +22,11 @@ export const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark 
       {kind === 'list' && text.map((t, i) => <div key={i} style={{...H, fontSize: 58, lineHeight: 1.12}}>{t}</div>)}
       {sub && <div style={{...M, fontSize: 28, marginTop: 20}}>{sub}</div>}
     </div>
+    {chip && (
+      <div style={{position: 'absolute', left: 0, right: 0, top: chipTop, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: brandPalette.orange158, borderRadius: 22, padding: '14px 30px', fontFamily: fonts.mono, fontWeight: 600, fontSize: 32, color: colors.ivory}}>🔗 {chip}</div>
+      </div>
+    )}
   </AbsoluteFill>
 );
 const P: (V & {id: string})[] = [
@@ -35,7 +40,7 @@ const P: (V & {id: string})[] = [
   {id: 'W65-09p-brera', photo: 'n3_63', at: 'top', top: 255, kind: 'list', kicker: 'sea, signora', text: ['Brera.', 'Dinner.', 'Midnight.']},
   {id: 'W65-10p-lamb', photo: 'n2_72', at: 'top', top: 255, kind: 'quote', text: ['The best part is the end of the bone'], dark: 0.95},
   {id: 'W65-11p-pack', photo: 'n3_24', at: 'top', top: 255, kind: 'word', text: ['Yum.'], sub: 'that is the whole review'},
-  {id: 'W65-12p-table', photo: 'n3_51', at: 'top', top: 255, kind: 'question', text: ['Who is joining you tonight?'], sub: 'tell them to bring an appetite'},
+  {id: 'W65-12p-table', photo: 'n3_51', at: 'top', top: 255, kind: 'question', text: ['Who is joining you tonight?'], sub: 'tell them to bring an appetite', chip: 'reserve a table'},
 ];
 const VID: (S & {id: string})[] = [
   {id: 'W65-13v-fish', shots: [['e_fish', 9]], at: 'top', top: 255, h: 'From the sea, to the ice,', lines: ['to your plate'], dark: 0.85},
