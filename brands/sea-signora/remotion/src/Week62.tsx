@@ -16,14 +16,13 @@ const D: (N & {id: string})[] = [
   {id: 'W62-07p-23', photo: 'n2_4', at: 'top', top: 255, num: '23', lines: ['wednesday', {t: 'the last dinner before christmas', small: true, gap: 16}]},
   {id: 'W62-08p-panettone', photo: 'n2_19', at: 'top', top: 255, words: ['A sweet start', 'to Christmas'], lines: [{t: 'panettone with cream and cherries', small: true, gap: 20}]},
   {id: 'W62-09p-before-christmas', photo: 'n2_5', at: 'top', top: 255, words: ['See you', 'before Christmas'], chip: 'reserve a table', chipTop: 560},
-  // Thu 24 (closed)
-  {id: 'W62-10p-24', photo: 'n2_31', at: 'top', top: 255, num: '24', lines: ['christmas eve', {t: 'we are closed', small: true, gap: 16}]},
-  {id: 'W62-11p-holidays', photo: 'n2_22', at: 'top', top: 255, words: ['Happy holidays'], lines: [{t: 'from all of us at sea, signora', small: true, gap: 20}]},
-  {id: 'W62-12p-reopen', photo: 'n2_32', at: 'top', top: 255, words: ['We reopen on', '26 December']},
-  // Fri 25 (closed)
-  {id: 'W62-13p-25', photo: 'n2_59', at: 'top', top: 255, num: '25', lines: ['merry christmas', {t: 'we are closed today', small: true, gap: 16}]},
-  {id: 'W62-14p-enjoy', photo: 'n2_63', at: 'top', top: 255, words: ['Enjoy the day'], lines: [{t: 'with the people you love', small: true, gap: 20}]},
-  {id: 'W62-15p-tomorrow', photo: 'n2_60', at: 'top', top: 255, words: ['See you tomorrow'], lines: [{t: 'saturday 26 december, lunch from 12:30', small: true, gap: 20}]},
+  // Thu 24 (closed) and Fri 25 (closed): greetings on festive photos
+  {id: 'W62-10p-24-greeting', photo: 'n2_16', at: 'bottom', top: 1370, words: ['Merry Christmas', 'Eve'], lines: [{t: 'we are closed today', small: true, gap: 18}]},
+  {id: 'W62-11p-24-holidays', photo: 'n2_24', at: 'top', top: 255, words: ['Happy holidays'], lines: [{t: 'from all of us at sea, signora', small: true, gap: 20}], dark: 0.95},
+  {id: 'W62-12p-24-reopen', photo: 'n2_65', at: 'top', top: 255, words: ['We reopen on', '26 December']},
+  {id: 'W62-13p-25-greeting', photo: 'n2_17', at: 'bottom', top: 1390, words: ['Merry Christmas'], lines: [{t: 'we are closed today', small: true, gap: 18}]},
+  {id: 'W62-14p-25-enjoy', photo: 'n2_23', at: 'top', top: 255, words: ['Enjoy the day'], lines: [{t: 'with the people you love', small: true, gap: 20}]},
+  {id: 'W62-15p-25-tomorrow', photo: 'n2_20', at: 'top', top: 255, words: ['See you tomorrow'], lines: [{t: 'saturday 26 december, lunch from 12:30', small: true, gap: 20}]},
   // Sat 26
   {id: 'W62-16p-26', photo: 'n2_8', at: 'top', top: 255, num: '26', lines: ['saturday', {t: 'lunch 12:30 – 15:30 · dinner 19:00 – 00:00', small: true, gap: 16}]},
   {id: 'W62-17p-lunch-dinner', photo: 'n2_77', at: 'top', top: 255, dark: 1, words: ['Lunch or dinner?'], lines: [{t: 'we are open for both', small: true, gap: 20}]},
