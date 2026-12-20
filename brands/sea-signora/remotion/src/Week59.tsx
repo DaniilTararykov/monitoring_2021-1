@@ -20,5 +20,8 @@ const D: (S & {id: string})[] = [
   // atmosphere + invitation
   {id: 'W59-13v-crowd', shots: [['c_crowd', 6.4]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'A market full of light', lines: ['come and join us until 19:00'], dark: 0.95},
   {id: 'W59-15v-serve', shots: [['c_serve', 6.5]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'Take a plate', lines: ['we are here until 19:00']},
+  // cuts (client 20.12 «нарезки»): hard cuts, 1.0–1.6 s per shot
+  {id: 'W59-20v-cut-day', shots: [['c_gate', 1.5], ['c_garland', 1.2], ['c_crowd', 1.3], ['c_dog', 1.0], ['c_bags', 1.2], ['c_plates', 1.3], ['c_risotto', 1.5], ['c_risotto4', 1.2], ['c_risotto2', 1.4], ['c_serve', 1.4], ['c_gate', 1.2]], at: 'top', top: 255, kicker: 'sea, signora at c market', h: 'Sunday 20 December', lines: ['11:00 – 19:00', 'come and say hello'], dark: 0.92},
+  {id: 'W59-21v-cut-risotto', shots: [['c_plates', 1.2], ['c_risotto', 1.4], ['c_risotto2', 1.4], ['c_risotto4', 1.2], ['c_risotto5', 1.4], ['c_serve', 1.4], ['c_bags', 1.2]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'Artichoke and squid risotto', lines: ['until 19:00'], dark: 0.92},
 ];
 export const W59 = D.map(({id, ...p}) => ({id, sec: p.shots ? p.shots.reduce((a, s) => a + s[1], 0) : 1, view: () => <Story {...p} />}));
