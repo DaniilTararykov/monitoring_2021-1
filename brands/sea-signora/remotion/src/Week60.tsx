@@ -3,7 +3,7 @@ import {AbsoluteFill, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {colors} from '../../tokens';
 import {H, K, M} from './ReelCollab';
 
-// C Market, new montage concepts (20.12): captions change per shot (numbered list; one-word beats). Hard cuts, no hours.
+// C-Market, new montage concepts (20.12): captions change per shot (numbered list; one-word beats). Hard cuts, no hours.
 type Shot = {v: string; sec: number; num?: string; word: string; sub?: string};
 type C = {id: string; kicker: string; shots: Shot[]};
 const Cut: React.FC<C> = ({kicker, shots}) => {
@@ -29,18 +29,18 @@ const Cut: React.FC<C> = ({kicker, shots}) => {
   );
 };
 const D: C[] = [
-  {id: 'W60-01v-three-things', kicker: 'sea, signora at c market', shots: [
+  {id: 'W60-01v-three-things', kicker: 'sea, signora at c-market', shots: [
     {v: 'c_gate', sec: 2, num: '1', word: 'The door', sub: 'xmas edition'},
     {v: 'c_bags', sec: 2.2, num: '2', word: 'The oil', sub: 'on our table'},
     {v: 'c_plates', sec: 2.2, num: '3', word: 'The plates'},
-    {v: 'c_risotto', sec: 2.6, num: '4', word: 'The risotto', sub: 'artichoke and squid'}]},
-  {id: 'W60-02v-pot-plate-table', kicker: 'c market · xmas edition', shots: [
+    {v: 'c_risotto', sec: 2.6, num: '4', word: 'The risotto', sub: 'artichoke, squid and bottarga'}]},
+  {id: 'W60-02v-pot-plate-table', kicker: 'c-market · xmas edition', shots: [
     {v: 'c_risotto2', sec: 2.4, word: 'Pot.'},
     {v: 'c_risotto4', sec: 2.4, word: 'Plate.'},
     {v: 'c_plates', sec: 2.4, word: 'Table.'}]},
-  {id: 'W60-03v-lights-guests', kicker: 'c market · xmas edition', shots: [
+  {id: 'W60-03v-lights-guests', kicker: 'c-market · xmas edition', shots: [
     {v: 'c_garland', sec: 2.2, word: 'Lights.'},
     {v: 'c_dog', sec: 2.2, word: 'Guests.'},
-    {v: 'c_risotto5', sec: 2.4, word: 'Risotto.', sub: 'artichoke and squid'}]},
+    {v: 'c_risotto5', sec: 2.4, word: 'Risotto.', sub: 'artichoke, squid and bottarga'}]},
 ];
 export const W60 = D.map((d) => ({id: d.id, sec: d.shots.reduce((a, s) => a + s.sec, 0), view: () => <Cut {...d} />}));
