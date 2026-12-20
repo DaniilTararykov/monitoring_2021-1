@@ -1,3 +1,4 @@
+import { ExplainerV4, V4_DURATION } from "./Explainer/V4";
 import { Composition } from "remotion";
 import { BEATS } from "./beats";
 import { Capitaliano, calculateCapitalianoMetadata } from "./Capitaliano";
@@ -47,6 +48,14 @@ export const RemotionRoot: React.FC = () => {
           voDir: "ads/acc-vo",
           music: "lo-fi-02",
         }}
+      />
+      <Composition
+        id="Explainer4-Reels"
+        component={ExplainerV4}
+        durationInFrames={V4_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="Explainer3-YouTube"
