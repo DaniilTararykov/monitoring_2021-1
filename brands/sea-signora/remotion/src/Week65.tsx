@@ -18,7 +18,7 @@ export const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark 
       {kicker && <div style={{...K, marginBottom: 14}}>{kicker}</div>}
       {kind === 'quote' && <div style={{fontFamily: fonts.serif, fontStyle: 'italic', fontSize: 64, lineHeight: 1.1, color: colors.ivory}}>“{text[0]}”</div>}
       {kind === 'question' && <div style={{...H, fontSize: 84, lineHeight: 1.02, whiteSpace: 'pre-line'}}>{text[0]}</div>}
-      {kind === 'word' && <div style={{...H, fontSize: 150, lineHeight: 0.95}}>{text[0]}</div>}
+      {kind === 'word' && <div style={{...H, fontSize: text[0].length > 9 ? 110 : 150, lineHeight: 0.95}}>{text[0]}</div>}
       {kind === 'list' && text.map((t, i) => <div key={i} style={{...H, fontSize: 58, lineHeight: 1.12}}>{t}</div>)}
       {sub && <div style={{...M, fontSize: 28, marginTop: 20}}>{sub}</div>}
     </div>

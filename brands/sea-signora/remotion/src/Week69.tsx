@@ -12,7 +12,7 @@ const D: (V & {id: string})[] = [
   {id: 'W69-07p-golden', photo: 'n5_51', at: 'top', top: 255, kind: 'quote', text: ['Golden and simple'], sub: 'that is the whole idea', dark: 0.95},
   {id: 'W69-08p-simplicity', photo: 'n5_54', at: 'bottom', top: 1340, kind: 'quote', text: ['Simplicity is the best sauce'], dark: 0.95},
   {id: 'W69-09p-red-white', photo: 'n5_56', at: 'top', top: 255, kind: 'question', text: ['Red or white tonight?'], sub: 'ask for the wine list', dark: 0.95},
-  {id: 'W69-10p-chop', photo: 'n5_71', at: 'top', top: 255, kind: 'word', text: ['Chop.'], sub: 'with roasted carrots and pomegranate jus', dark: 0.95},
+  {id: 'W69-10p-chop', photo: 'n5_71', at: 'top', top: 255, kind: 'word', text: ['Lamb chop'], sub: 'with roasted carrots and pomegranate jus', dark: 0.95},
   {id: 'W69-11p-candles', photo: 'n5_73', at: 'bottom', top: 1340, kind: 'quote', text: ['Candles on, phones down'], dark: 0.95},
   {id: 'W69-12p-bottle', photo: 'n5_76', at: 'top', top: 255, kind: 'list', text: ['Bottle.', 'Table.', 'Evening.'], dark: 0.95},
   {id: 'W69-13p-dinner-time', photo: 'n5_78', at: 'top', top: 255, kind: 'question', text: ['Is it dinner time yet?'], chip: 'reserve a table', chipTop: 1500, dark: 0.95},
