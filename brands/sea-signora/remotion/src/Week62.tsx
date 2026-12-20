@@ -21,7 +21,7 @@ const D: (N & {id: string})[] = [
   {id: 'W62-11p-holidays', photo: 'n2_22', at: 'top', top: 255, words: ['Happy holidays'], lines: [{t: 'from all of us at sea, signora', small: true, gap: 20}]},
   {id: 'W62-12p-reopen', photo: 'n2_32', at: 'top', top: 255, words: ['We reopen on', '26 December']},
   // Fri 25 (closed)
-  {id: 'W62-13p-25', photo: 'n2_61', at: 'top', top: 255, dark: 1, num: '25', lines: ['merry christmas', {t: 'we are closed today', small: true, gap: 16}]},
+  {id: 'W62-13p-25', photo: 'n2_59', at: 'top', top: 255, num: '25', lines: ['merry christmas', {t: 'we are closed today', small: true, gap: 16}]},
   {id: 'W62-14p-enjoy', photo: 'n2_63', at: 'top', top: 255, words: ['Enjoy the day'], lines: [{t: 'with the people you love', small: true, gap: 20}]},
   {id: 'W62-15p-tomorrow', photo: 'n2_60', at: 'top', top: 255, words: ['See you tomorrow'], lines: [{t: 'saturday 26 december, lunch from 12:30', small: true, gap: 20}]},
   // Sat 26
