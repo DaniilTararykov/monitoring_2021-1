@@ -11,6 +11,7 @@ import { Magazine } from "./Voices/Magazine";
 import { Paper } from "./Voices/Paper";
 import { Voices } from "./Voices/Voices";
 import { VOICES_DATA } from "./Voices/data";
+import { AccademiaVO, calcAccMeta } from "./Ads/AccademiaVO";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -28,6 +29,20 @@ export const RemotionRoot: React.FC = () => {
           audioSrc: "speaker-audio.wav",
           captionsSrc: "captions.json",
           beats: BEATS,
+        }}
+      />
+      <Composition
+        id="Ad-Accademia-VO"
+        component={AccademiaVO}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calcAccMeta}
+        defaultProps={{
+          seg: [1.69, 5.72, 3.65, 4.53, 5.44, 3.42, 6.56],
+          voDir: "ads/acc-vo",
+          music: "lo-fi-02",
         }}
       />
       {VOICES_DATA.map((data) => (
