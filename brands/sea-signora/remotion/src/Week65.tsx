@@ -32,7 +32,6 @@ const P: (V & {id: string})[] = [
   {id: 'W65-05p-pairing', photo: 'n3_20', at: 'top', top: 255, kind: 'quote', text: ['Ask us for a pairing'], sub: 'cocktail, wine or something else'},
   {id: 'W65-06p-open', photo: 'n3_127', at: 'top', top: 255, kind: 'question', text: ['Late dinner?'], sub: 'we are open until midnight'},
   {id: 'W65-07p-pasta-risotto', photo: 'n2_82', at: 'top', top: 255, kind: 'question', text: ['Pasta or risotto?'], sub: 'tonight, why not both'},
-  {id: 'W65-08p-fork', photo: 'n3_19', at: 'bottom', top: 1350, kind: 'quote', text: ['Just one bite, they said']},
   {id: 'W65-09p-brera', photo: 'n3_63', at: 'top', top: 255, kind: 'list', kicker: 'sea, signora', text: ['Brera.', 'Dinner.', 'Midnight.']},
   {id: 'W65-10p-lamb', photo: 'n2_72', at: 'top', top: 255, kind: 'quote', text: ['The best part is the end of the bone'], dark: 0.95},
   {id: 'W65-11p-pack', photo: 'n3_24', at: 'top', top: 255, kind: 'word', text: ['Yum.'], sub: 'that is the whole review'},
