@@ -17,5 +17,8 @@ const D: (S & {id: string})[] = [
   {id: 'W59-10v-risotto-c', shots: [['c_risotto4', 4.4]], at: 'top', top: 255, h: 'Plated by hand', lines: ['one portion at a time']},
   {id: 'W59-11v-risotto-d', shots: [['c_risotto5', 5]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'Come and taste', lines: ['risotto until 19:00']},
   {id: 'W59-12v-find-us', shots: [['c_gate', 8.5]], at: 'bottom', top: 1330, kicker: 'c market · xmas edition', h: 'Find us today', lines: ['sunday 20 december, 11:00 – 19:00'], dark: 0.95},
+  // atmosphere + invitation
+  {id: 'W59-13v-crowd', shots: [['c_crowd', 6.4]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'A market full of light', lines: ['come and join us until 19:00'], dark: 0.95},
+  {id: 'W59-15v-serve', shots: [['c_serve', 6.5]], at: 'top', top: 255, kicker: 'c market · xmas edition', h: 'Take a plate', lines: ['we are here until 19:00']},
 ];
 export const W59 = D.map(({id, ...p}) => ({id, sec: p.shots ? p.shots.reduce((a, s) => a + s[1], 0) : 1, view: () => <Story {...p} />}));
