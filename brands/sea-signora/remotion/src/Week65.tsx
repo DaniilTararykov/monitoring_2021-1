@@ -6,11 +6,11 @@ import {H, K, M} from './ReelCollab';
 
 // More varied formats (client 22.12): quote in italic serif, a question, a three-line list, one word, an «ask us» card, plus
 // single-shot video stories with their own captions. Only photos/clips not used before. Centred, safe zones only.
-type V = {photo: string; at: 'top' | 'bottom'; top: number; kind: 'quote' | 'question' | 'list' | 'word'; kicker?: string; text: string[]; sub?: string; dark?: number};
+export type V = {photo: string; at: 'top' | 'bottom'; top: number; kind: 'quote' | 'question' | 'list' | 'word'; kicker?: string; text: string[]; sub?: string; dark?: number};
 const Shade: React.FC<{at: 'top' | 'bottom'; dark: number}> = ({at, dark}) => (
   <div style={{position: 'absolute', left: 0, right: 0, height: 1150, [at]: 0, background: `linear-gradient(to ${at === 'top' ? 'bottom' : 'top'}, rgba(11,11,11,${dark}), rgba(11,11,11,${dark * 0.62}) 48%, rgba(11,11,11,0))`}} />
 );
-const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark = 0.9}) => (
+export const Var: React.FC<V> = ({photo, at, top, kind, kicker, text, sub, dark = 0.9}) => (
   <AbsoluteFill style={{background: colors.night}}>
     <Img src={staticFile(`photos/w53/${photo}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     <Shade at={at} dark={dark} />
