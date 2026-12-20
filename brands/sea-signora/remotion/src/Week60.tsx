@@ -4,9 +4,9 @@ import {colors} from '../../tokens';
 import {H, K, M} from './ReelCollab';
 
 // C-Market, new montage concepts (20.12): captions change per shot (numbered list; one-word beats). Hard cuts, no hours.
-type Shot = {v: string; sec: number; num?: string; word: string; sub?: string};
-type C = {id: string; kicker: string; shots: Shot[]};
-const Cut: React.FC<C> = ({kicker, shots}) => {
+export type Shot = {v: string; sec: number; num?: string; word: string; sub?: string};
+export type C = {id: string; kicker: string; shots: Shot[]};
+export const Cut: React.FC<C> = ({kicker, shots}) => {
   let f = 0;
   return (
     <AbsoluteFill style={{background: colors.night}}>

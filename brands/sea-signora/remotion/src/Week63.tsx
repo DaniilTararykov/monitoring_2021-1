@@ -5,17 +5,17 @@ import {Num, N} from './Week57';
 // we are closed on 31 December and 1 January. Dish names only where the dish is on the menu. Text centred, safe zones only.
 const D: (N & {id: string})[] = [
   // Mon
-  {id: 'W63-01p-cocktails', photo: 'n3_83', at: 'bottom', top: 1330, words: ['Cocktails first'], lines: [{t: 'dinner from 19:00 to midnight', small: true, gap: 20}]},
-  {id: 'W63-02p-amberjack', photo: 'n3_12', at: 'top', top: 255, kicker: 'from the menu', words: ['Amberjack'], lines: [{t: 'persimmon and aguachile', small: true, gap: 20}]},
-  {id: 'W63-03p-pasta', photo: 'n3_41', at: 'top', top: 255, words: ['Handmade pasta'], lines: [{t: 'every evening', small: true, gap: 20}]},
+  {id: 'W63-01p-cocktails', photo: 'n3_83', at: 'top', top: 255, words: ['Before the first course'], lines: [{t: 'there is the first sip', small: true, gap: 20}]},
+  {id: 'W63-02p-amberjack', photo: 'n3_12', at: 'top', top: 255, kicker: 'from the new menu', words: ['Amberjack'], lines: [{t: 'persimmon and aguachile', small: true, gap: 20}]},
+  {id: 'W63-03p-pasta', photo: 'n3_41', at: 'top', top: 255, words: ['Lemon.', 'Parmesan.', 'Pasta.']},
   // Tue
-  {id: 'W63-04p-octopus', photo: 'n3_35', at: 'top', top: 255, kicker: 'from the menu', words: ['Grilled octopus'], lines: [{t: 'pumpkin cream, salsify and hazelnut sauce', small: true, gap: 20}]},
-  {id: 'W63-05p-seafood', photo: 'n3_103', at: 'top', top: 255, kicker: 'from the menu', words: ['Warm seafood salad']},
-  {id: 'W63-06p-octopus-close', photo: 'n3_36', at: 'bottom', top: 1330, words: ['Cooked over fire'], lines: [{t: 'tuesday evening, from 19:00', small: true, gap: 20}]},
+  {id: 'W63-04p-octopus', photo: 'n3_35', at: 'top', top: 255, kicker: 'from the new menu', words: ['Grilled octopus'], lines: [{t: 'pumpkin cream, salsify and hazelnut sauce', small: true, gap: 20}]},
+  {id: 'W63-05p-seafood', photo: 'n3_103', at: 'top', top: 255, kicker: 'from the new menu', words: ['Warm seafood salad']},
+  {id: 'W63-06p-octopus-close', photo: 'n3_36', at: 'bottom', top: 1330, words: ['Octopus, up close'], lines: [{t: 'on the grill, then on your table', small: true, gap: 20}]},
   // Wed
-  {id: 'W63-07p-caviar', photo: 'n3_117', at: 'top', top: 255, words: ['A little caviar'], lines: [{t: 'on anything you like', small: true, gap: 20}], dark: 0.95},
-  {id: 'W63-08p-burrata', photo: 'n3_110', at: 'bottom', top: 1330, words: ['Burrata'], lines: [{t: 'light, fresh, and green', small: true, gap: 20}]},
-  {id: 'W63-09p-last-evenings', photo: 'n3_64', at: 'top', top: 255, words: ['The last evenings', 'of the year'], lines: [{t: 'wednesday, dinner from 19:00', small: true, gap: 20}], chip: 'book a table', chipTop: 600},
+  {id: 'W63-07p-caviar', photo: 'n3_117', at: 'top', top: 255, words: ['Add a little caviar'], lines: [{t: 'to any dish, just ask', small: true, gap: 20}], dark: 0.95},
+  {id: 'W63-08p-burrata', photo: 'n3_110', at: 'bottom', top: 1330, words: ['Green on green'], lines: [{t: 'burrata, and a plate to match', small: true, gap: 20}]},
+  {id: 'W63-09p-last-evenings', photo: 'n3_64', at: 'top', top: 255, words: ['The last Wednesday', 'of the year'], lines: [{t: 'dinner from 19:00', small: true, gap: 20}], chip: 'book a table', chipTop: 600},
   // Thu (closed, New Year's Eve)
   {id: 'W63-10p-nye', photo: 'n3_123', at: 'top', top: 255, kicker: 'new year’s eve', words: ['We are closed today'], lines: [{t: 'we wish you a beautiful evening', small: true, gap: 20}], dark: 0.95},
   {id: 'W63-11p-cheers', photo: 'n3_7', at: 'top', top: 255, words: ['Cheers to the', 'new year'], lines: [{t: 'from all of us at sea, signora', small: true, gap: 20}]},
