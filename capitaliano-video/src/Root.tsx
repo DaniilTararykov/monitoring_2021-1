@@ -14,6 +14,7 @@ import { VOICES_DATA } from "./Voices/data";
 import { AccademiaVO, calcAccMeta } from "./Ads/AccademiaVO";
 import { Year12, calcY12Meta } from "./Ads/Year12";
 import { Explainer, explainerFrames } from "./Explainer/Explainer";
+import { ExplainerV3, v3Frames } from "./Explainer/V3";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -46,6 +47,24 @@ export const RemotionRoot: React.FC = () => {
           voDir: "ads/acc-vo",
           music: "lo-fi-02",
         }}
+      />
+      <Composition
+        id="Explainer3-YouTube"
+        component={ExplainerV3}
+        durationInFrames={v3Frames("yt")}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ mode: "yt" as const }}
+      />
+      <Composition
+        id="Explainer3-Reels"
+        component={ExplainerV3}
+        durationInFrames={v3Frames("reel")}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ mode: "reel" as const }}
       />
       <Composition
         id="Explainer-YouTube"
