@@ -12,6 +12,7 @@ import { Paper } from "./Voices/Paper";
 import { Voices } from "./Voices/Voices";
 import { VOICES_DATA } from "./Voices/data";
 import { AccademiaVO, calcAccMeta } from "./Ads/AccademiaVO";
+import { Year12, calcY12Meta } from "./Ads/Year12";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -42,6 +43,30 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           seg: [1.69, 5.72, 3.65, 4.53, 5.44, 3.42, 6.56],
           voDir: "ads/acc-vo",
+          music: "lo-fi-02",
+        }}
+      />
+      <Composition
+        id="Reel-Year12"
+        component={Year12}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calcY12Meta}
+        defaultProps={{
+          seg: [6.87, 4.58, 4.61, 9.64, 10.41, 8.28, 4.13, 3.56, 3.57],
+          subs: [
+            "«У меня 11 классов. Возьмут в итальянский вуз?» Нет. Но есть 3 пути.",
+            "В Италии на бакалавриат берут после 12 лет учёбы. Не хватает ровно года.",
+            "Путь первый: колледж. Только по профилю программы, и диплом нужен целиком.",
+            "Мы написали в 3 вуза. Павия: только смежные программы. Сиена: для вашего диплома программ нет. Cattolica: доступа ко всем программам нет.",
+            "Путь второй: год в вузе. Все экзамены первого курса должны быть сданы. Меньше 60 зачётных единиц? В нашей практике это уже мешало зачислению.",
+            "Путь третий, его мы советуем: Foundation в Италии. Это 12-й год, итальянский язык и ВНЖ по учёбе, который потом продлевают.",
+            "А в ряде вузов после Foundation вы идёте в общем конкурсе, а не в квоте для иностранцев.",
+            "У нас уже 3 студента на Foundation, и 8 готовятся к экзаменам.",
+            "Напишите слово FOUNDATION, и разберём, какой из 3 путей ваш.",
+          ],
           music: "lo-fi-02",
         }}
       />
