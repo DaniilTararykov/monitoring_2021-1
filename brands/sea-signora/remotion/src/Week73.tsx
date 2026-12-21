@@ -10,7 +10,7 @@ const D: (S & {id: string})[] = [
   {id: 'W73-8453', shots: [['a_8453', 8.95]], at: 'bottom', top: 1380, h: "Menus in hand", lines: ["the new menu is waiting"], dark: 0.9},
   {id: 'W73-8454', shots: [['a_8454', 8.95]], at: 'bottom', top: 1380, h: "Aperitivo first", lines: ["then dinner, then more"], dark: 0.9},
   {id: 'W73-8455', shots: [['a_8455', 8.95]], at: 'top', top: 255, h: "Open kitchen", lines: ["watch your dinner being cooked"], dark: 0.9},
-  {id: 'W73-8456', shots: [['a_8456', 8.98]], at: 'top', top: 255, h: "The trolley", lines: ["rolling through the dining room"], dark: 0.9},
+  {id: 'W73-8456', shots: [['a_8456', 8.98]], at: 'top', top: 255, h: "Serving at your table?", lines: ["yes, we do"], dark: 0.9},
   {id: 'W73-8457', shots: [['a_8457', 8.98]], at: 'bottom', top: 1380, h: "Order for the table", lines: ["everything is made to share"], dark: 0.9},
   {id: 'W73-8458', shots: [['a_8458', 8.08]], at: 'top', top: 255, h: "Right by the pass", lines: ["ask for a seat near the kitchen"], dark: 0.9},
   {id: 'W73-8459', shots: [['a_8459', 8.98]], at: 'top', top: 255, h: "Under the chandeliers", lines: ["tables for two to twelve"], dark: 0.9},
