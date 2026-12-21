@@ -10,7 +10,7 @@ const D: (N & {id: string})[] = [
   {id: 'W63-03p-pasta', photo: 'n3_41', at: 'top', top: 255, words: ['Lemon.', 'Parmesan.', 'Pasta.']},
   // Tue
   {id: 'W63-04p-octopus', photo: 'n3_35', at: 'top', top: 255, kicker: 'from the new menu', words: ['Grilled octopus'], lines: [{t: 'pumpkin cream, salsify and hazelnut sauce', small: true, gap: 20}]},
-  {id: 'W63-05p-seafood', photo: 'n3_103', at: 'top', top: 255, kicker: 'from the new menu', words: ['Warm seafood salad']},
+  {id: 'W63-05p-seafood', photo: 'n2_35', at: 'bottom', top: 1420, kicker: 'from the new menu', words: ['Warm seafood salad'], dark: 0.95},
   {id: 'W63-06p-octopus-close', photo: 'n3_36', at: 'bottom', top: 1330, words: ['Octopus, up close'], lines: [{t: 'on the grill, then on your table', small: true, gap: 20}]},
   // Wed
   {id: 'W63-07p-caviar', photo: 'n3_117', at: 'top', top: 255, words: ['Add a little caviar'], lines: [{t: 'to any dish, just ask', small: true, gap: 20}], dark: 0.95},
