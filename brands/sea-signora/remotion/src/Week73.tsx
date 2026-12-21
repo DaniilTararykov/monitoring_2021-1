@@ -6,7 +6,7 @@ const D: (S & {id: string})[] = [
   {id: 'W73-8449', shots: [['a_8449', 8.98]], at: 'top', top: 255, h: "Look for the blue light", lines: ["the aquarium is by the bar"], dark: 0.9},
   {id: 'W73-8450', shots: [['a_8450', 6.98]], at: 'top', top: 255, h: "A tank in the dining room", lines: ["yes, with real fish"], dark: 0.9},
   {id: 'W73-8451', shots: [['a_8451', 8.98]], at: 'top', top: 255, h: "Walk in, sit down", lines: ["the evening starts at seven"], dark: 0.9},
-  {id: 'W73-8452', shots: [['a_8452', 8.98]], at: 'bottom', top: 1380, h: "Every table taken", lines: ["book ahead for weekends"], dark: 0.9},
+  {id: 'W73-8452', shots: [['a_8452', 8.98]], at: 'top', top: 255, h: "Dinner in full swing", lines: ["pull up a chair"], dark: 0.9},
   {id: 'W73-8453', shots: [['a_8453', 8.95]], at: 'bottom', top: 1380, h: "Menus in hand", lines: ["the new menu is waiting"], dark: 0.9},
   {id: 'W73-8454', shots: [['a_8454', 8.95]], at: 'bottom', top: 1380, h: "Aperitivo first", lines: ["then dinner, then more"], dark: 0.9},
   {id: 'W73-8455', shots: [['a_8455', 8.95]], at: 'top', top: 255, h: "Open kitchen", lines: ["watch your dinner being cooked"], dark: 0.9},
