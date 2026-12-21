@@ -90,6 +90,7 @@ import {W69} from './Week69';
 import {W70} from './Week70';
 import {W71} from './Week71';
 import {W72} from './Week72';
+import {W73} from './Week73';
 import {ReelCollab, REEL_SEC} from './ReelCollab';
 import {ReelA, REEL_A_SEC, ReelB, REEL_B_SEC, ReelC, REEL_C_SEC, ReelD, REEL_D_SEC, ReelUA, ReelUB, ReelUC, ReelUBeat, ReelUBeatV, REEL_UBEAT_SEC, REEL_U_SEC} from './ReelVariants';
 import {WRAPPED} from './Wrapped';
@@ -138,6 +139,7 @@ export const RemotionRoot: React.FC = () => (
     {W70.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W71.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W72.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
+    {W73.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W69.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W68.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W67.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
