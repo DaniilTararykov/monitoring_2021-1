@@ -5,7 +5,7 @@ import {Var, V} from './Week65';
 // had already been used whole, so these are new crops with new copy. Centred, safe zones only.
 const D: (V & {id: string})[] = [
   {id: 'W67-01p-cherry-on-top', photo: 'pc_spoon', at: 'top', top: 255, kind: 'quote', text: ['Cherry on top, literally'], dark: 0.95},
-  {id: 'W67-02p-slice', photo: 'pc_slice', at: 'top', top: 255, kind: 'question', text: ['One slice or two?'], sub: 'panettone with cream and cherries', dark: 0.95},
+  {id: 'W67-02p-slice', photo: 'pc_slice_t', at: 'top', top: 255, kind: 'question', text: ['One slice or two?'], sub: 'panettone with cream and cherries', dark: 0.95},
   {id: 'W67-03p-three-words', photo: 'pc_cream', at: 'bottom', top: 1330, kind: 'list', text: ['Crumb.', 'Cream.', 'Cherries.'], dark: 0.95},
   {id: 'W67-04p-whole-or-slice', photo: 'pc_duo', at: 'top', top: 255, kind: 'question', text: ['Whole or by the slice?'], dark: 0.95},
   {id: 'W67-05p-tear', photo: 'pc_piece', at: 'top', top: 255, kind: 'quote', text: ['Tear it, do not cut it'], dark: 0.95},
