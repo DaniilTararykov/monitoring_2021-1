@@ -1,5 +1,5 @@
 """Holiday team reel (Drive 1ZczYJMggu5SWwsFqlpuaNJrV1ZHE7KbW, IMG_8874.MOV): hook = champagne sprayed at the lens, then team greetings.
-16 s, cuts on a 1 s bar (3/4 at 180 bpm, beat = 10 frames), hard cuts, no stabilisation.
+v2 (client 24.12): the whole count-in and spray in one take, every person once, one unbroken take each. 16 s, cuts on beats (10 frames).
 usage: holiday_reel.py <IMG_8874.MOV> <workdir> [music.wav]  ->  <workdir>/holiday_base.mp4 (video) + holiday_mix.wav"""
 import subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
@@ -7,24 +7,12 @@ SRC, W = sys.argv[1], sys.argv[2]; MUSIC = sys.argv[3] if len(sys.argv) > 3 else
 os.makedirs(W, exist_ok=True)
 # (start s, frames, zoom, centre x, centre y, voice gain) — centre is a fraction of the portrait 2160x3840 frame
 CUTS = [
-  (375.20, 30, 1.00, .50, .50, 1.0),   # shaking the bottle, «due…»
-  (376.20, 15, 1.00, .50, .50, 1.0),   # spray fills the lens
-  (376.30, 15, 1.40, .48, .50, 0.7),   # same moment, closer
-  (53.70, 45, 1.25, .55, .50, 1.6),    # «Buone feste!» with the bottle
-  (47.90, 15, 1.00, .50, .50, 0),      # bottle up
-  (123.90, 15, 2.10, .56, .63, 0),     # pouring
-  (126.30, 15, 2.10, .56, .63, 0),
-  (128.45, 30, 1.30, .50, .48, 2.6),   # «Buona festa!»
-  (187.45, 15, 1.00, .50, .50, 0),     # heart
-  (188.70, 45, 1.30, .50, .46, 2.2),   # kiss + «Buone feste!»
-  (263.55, 20, 1.00, .50, .50, 0),     # looks out from behind the panettone boxes
-  (265.10, 40, 1.30, .42, .44, 1.2),   # «Buon Natale a tutti!»
-  (361.40, 30, 1.00, .50, .50, 2.6),   # «Tanti auguri!», glass to the lens
-  (365.10, 30, 1.20, .50, .50, 2.6),   # «Buone feste!»
-  (54.20, 10, 1.45, .55, .48, 0),      # one-beat recap
-  (195.00, 10, 1.50, .50, .46, 0),
-  (376.40, 10, 1.30, .45, .50, 0),
-  (377.10, 90, 1.00, .50, .50, 0.8),   # back to the spray, arms open + title
+  (374.00, 110, 1.00, .50, .50, 1.0),  # Antonio: «Uno, due…», spray into the lens at 2.33 s, shout
+  (43.40, 60, 1.20, .47, .50, 1.5),    # suit: leans in, «Tanti auguri!»
+  (127.05, 70, 1.30, .50, .48, 3.0),   # blue shirt: end of the pour, «Buona festa!»
+  (263.65, 90, 1.00, .50, .50, 1.3),   # panettone boxes: walks in, «Buon Natale a tutti!»
+  (364.95, 50, 1.20, .50, .50, 3.5),   # green polo, second take: «Buone feste!», glass to the lens
+  (187.10, 100, 1.00, .50, .50, 3.0),  # heart, kiss, «Buone feste!» + title
 ]
 def cut(i):
     s, n, z, cx, cy, g = CUTS[i]; w, h = int(2160 / z) // 2 * 2, int(3840 / z) // 2 * 2
