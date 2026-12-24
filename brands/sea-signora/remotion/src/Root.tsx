@@ -144,7 +144,7 @@ export const RemotionRoot: React.FC = () => (
     {W72.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W73.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W74.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
-    <Composition id="REEL-holiday" component={ReelHoliday} durationInFrames={REEL_HOLIDAY_SEC * 30} fps={30} width={1080} height={1920} />
+    <Composition id="REEL-holiday" component={ReelHoliday} durationInFrames={Math.round(REEL_HOLIDAY_SEC * 30)} fps={30} width={1080} height={1920} />
     {W75.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W69.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W68.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
