@@ -39,7 +39,19 @@ const Last: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+// second New Year story, client's photo: full width, caption under the two glasses and faces
+const Two: React.FC = () => (
+  <AbsoluteFill style={{background: colors.night}}>
+    <Img src={staticFile('photos/w53/n9_two.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1080}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1200, bottom: 0, background: 'linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,0.86) 230px, rgba(11,11,11,1) 410px)'}} />
+    <div style={{position: 'absolute', left: 50, right: 50, top: 1430, textAlign: 'center'}}>
+      <div style={{...H, fontSize: 76}}>Cheers to the next one</div>
+      <div style={{...M, marginTop: 14}}>from all of us at sea, signora</div>
+    </div>
+  </AbsoluteFill>
+);
 export const W79 = [
+  {id: 'W79-5p-cheers', sec: 1, view: Two},
   {id: 'W79-4p-last-dinner', sec: 1, view: Last},
   {id: 'W79-1p-eye', sec: 1, view: () => <Story photo="n7_A76" at="bottom" top={1390} h="We keep an eye on the meat" dark={0.97} />},
   {id: 'W79-2p-steak', sec: 1, view: () => <Steak p="n8_f123" y={-215} />},
