@@ -32,13 +32,15 @@ const Colours: React.FC = () => (
   </AbsoluteFill>
 );
 // weekend hours, follows the first bite; the end of lunch is not confirmed (15:00 in the menu, 15:30 before), so only the start is shown
-const Weekend: React.FC<{p: string}> = ({p}) => (
+const Weekend: React.FC<{p: string; closed?: boolean}> = ({p, closed}) => (
   <AbsoluteFill style={{background: colors.night}}>
     <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{position: 'absolute', left: 0, top: -170, width: 1080}} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 1090, bottom: 0, background: 'linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,0.86) 230px, rgba(11,11,11,0.93) 480px, rgba(11,11,11,1) 640px)'}} />
-    <div style={{position: 'absolute', left: 120, right: 120, top: 1282}}>
-      <div style={{...K, textAlign: 'center', marginBottom: 8}}>saturday and sunday</div>
-      <div style={{...H, fontSize: 72, textAlign: 'center', marginBottom: 14}}>We are open</div>
+    <div style={{position: 'absolute', left: 120, right: 120, top: closed ? 1226 : 1282}}>
+      {closed && <div style={{...H, fontSize: 72, textAlign: 'center'}}>We are closed today</div>}
+      {closed && <div style={{...M, fontSize: 32, textAlign: 'center', marginTop: 2, marginBottom: 20}}>see you tomorrow</div>}
+      <div style={{...K, textAlign: 'center', marginBottom: closed ? 10 : 8}}>saturday and sunday</div>
+      {!closed && <div style={{...H, fontSize: 72, textAlign: 'center', marginBottom: 14}}>We are open</div>}
       {[['Lunch', 'from 12:30'], ['Dinner', '19:00 – 00:00']].map(([a, b]) => (
         <div key={a} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(245,240,230,0.28)', padding: '8px 0'}}>
           <div style={{...H, fontSize: 50}}>{a}</div><div style={{...M, fontSize: 34}}>{b}</div>
@@ -80,4 +82,4 @@ const PaperBoat: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
-export const W80 = [{id: 'W80-18p-white', sec: 1, view: () => <Wine p="n8_w3" h="White to begin" from={1190} />}, {id: 'W80-19p-red', sec: 1, view: () => <Wine p="n8_w2" h="Red to stay" l="ask for the wine list" from={1150} />}, {id: 'W80-20p-siren', sec: 1, view: () => <Cocktail p="n8_c1" h="Siren’s Berry" l="basil gin, raspberry, cedrata" />}, {id: 'W80-21p-levante', sec: 1, view: () => <Cocktail p="n8_l2" h="Levante" l="sake, campari, toasted rice vodka" />}, {id: 'W80-22p-kuroshio', sec: 1, view: () => <Cocktail p="n8_k1" y={90} h="Kuroshio" l="bourbon, apple soda, wasabi foam" />}, {id: 'W80-17p-paper-boat', sec: 1, view: PaperBoat}, {id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
+export const W80 = [{id: 'W80-18p-white', sec: 1, view: () => <Wine p="n8_w3" h="White to begin" from={1190} />}, {id: 'W80-19p-red', sec: 1, view: () => <Wine p="n8_w2" h="Red to stay" l="ask for the wine list" from={1150} />}, {id: 'W80-20p-siren', sec: 1, view: () => <Cocktail p="n8_c1" h="Siren’s Berry" l="basil gin, raspberry, cedrata" />}, {id: 'W80-21p-levante', sec: 1, view: () => <Cocktail p="n8_l2" h="Levante" l="sake, campari, toasted rice vodka" />}, {id: 'W80-22p-kuroshio', sec: 1, view: () => <Cocktail p="n8_k1" y={90} h="Kuroshio" l="bourbon, apple soda, wasabi foam" />}, {id: 'W80-17p-paper-boat', sec: 1, view: PaperBoat}, {id: 'W80-23p-closed-today', sec: 1, view: () => <Weekend p="n8_wk" closed />}, {id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
