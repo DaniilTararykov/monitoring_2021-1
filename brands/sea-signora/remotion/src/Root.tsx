@@ -98,6 +98,7 @@ import {W77} from './Week77';
 import {OV78} from './Overlay78';
 import {W79} from './Week79';
 import {W80} from './Week80';
+import {R81} from './Review81';
 import {ReelHoliday, REEL_HOLIDAY_SEC} from './ReelHoliday';
 import {ReelCollab, REEL_SEC} from './ReelCollab';
 import {ReelA, REEL_A_SEC, ReelB, REEL_B_SEC, ReelC, REEL_C_SEC, ReelD, REEL_D_SEC, ReelUA, ReelUB, ReelUC, ReelUBeat, ReelUBeatV, REEL_UBEAT_SEC, REEL_U_SEC} from './ReelVariants';
@@ -150,6 +151,7 @@ export const RemotionRoot: React.FC = () => (
     {W73.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec*30)} fps={30} width={1080} height={1920} />)}
     {W74.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     <Composition id="REEL-holiday" component={ReelHoliday} durationInFrames={Math.round(REEL_HOLIDAY_SEC * 30)} fps={30} width={1080} height={1920} />
+    {R81.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
     {W80.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {W79.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={Math.round(d.sec * 30)} fps={30} width={1080} height={1920} />)}
     {OV78.map((d) => <Composition key={d.id} id={d.id} component={d.view} durationInFrames={30} fps={30} width={1080} height={1920} />)}
