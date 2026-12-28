@@ -34,17 +34,17 @@ const Colours: React.FC = () => (
 // weekend hours, follows the first bite; the end of lunch is not confirmed (15:00 in the menu, 15:30 before), so only the start is shown
 const Weekend: React.FC<{p: string}> = ({p}) => (
   <AbsoluteFill style={{background: colors.night}}>
-    <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1000, background: 'linear-gradient(to bottom, rgba(11,11,11,0.92), rgba(11,11,11,0.74) 62%, rgba(11,11,11,0))'}} />
-    <div style={{position: 'absolute', left: 90, right: 90, top: 262}}>
-      <div style={{...K, textAlign: 'center', marginBottom: 14}}>saturday and sunday</div>
-      <div style={{...H, fontSize: 76, textAlign: 'center', marginBottom: 32}}>We are open</div>
+    <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{position: 'absolute', left: 0, top: -170, width: 1080}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1090, bottom: 0, background: 'linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,0.86) 230px, rgba(11,11,11,0.93) 480px, rgba(11,11,11,1) 640px)'}} />
+    <div style={{position: 'absolute', left: 120, right: 120, top: 1282}}>
+      <div style={{...K, textAlign: 'center', marginBottom: 8}}>saturday and sunday</div>
+      <div style={{...H, fontSize: 72, textAlign: 'center', marginBottom: 14}}>We are open</div>
       {[['Lunch', 'from 12:30'], ['Dinner', '19:00 – 00:00']].map(([a, b]) => (
-        <div key={a} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(245,240,230,0.28)', padding: '22px 0'}}>
-          <div style={{...H, fontSize: 58}}>{a}</div><div style={{...M, fontSize: 36}}>{b}</div>
+        <div key={a} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(245,240,230,0.28)', padding: '8px 0'}}>
+          <div style={{...H, fontSize: 50}}>{a}</div><div style={{...M, fontSize: 34}}>{b}</div>
         </div>
       ))}
     </div>
   </AbsoluteFill>
 );
-export const W80 = [{id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, {id: 'W80-16p-weekend-b', sec: 1, view: () => <Weekend p="n8_wk2" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
+export const W80 = [{id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
