@@ -2,13 +2,13 @@ import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile} from 'remotion';
 import {colors} from '../../tokens';
 import {Story, S} from './Week53';
-import {H, K} from './ReelCollab';
+import {H, K, M} from './ReelCollab';
 
 // 15 stories from Shooting 11 and 12 (client 28.12): new crops and details, dishes from the current menu only, no booking chips.
 const D: (S & {id: string})[] = [
   {id: 'W80-01p-ice', photo: 'n8_ice', at: 'top', top: 262, h: 'Read the ice', dark: 0.92},
   {id: 'W80-02p-chef', photo: 'n8_chef', at: 'bottom', top: 1420, h: 'The chef is behind this', lines: ['scotch beef, dry-aged 45 days']},
-  {id: 'W80-03p-pumpkin', photo: 'n8_octofork', at: 'top', top: 262, h: 'Dressed in pumpkin', lines: ['grilled octopus'], dark: 0.8},
+  {id: 'W80-03p-first-bite', photo: 'n8_octofork', at: 'top', top: 262, h: 'First bite of the year', lines: ['grilled octopus'], dark: 0.8},
   {id: 'W80-04p-cake', photo: 'n8_cake', at: 'bottom', top: 1430, h: 'Cake counts as dinner', lines: ['pistachio cake with sour cream'], dark: 0.97},
   {id: 'W80-05p-solo', photo: 'n8_endive', at: 'bottom', top: 1435, h: 'The side gets a solo', lines: ['endive, fontina cream, walnuts'], dark: 0.95},
   {id: 'W80-06p-ours', photo: 'n8_two', at: 'bottom', top: 1450, h: 'Yours, mine, ours'},
@@ -31,4 +31,20 @@ const Colours: React.FC = () => (
     </Sequence>)}
   </AbsoluteFill>
 );
-export const W80 = [...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
+// weekend hours, follows the first bite; the end of lunch is not confirmed (15:00 in the menu, 15:30 before), so only the start is shown
+const Weekend: React.FC<{p: string}> = ({p}) => (
+  <AbsoluteFill style={{background: colors.night}}>
+    <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1000, background: 'linear-gradient(to bottom, rgba(11,11,11,0.92), rgba(11,11,11,0.74) 62%, rgba(11,11,11,0))'}} />
+    <div style={{position: 'absolute', left: 90, right: 90, top: 262}}>
+      <div style={{...K, textAlign: 'center', marginBottom: 14}}>saturday and sunday</div>
+      <div style={{...H, fontSize: 76, textAlign: 'center', marginBottom: 32}}>We are open</div>
+      {[['Lunch', 'from 12:30'], ['Dinner', '19:00 – 00:00']].map(([a, b]) => (
+        <div key={a} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(245,240,230,0.28)', padding: '22px 0'}}>
+          <div style={{...H, fontSize: 58}}>{a}</div><div style={{...M, fontSize: 36}}>{b}</div>
+        </div>
+      ))}
+    </div>
+  </AbsoluteFill>
+);
+export const W80 = [{id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, {id: 'W80-16p-weekend-b', sec: 1, view: () => <Weekend p="n8_wk2" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
