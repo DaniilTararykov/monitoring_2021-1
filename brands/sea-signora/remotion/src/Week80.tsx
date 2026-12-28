@@ -1,0 +1,34 @@
+import React from 'react';
+import {AbsoluteFill, Img, Sequence, staticFile} from 'remotion';
+import {colors} from '../../tokens';
+import {Story, S} from './Week53';
+import {H, K} from './ReelCollab';
+
+// 15 stories from Shooting 11 and 12 (client 28.12): new crops and details, dishes from the current menu only, no booking chips.
+const D: (S & {id: string})[] = [
+  {id: 'W80-01p-ice', photo: 'n8_ice', at: 'top', top: 262, h: 'Read the ice', dark: 0.92},
+  {id: 'W80-02p-chef', photo: 'n8_chef', at: 'bottom', top: 1420, h: 'The chef is behind this', lines: ['scotch beef, dry-aged 45 days']},
+  {id: 'W80-03p-pumpkin', photo: 'n8_octofork', at: 'top', top: 262, h: 'Dressed in pumpkin', lines: ['grilled octopus'], dark: 0.8},
+  {id: 'W80-04p-cake', photo: 'n8_cake', at: 'bottom', top: 1430, h: 'Cake counts as dinner', lines: ['pistachio cake with sour cream'], dark: 0.97},
+  {id: 'W80-05p-solo', photo: 'n8_endive', at: 'bottom', top: 1455, h: 'The side gets a solo', lines: ['endive, fontina cream, walnuts'], dark: 0.95},
+  {id: 'W80-06p-ours', photo: 'n8_two', at: 'bottom', top: 1450, h: 'Yours, mine, ours'},
+  {id: 'W80-07p-fingers', photo: 'n8_lamb', at: 'bottom', top: 1430, h: 'Fingers are allowed', lines: ['lamb chop, carrots, pomegranate jus'], dark: 0.97},
+  {id: 'W80-08p-risotto', photo: 'n8_rice', at: 'top', top: 262, h: 'Risotto waits for no one', dark: 0.9},
+  {id: 'W80-09p-fish', photo: 'n8_room', at: 'bottom', top: 1430, h: 'Some guests never leave', lines: ['they have the best view'], dark: 0.95},
+  {id: 'W80-10p-sunny', photo: 'n8_amber', at: 'bottom', top: 1420, h: 'The sunny side of winter', lines: ['amberjack, persimmon, aguachile']},
+  {id: 'W80-11p-toast', photo: 'n8_clink', at: 'top', top: 262, h: 'To no reason at all', dark: 0.7},
+  {id: 'W80-12p-both', photo: 'n8_twoc', at: 'bottom', top: 1395, kicker: 'which one?', h: 'Both'},
+  {id: 'W80-13p-pool', photo: 'n8_salad', at: 'bottom', top: 1420, h: 'Everybody in the pool', lines: ['warm seafood salad'], dark: 0.97},
+  {id: 'W80-14p-guess', photo: 'n8_guess', at: 'top', top: 262, h: 'Guess the dish', lines: ['a hint: eight arms'], dark: 0.95},
+];
+const F: [string, string][] = [['n8_green', 'Green'], ['n8_bar', 'Orange'], ['n8_red', 'Red'], ['n8_tray', 'All of them']];
+const Colours: React.FC = () => (
+  <AbsoluteFill style={{background: colors.night}}>
+    {F.map(([p, w], i) => <Sequence key={p} from={i * 60} durationInFrames={60}>
+      <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 760, background: 'linear-gradient(to bottom, rgba(11,11,11,0.95), rgba(11,11,11,0.75) 50%, rgba(11,11,11,0))'}} />
+      <div style={{position: 'absolute', left: 70, right: 70, top: 258, textAlign: 'center'}}><div style={{...K, marginBottom: 14}}>what colour is tonight?</div><div style={{...H, fontSize: 82}}>{w}</div></div>
+    </Sequence>)}
+  </AbsoluteFill>
+);
+export const W80 = [...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];

@@ -15,7 +15,7 @@ const D: (S & {id: string})[] = [
   {id: 'W76-04p-tue-bread', photo: 'n7_A32', at: 'bottom', top: 1490, h: 'Start with the bread', dark: 0.97},
   {id: 'W76-05p-tue-pasta', photo: 'n7_A56', at: 'bottom', top: 1400, h: 'Worth the napkin', dark: 0.95},
   // Wed
-  {id: 'W76-07p-wed-last', photo: 'n7_A86', at: 'bottom', top: 1325, h: 'Our last dinner of the year', lines: ['tonight from 19:00'], chip: 'book for tonight', chipTop: 1492, dark: 0.95},
+  {id: 'W76-07p-wed-last', photo: 'n7_A86', at: 'bottom', top: 1400, h: 'Our last dinner of the year', lines: ['tonight from 19:00'], dark: 0.95},
   {id: 'W76-08p-wed-amberjack', photo: 'n7_A13', at: 'bottom', top: 1420, h: 'Sweet, sour, a little hot', lines: ['amberjack, persimmon and aguachile'], dark: 0.97},
   // Thu (closed)
   {id: 'W76-11p-thu-red', photo: 'n7_A92', at: 'bottom', top: 1420, h: 'One for the last night', lines: ['we are closed today'], dark: 0.95},

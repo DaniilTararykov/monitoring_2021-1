@@ -13,7 +13,7 @@ const mid: React.CSSProperties = {position: 'absolute', left: 70, right: 70, tex
 
 const D: (S & {id: string})[] = [
   {id: 'W77-02p-hang', photo: 'n7_A75', at: 'bottom', top: 1390, h: 'Good things hang around', lines: ['scotch beef, before the grill'], dark: 0.97},
-  {id: 'W77-05p-book', photo: 'tm_3181', at: 'top', top: 258, h: 'Steak for two. Or three', chip: 'book the tomahawk', chipTop: 372, dark: 0.96},
+  {id: 'W77-05p-book', photo: 'n8_wide', at: 'top', top: 258, h: 'Steak for two. Or three', chip: 'book the tomahawk', chipTop: 372, dark: 0.96},
   {id: 'W77-08p-twirl', photo: 'n7_A44', at: 'top', top: 252, h: 'This one does not twirl'},
   {id: 'W77-10p-one-drink', photo: 'n7_A106', at: 'bottom', top: 1470, h: '“Just one drink”', dark: 0.95},
 ];
@@ -60,7 +60,7 @@ const Cut: React.FC<{f: F[]; n: number; top: number; title?: string}> = ({f, n, 
     </Sequence>)}
   </AbsoluteFill>
 );
-const steak: F[] = [{p: 'n7_A74', w: 'Waits'}, {p: 'n7_A73', w: 'Cut'}, {p: 'n7_t76', w: 'Grilled'}, {v: 'st1', w: 'Caviar on'}, {v: 'st2', w: 'Shared'}];
+const steak: F[] = [{p: 'n7_A74', w: 'Waits'}, {p: 'n7_A73', w: 'Cut'}, {p: 'n8_tA118', w: 'Grilled'}, {p: 'n8_tA125', w: 'Sauced'}, {p: 'n8_tA123', w: 'Shared'}];
 const forks: F[] = [{p: 'n7_A18', w: 'One bite'}, {p: 'n7_A34', w: 'One more'}, {p: 'n7_A113z', w: 'And one more'}, {p: 'n7_A108', w: 'The last one'}, {p: 'n7_A19', w: 'Maybe not'}];
 export const W77 = [
   {id: 'W77-01p-45', sec: 1, view: Days},
