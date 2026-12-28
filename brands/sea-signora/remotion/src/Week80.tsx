@@ -12,7 +12,7 @@ const D: (S & {id: string})[] = [
   {id: 'W80-04p-cake', photo: 'n8_cake', at: 'bottom', top: 1430, h: 'Cake counts as dinner', lines: ['pistachio cake with sour cream'], dark: 0.97},
   {id: 'W80-05p-solo', photo: 'n8_endive', at: 'bottom', top: 1435, h: 'The side gets a solo', lines: ['endive, fontina cream, walnuts'], dark: 0.95},
   {id: 'W80-06p-ours', photo: 'n8_two', at: 'bottom', top: 1450, h: 'Yours, mine, ours'},
-  {id: 'W80-07p-fingers', photo: 'n8_lamb', at: 'bottom', top: 1430, h: 'Fingers are allowed', lines: ['lamb chop, carrots, pomegranate jus'], dark: 0.97},
+  {id: 'W80-07p-lamb', photo: 'n8_lamb', at: 'bottom', top: 1430, h: 'Lamb chop', lines: ['roasted carrots, pomegranate jus'], dark: 0.97},
   {id: 'W80-08p-risotto', photo: 'n8_rice', at: 'top', top: 262, h: 'Risotto waits for no one', dark: 0.9},
   {id: 'W80-09p-fish', photo: 'n8_room', at: 'bottom', top: 1430, h: 'Some guests never leave', lines: ['they have the best view'], dark: 0.95},
   {id: 'W80-10p-sunny', photo: 'n8_amber', at: 'bottom', top: 1420, h: 'The sunny side of winter', lines: ['amberjack, persimmon, aguachile']},
