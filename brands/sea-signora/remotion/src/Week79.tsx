@@ -28,7 +28,19 @@ const Girls: React.FC<{h: string; l: string}> = ({h, l}) => (
     </div>
   </AbsoluteFill>
 );
+// 30 December, client's photo: lifted so the caption sits under the table, not on the plates
+const Last: React.FC = () => (
+  <AbsoluteFill style={{background: colors.night}}>
+    <Img src={staticFile('photos/w53/n9_last.jpg')} style={{position: 'absolute', left: 0, top: -235, width: 1080}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1290, bottom: 0, background: 'linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,0.9) 170px, rgba(11,11,11,1) 340px)'}} />
+    <div style={{position: 'absolute', left: 50, right: 50, top: 1436, textAlign: 'center'}}>
+      <div style={{...H, fontSize: 70, whiteSpace: 'nowrap'}}>Our last dinner of the year</div>
+      <div style={{...M, marginTop: 14}}>tonight from 19:00</div>
+    </div>
+  </AbsoluteFill>
+);
 export const W79 = [
+  {id: 'W79-4p-last-dinner', sec: 1, view: Last},
   {id: 'W79-1p-eye', sec: 1, view: () => <Story photo="n7_A76" at="bottom" top={1390} h="We keep an eye on the meat" dark={0.97} />},
   {id: 'W79-2p-steak', sec: 1, view: () => <Steak p="n8_f123" y={-215} />},
   {id: 'W79-2p-steak-b', sec: 1, view: () => <Steak p="n8_f122" y={-200} />},
