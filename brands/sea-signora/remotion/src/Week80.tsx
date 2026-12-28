@@ -54,8 +54,8 @@ const PaperBoat: React.FC = () => (
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 860, background: 'linear-gradient(to bottom, rgba(11,11,11,0.94), rgba(11,11,11,0.84) 58%, rgba(11,11,11,0))'}} />
     <div style={{position: 'absolute', left: 70, right: 70, top: 258, textAlign: 'center'}}>
       <div style={{...H, fontSize: 92}}>Paper Boat</div>
-      <div style={{...M, fontSize: 30, marginTop: 14}}>we couldn’t fold a paper plane,<br />so we made a boat</div>
-      <div style={{...M, fontSize: 26, marginTop: 20, color: colors.orange}}>rum, aperol, amaro, lime, coconut yogurt</div>
+      <div style={{...M, fontSize: 28, marginTop: 14}}>rum, aperol, amaro, lime, coconut yogurt</div>
+      <div style={{...M, fontSize: 30, marginTop: 14, color: colors.orange}}>ask at the bar</div>
     </div>
   </AbsoluteFill>
 );
