@@ -47,4 +47,16 @@ const Weekend: React.FC<{p: string}> = ({p}) => (
     </div>
   </AbsoluteFill>
 );
-export const W80 = [{id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
+// follows «Read the ice»: the same glass, name, line and ingredients from the bar menu «Sea x Sea» (02.12)
+const PaperBoat: React.FC = () => (
+  <AbsoluteFill style={{background: colors.night}}>
+    <Img src={staticFile('photos/w53/n8_pb1.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1080}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 860, background: 'linear-gradient(to bottom, rgba(11,11,11,0.94), rgba(11,11,11,0.84) 58%, rgba(11,11,11,0))'}} />
+    <div style={{position: 'absolute', left: 70, right: 70, top: 258, textAlign: 'center'}}>
+      <div style={{...H, fontSize: 92}}>Paper Boat</div>
+      <div style={{...M, fontSize: 30, marginTop: 14}}>we couldn’t fold a paper plane,<br />so we made a boat</div>
+      <div style={{...M, fontSize: 26, marginTop: 20, color: colors.orange}}>rum, aperol, amaro, lime, coconut yogurt</div>
+    </div>
+  </AbsoluteFill>
+);
+export const W80 = [{id: 'W80-17p-paper-boat', sec: 1, view: PaperBoat}, {id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
