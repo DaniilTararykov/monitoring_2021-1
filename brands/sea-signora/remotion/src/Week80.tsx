@@ -10,7 +10,7 @@ const D: (S & {id: string})[] = [
   {id: 'W80-02p-chef', photo: 'n8_chef', at: 'bottom', top: 1420, h: 'The chef is behind this', lines: ['scotch beef, dry-aged 45 days']},
   {id: 'W80-03p-pumpkin', photo: 'n8_octofork', at: 'top', top: 262, h: 'Dressed in pumpkin', lines: ['grilled octopus'], dark: 0.8},
   {id: 'W80-04p-cake', photo: 'n8_cake', at: 'bottom', top: 1430, h: 'Cake counts as dinner', lines: ['pistachio cake with sour cream'], dark: 0.97},
-  {id: 'W80-05p-solo', photo: 'n8_endive', at: 'bottom', top: 1455, h: 'The side gets a solo', lines: ['endive, fontina cream, walnuts'], dark: 0.95},
+  {id: 'W80-05p-solo', photo: 'n8_endive', at: 'bottom', top: 1435, h: 'The side gets a solo', lines: ['endive, fontina cream, walnuts'], dark: 0.95},
   {id: 'W80-06p-ours', photo: 'n8_two', at: 'bottom', top: 1450, h: 'Yours, mine, ours'},
   {id: 'W80-07p-fingers', photo: 'n8_lamb', at: 'bottom', top: 1430, h: 'Fingers are allowed', lines: ['lamb chop, carrots, pomegranate jus'], dark: 0.97},
   {id: 'W80-08p-risotto', photo: 'n8_rice', at: 'top', top: 262, h: 'Risotto waits for no one', dark: 0.9},
