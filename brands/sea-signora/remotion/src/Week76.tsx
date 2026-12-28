@@ -26,7 +26,7 @@ const D: (S & {id: string})[] = [
   {id: 'W76-15p-fri-tomorrow', photo: 'n7_A22', at: 'top', top: 255, h: 'Lunch tomorrow?', lines: ['we open at 12:30'], dark: 0.92},
   // Sat
   {id: 'W76-16p-sat-back', photo: 'n7_B84', at: 'top', top: 255, h: 'We are back', lines: ['lunch from 12:30, dinner from 19:00'], dark: 0.95},
-  {id: 'W76-17p-sat-bite', photo: 'n7_A115', at: 'top', top: 255, h: 'First bite of the year'},
+  {id: 'W76-17p-sat-bite', photo: 'n7_A108', at: 'top', top: 255, h: 'First bite of the year'},
   {id: 'W76-18p-sat-white', photo: 'n7_A49', at: 'bottom', top: 1430, h: 'Pasta and a glass of white', lines: ['saturday, sorted']},
   // Sun
   {id: 'W76-19p-sun-lunch', photo: 'n7_A3', at: 'bottom', top: 1425, h: 'Sunday lunch', lines: ['from 12:30'], dark: 0.95},
@@ -57,7 +57,7 @@ const Hours: React.FC<{photo: string}> = ({photo}) => (
   </AbsoluteFill>
 );
 const HR = [
-  {id: 'W76-06p-tue-hours', view: () => <Hours photo="n7_A114" />},
+  {id: 'W76-06p-tue-hours', view: () => <Hours photo="n7_A17" />},
   {id: 'W76-09p-wed-closed', view: () => <Story photo="n7_B63" at="top" top={255} h="Closed on 31 December and 1 January" lines={['back on saturday, 2 january']} dark={0.9} />},
 ];
 export const W76 = [
