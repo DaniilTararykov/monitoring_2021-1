@@ -57,13 +57,13 @@ const Wine: React.FC<{p: string; h: string; l?: string; from: number}> = ({p, h,
     </div>
   </AbsoluteFill>
 );
-const Siren: React.FC = () => (
+const Cocktail: React.FC<{p: string; y?: number; h: string; l: string}> = ({p, y = 0, h, l}) => (
   <AbsoluteFill style={{background: colors.night}}>
-    <Img src={staticFile('photos/w53/n8_c1.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 700, background: 'linear-gradient(to bottom, rgba(11,11,11,0.95), rgba(11,11,11,0.85) 58%, rgba(11,11,11,0))'}} />
+    <Img src={staticFile(`photos/w53/${p}.jpg`)} style={{position: 'absolute', left: 0, top: y, width: 1080}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 700, background: 'linear-gradient(to bottom, rgba(11,11,11,1) 90px, rgba(11,11,11,0.88) 58%, rgba(11,11,11,0))'}} />
     <div style={{position: 'absolute', left: 50, right: 50, top: 256, textAlign: 'center'}}>
-      <div style={{...H, fontSize: 88}}>Siren’s Berry</div>
-      <div style={{...M, fontSize: 30, marginTop: 10}}>basil gin, raspberry, cedrata</div>
+      <div style={{...H, fontSize: 88}}>{h}</div>
+      <div style={{...M, fontSize: 30, marginTop: 10}}>{l}</div>
       <div style={{...M, fontSize: 30, marginTop: 6, color: colors.orange}}>ask at the bar</div>
     </div>
   </AbsoluteFill>
@@ -80,4 +80,4 @@ const PaperBoat: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
-export const W80 = [{id: 'W80-18p-white', sec: 1, view: () => <Wine p="n8_w3" h="White to begin" from={1190} />}, {id: 'W80-19p-red', sec: 1, view: () => <Wine p="n8_w2" h="Red to stay" l="ask for the wine list" from={1150} />}, {id: 'W80-20p-siren', sec: 1, view: Siren}, {id: 'W80-17p-paper-boat', sec: 1, view: PaperBoat}, {id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
+export const W80 = [{id: 'W80-18p-white', sec: 1, view: () => <Wine p="n8_w3" h="White to begin" from={1190} />}, {id: 'W80-19p-red', sec: 1, view: () => <Wine p="n8_w2" h="Red to stay" l="ask for the wine list" from={1150} />}, {id: 'W80-20p-siren', sec: 1, view: () => <Cocktail p="n8_c1" h="Siren’s Berry" l="basil gin, raspberry, cedrata" />}, {id: 'W80-21p-levante', sec: 1, view: () => <Cocktail p="n8_l2" h="Levante" l="sake, campari, toasted rice vodka" />}, {id: 'W80-22p-kuroshio', sec: 1, view: () => <Cocktail p="n8_k1" y={90} h="Kuroshio" l="bourbon, apple soda, wasabi foam" />}, {id: 'W80-17p-paper-boat', sec: 1, view: PaperBoat}, {id: 'W80-16p-weekend', sec: 1, view: () => <Weekend p="n8_wk" />}, ...D.map(({id, ...p}) => ({id, sec: 1, view: () => <Story {...p} />})), {id: 'W80-15v-colours', sec: 8, view: Colours}];
